@@ -1,0 +1,44 @@
+{
+  "before_90d": {
+    "uninterrupted_day": 945245,
+    "resumed_day": 945245,
+    "same_rng": true,
+    "full_renewals_ordered": 157426,
+    "resumed_renewals_ordered": 157425,
+    "full_renewals_completed": 157420,
+    "resumed_renewals_completed": 157419,
+    "cash_difference_m": -675.2479858398438,
+    "max_population_difference": 1.2993812561035156e-05,
+    "max_stock_difference_t": 233282.31900024414,
+    "full_save_sha256": "5f9788f40003f777e3a6444583889fdb4c59bf8b555d0bcc180ce49bb4cf7283",
+    "split_save_sha256": "00d9227f7503864e508b653081b1ff16a6c1ce47f30b18077bb4642863c0131d"
+  },
+  "after_90d": {
+    "uninterrupted_day": 945245,
+    "resumed_day": 945245,
+    "same_rng": true,
+    "full_renewals_ordered": 157426,
+    "resumed_renewals_ordered": 157426,
+    "full_renewals_completed": 157420,
+    "resumed_renewals_completed": 157420,
+    "cash_difference_m": 6.103515625e-05,
+    "max_population_difference": 2.384185791015625e-07,
+    "max_stock_difference_t": 3.0517578125e-05,
+    "full_save_sha256": "1bf0a0403b1dfd070c2e0924b44d2db990b3f936b6d9fc9af5dbc93eb3fa59e8",
+    "split_save_sha256": "471c728401fcfcf019bde9e8132a111a386222f5ec665b1fcd1f8d806f5b2040"
+  },
+  "after_365d": {
+    "uninterrupted_day": 945520,
+    "resumed_day": 945520,
+    "same_rng": true,
+    "full_renewals_ordered": 157490,
+    "resumed_renewals_ordered": 157490,
+    "full_renewals_completed": 157484,
+    "resumed_renewals_completed": 157484,
+    "cash_difference_m": 0.0,
+    "max_population_difference": 0.0,
+    "max_stock_difference_t": 1.52587890625e-05,
+    "full_save_sha256": "9314706a452041f5e695a485063e7e8354d9d7b6cc6169c8cd9e2938a01095ef",
+    "split_save_sha256": "b2355fb053bcffe405537cdbe87d6b6cc61562f576b1c7f2ae0dc090866bfba1"
+  }
+}

@@ -1,0 +1,18 @@
+VERSION 0.4.0 — QA
+Godot 4.8 Linux headless; source and portable PCK; original GLB assets.
+
+Simulation test: 0 failures (construction, material/financial invariants, trade and waste transfer, disaster, save/load).
+Utility test: 0 failures (water/power conservation, alternate routes, reserve handling, in-place expansion).
+365-day fresh-world autoplay: 232 built sites; no invariant failures.
+Synthetic eight-billion scale benchmark: 2,979 active parcels, three daily ticks, finite/nonnegative inventories. Not the victory test.
+UI source smoke: all eight maps, all management panels, zoom button and pinch handler, parcel picking, foliage.
+Original GLB export: 216 variants; all validated binary glTF header and lengths, JSON chunk and mesh presence.
+Actual victory experiment: 47,620 daily steps; 36,500 uninterrupted qualifying days; 8,196,493,003 population, 1,580 hazards, no ledger/stock invariant flags.
+Independent report/save audit: 1,219 qualifying sample records, final save matches end day/population/goal, disasters enabled. Public ledger checks use scale-aware floating-point tolerance, not cent-perfect accounting.
+Benchmark source UI: all 8 populated maps loaded, mobility and resource panels opened, zoom checked.
+Rust compiler unavailable; native optional module not compiled. Native target OS and GPU rendering not directly validated. Offline Blender previews rendered from original game geometry.
+PASS: final save and report agree at day 47620, 36500 qualifying days.
+PASS: 1219 sampled records during the streak, all qualifying; daily streak computed by the running engine.
+PASS: disasters enabled, all inventory nonnegative within tolerance, public accounts balanced within 20.681034 million.
+
+Portable PCK: boot, normal UI smoke and full benchmark snapshot smoke passed.

@@ -1,0 +1,19 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS 86 site definitions
+PASS new technologies initially locked
+PASS mature treasury test fixture loads
+PASS paid mineral research unlocks after time
+PASS paid energy transition research
+PASS paid closed-cycle to deep geothermal refit starts
+PASS old plant remains active during refit
+PASS new refit consumes materials and cash
+PASS beneficiation conserves modeled tailings mass
+PASS replacements use no fresh uranium
+PASS containment expansion is finite and larger
+PASS repository refit preserves accumulated waste
+PASS new material accounting persists
+PASS new world resets policy and research
+PASS v0.5 save migration supplies new commodity and technology
+PASS actual 365-day legacy world simulation: intact accounts/inventory/population
+V060 TEST: 0 failure(s)

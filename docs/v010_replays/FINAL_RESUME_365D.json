@@ -1,0 +1,19 @@
+{
+  "days": 365,
+  "split_at": 182,
+  "exact_fields": {
+    "day": 945520,
+    "rng": "-802527126023226502",
+    "debt": 0.0,
+    "extended_goal_days": 618057,
+    "renewal_orders": 157490,
+    "renewal_completed": 157484,
+    "elections_held": 401
+  },
+  "cash_difference_m": 0.0,
+  "max_region_population_difference": 2.384185791015625e-07,
+  "max_commodity_stock_difference_t": 3.0517578125e-05,
+  "full_sha256": "9314706a452041f5e695a485063e7e8354d9d7b6cc6169c8cd9e2938a01095ef",
+  "resumed_sha256": "7adb4992b205282fb5eaa4285e680fa6dd15d06e7d5b9fb5d58310361c3c9a79",
+  "status": "PASS"
+}

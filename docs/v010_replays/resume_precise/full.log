@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ACTUAL ENGINE START day=945155 target=945245 daily steps=90
+YEAR 0.24657534246575 DAY 945245 POP 9459043006.30206 FOOD 1.0 WATER 1.0 POWER 1.0 WASTE 0.02839230295752 URANIUM 6582420.56777343 GOAL 617782 EXTENDED 617782 RESEARCH { "circular_economy": 1.0, "closed_cycle": 1.0, "geothermal": 1.0, "regenerative_materials": 1.0, "renewable_transition": 1.0 } REFITS 0 FLAGS []
+FINAL 90 days; elapsed ms 794 longest legacy 617782 longest extended 617782

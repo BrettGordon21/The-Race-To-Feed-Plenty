@@ -1,0 +1,46 @@
+{
+  "version": "0.12.0",
+  "private_beta_ready": false,
+  "gates": [
+    {
+      "gate": "Actual 365,000 daily tick lineage",
+      "state": "PASS",
+      "qualification": "Strict audit manifest and exact final checkpoint SHA256."
+    },
+    {
+      "gate": "Portable game pack and packaged fresh/mature UI smoke",
+      "state": "PASS",
+      "qualification": "Headless engine tests, not native graphics tests."
+    },
+    {
+      "gate": "Local save recovery",
+      "state": "PASS",
+      "qualification": "Staged save, interruption and previous-generation recovery."
+    },
+    {
+      "gate": "Windows native executable present",
+      "state": "PENDING",
+      "qualification": "Presence and file signature only; does not prove Windows execution."
+    },
+    {
+      "gate": "macOS native app bundle present",
+      "state": "PENDING",
+      "qualification": "Presence and archive integrity only; does not prove Mac execution/signing."
+    },
+    {
+      "gate": "Native GPU and installation QA",
+      "state": "PENDING",
+      "qualification": "Requires real external test devices and recorded human verification."
+    },
+    {
+      "gate": "Independent onboarding and beta playtest",
+      "state": "PENDING",
+      "qualification": "Requires owner and independent testers."
+    },
+    {
+      "gate": "Steam distribution and authorized private branch QA",
+      "state": "PENDING",
+      "qualification": "Requires owner account, App ID, SDK, actual client launch/update tests and authorization."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+--- work/perf_game/scripts/simulation_baseline.txt	2026-12-21 21:57:38.846659695 -0500
++++ work/perf_game/scripts/simulation.gd	2026-12-21 21:57:38.869623784 -0500
+@@ -842,16 +842,14 @@
+ 	var stock=float(r.inventory.get(g,0))
+ 	var missing=maxf(0,need-stock)
+ 	if missing<=0 or g=="water": return minf(need,stock)
+-	var household_food=g in ["staple","produce","protein","food_oil"]
++	var household_food=RESERVE_RATES.has(g)
++	var reserve_rate=2.0*float(RESERVE_RATES.get(g,0.0))
+ 	# Regional freight is capacity constrained at both ends. Preserve a 2-day domestic staple reserve.
+ 	for other in regions:
+-		if other.id==r.id or missing<=.001: continue
+-		var reserve=0.0
+-		if g=="staple": reserve=other.pop*.0009
+-		if g=="produce": reserve=other.pop*.0006
+-		if g=="protein": reserve=other.pop*.00024
+-		if g=="food_oil": reserve=other.pop*.00007
+-		reserve=maxf(reserve,float(other.get("protected",{}).get(g,0)))
++		if missing<=.001:break
++		if other.id==r.id:continue
++		var reserve=float(other.pop)*reserve_rate
++		if other.has("protected"):reserve=maxf(reserve,float(other.protected.get(g,0)))
+ 		var available=maxf(0,float(other.inventory.get(g,0))-reserve)
+ 		if available<=0:continue
+ 		var path=network.route(other.id,r.id)
+@@ -928,7 +926,9 @@
+ 	var replacement_queue=[]
+ 	var road_trips=0.0
+ 	var hub_positions=[]
+-	var dwelling_positions=[]
++	var access=mobility_cache.get(r.id,{})
++	var covered:Dictionary=access.get("covered",{})
++	var accessible=0.0
+ 	var freight=35000.0
+ 	var transport_sites=[]
+ 	var transport_signature=[]
+@@ -958,7 +958,7 @@
+ 		var level:float=physical*condition*(.92 if renewal else 1.0)
+ 		if meta.road:road_trips+=400000*level
+ 		if meta.passenger_hub:hub_positions.append(parcel_coords[k] if parcel_coords.has(k) else coords(k))
+-		if meta.housing>0:dwelling_positions.append([parcel_coords[k] if parcel_coords.has(k) else coords(k),float(meta.housing)*level])
++		if meta.housing>0 and covered.has(parcel_coords[k] if parcel_coords.has(k) else coords(k)):accessible+=float(meta.housing)*level
+ 		if not grouped.has(id):grouped[id]={"id":id,"level":0.0,"effective":0.0,"condition":1.0,"activity":1.0}
+ 		var group:Dictionary=grouped[id]
+ 		group.level+=physical
+@@ -1007,10 +1007,8 @@
+ 		if grouped.has(id):generators.append(grouped[id])
+ 	r.stats.housing=cap.housing
+ 	r.stats.jobs=jobs
+-	var accessible=0.0
+-	var access=mobility_cache.get(r.id,{})
+ 	if access.is_empty() or access.hubs!=hub_positions:
+-		var covered={}
++		covered={}
+ 		for hub in hub_positions:
+ 			for dy in range(-5,6):
+ 				var dx_limit=5-absi(dy)
+@@ -1018,8 +1016,16 @@
+ 					covered[hub+Vector2i(dx,dy)]=true
+ 		access={"hubs":hub_positions,"covered":covered}
+ 		mobility_cache[r.id]=access
+-	for home in dwelling_positions:
+-		if access.covered.has(home[0]):accessible+=float(home[1])
++		# Topology is normally stable. Only a changed hub layout requires a second
++		# traversal; otherwise the identical housing sum was accumulated above.
++		accessible=0.0
++		for k in tiles:
++			var t=tiles[k]
++			if not (t.remaining<=0 or t.get("upgrade_pending",false)) or float(t.condition)<=.10:continue
++			var housing=float(site_metadata[t.id].housing)
++			if housing>0 and covered.has(parcel_coords[k] if parcel_coords.has(k) else coords(k)):
++				var level=float(t.level)*float(t.condition)*(.92 if int(t.get("renewal_days",0))>0 else 1.0)
++				accessible+=housing*level
+ 	r.mobility_access=accessible/maxf(1,float(cap.housing))
+ 	cache[r.id]={"queue":building_queue,"replacement_queue":replacement_queue,"generators":generators,"sites":grouped.values(),"producers":producers,"water_sites":water_sites,"nonprocess_jobs":nonprocess_jobs,"waste_processing":waste_processing,"cap":cap,"demand":demand,"industry_water":industry_water,"nonprocess_water":nonprocess_water,"road_trips":road_trips,"upkeep":upkeep,"highrise":highrise,"freight":freight}
+ 

@@ -1,0 +1,11 @@
+{
+  "end": 870375,
+  "first_shortage_day": 15,
+  "flags": [],
+  "minimum_food_45d": 0.000475152974938083,
+  "minimum_food_first_14_days": 1.0,
+  "pass": true,
+  "remaining_mass_t": 0.0,
+  "start": 870330,
+  "starting_mass_t": 119768837.385954
+}

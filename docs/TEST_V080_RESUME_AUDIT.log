@@ -1,0 +1,17 @@
+/workspace/scratch/cc8cf013b627/v080/The_Race_to_Feed_the_World_v0_7_0/work/resume_smoke.segment_292902.json — days 292900–292902, pop 9,510,590,151; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 187539; peak waste 2.6750%
+/workspace/scratch/cc8cf013b627/v080/The_Race_to_Feed_the_World_v0_7_0/work/resume_smoke.checkpoint.json — days 292902–292904, pop 9,510,605,876; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 187539; peak waste 2.6793%
+Completed 0.011 of 0.011 requested years; final day 292904, target 292904.
+FULL TARGET REACHED
+Current qualifying days (may include inherited prior streak):  50603
+No recorded threshold interruption between delivered segment saves: True
+Peak daily modeled waste pressure across all segments: 2.6793%
+Regional daily extrema monitored across 4 days; older reports without these extrema: 0 days.
+  region 0: food=100.000000%, power=100.000000%, water=100.000000%
+  region 1: food=100.000000%, power=100.000000%, water=100.000000%
+  region 2: food=100.000000%, power=100.000000%, water=100.000000%
+  region 3: food=100.000000%, power=100.000000%, water=100.000000%
+  region 4: food=100.000000%, power=100.000000%, water=100.000000%
+  region 5: food=100.000000%, power=100.000000%, water=100.000000%
+  region 6: food=100.000000%, power=100.000000%, water=100.000000%
+  region 7: food=100.000000%, power=100.000000%, water=100.000000%
+Global threshold-failure days on enhanced reports: 0

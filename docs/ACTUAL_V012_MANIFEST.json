@@ -1,0 +1,665 @@
+{
+  "anchor_sha256": "2a8df70902ada3bb87453e09896bc14cb2e2e2dd4015d98fbd8159f9df4f41a6",
+  "start": 1545580,
+  "target": 1910580,
+  "end": 1910580,
+  "ticks": 365000,
+  "fixed_ledger_days": 365000,
+  "dispatch_audit_days": 344925,
+  "storage_repair_days": 321200,
+  "persisted_utility_days": 312075,
+  "civil_reserve_model_days": 365000,
+  "complete": true,
+  "segments": [
+    {
+      "fixed_public_ledger": true,
+      "civil_reserve_model": true,
+      "report": "SEGMENT_01.json",
+      "save": "SEGMENT_01.save.json",
+      "start_day": 1545580,
+      "end_day": 1565655,
+      "days": 20075,
+      "threshold_failures": 0,
+      "report_sha256": "541a3bfa2b27ea58dc3ed389674d006efd2c0569d29c82813bc1a2f9a2b212b3",
+      "save_sha256": "8ad8be43a806d4aec4e16f439a1ad4401c63c9d1f4dd5145b57dc8912a33ba29",
+      "population": 9468573131.022423,
+      "log_sha256": "81502684d9331c69302a736c3e4c572ec02c7ee85ea25c30b96904030f79bc8e",
+      "logged_year_end_observations": 55,
+      "physical_storage_repair": false,
+      "persisted_utility_flow": false,
+      "dispatch_daily_audit": false,
+      "last_streak_interruption": {
+        "day": 1388044,
+        "food": 1.0,
+        "population": 9456544694.97266,
+        "poverty": 0.0203756461769032,
+        "power": 0.998735361167515,
+        "regions": [
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 0,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1295420478.62877,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 1,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1585594807.36136,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 2,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1706165055.27032,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 3,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1188023456.18523,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 4,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1637294938.55123,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "Blackout",
+            "id": 5,
+            "power": 0.991880265255804,
+            "pressure": 1.0,
+            "stock": 1772234305.24768,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 6,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1483337321.43257,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 7,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1455988312.28871,
+            "water": 1.0
+          }
+        ],
+        "streak": 1060580,
+        "water": 1.0
+      },
+      "longest_extended": 1060580,
+      "current_extended": 177610
+    },
+    {
+      "fixed_public_ledger": true,
+      "civil_reserve_model": true,
+      "report": "SEGMENT_02.json",
+      "save": "SEGMENT_02.save.json",
+      "start_day": 1565655,
+      "end_day": 1589380,
+      "days": 23725,
+      "threshold_failures": 0,
+      "report_sha256": "1c898f474daaf0a8ad7aa8dd89b22695e6fdc7cf128007f05efc77043ffea352",
+      "save_sha256": "7a7ccdc3dab67da76cacf3e4601c63886c7c7414d897b13dc1fe9ba6e02524f9",
+      "population": 9488428147.18457,
+      "log_sha256": "518d2c430aab4bca8d59f3187589a38cb40a4c2e4f7d98df3157d0bd6abb95b6",
+      "logged_year_end_observations": 65,
+      "physical_storage_repair": false,
+      "persisted_utility_flow": false,
+      "dispatch_daily_audit": true,
+      "last_streak_interruption": {
+        "day": 1388044,
+        "food": 1.0,
+        "population": 9456544694.97266,
+        "poverty": 0.0203756461769032,
+        "power": 0.998735361167515,
+        "regions": [
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 0,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1295420478.62877,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 1,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1585594807.36136,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 2,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1706165055.27032,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 3,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1188023456.18523,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 4,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1637294938.55123,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "Blackout",
+            "id": 5,
+            "power": 0.991880265255804,
+            "pressure": 1.0,
+            "stock": 1772234305.24768,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 6,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1483337321.43257,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 7,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1455988312.28871,
+            "water": 1.0
+          }
+        ],
+        "streak": 1060580,
+        "water": 1.0
+      },
+      "longest_extended": 1060580,
+      "current_extended": 201335
+    },
+    {
+      "fixed_public_ledger": true,
+      "civil_reserve_model": true,
+      "report": "SEGMENT_03.json",
+      "save": "SEGMENT_03.save.json",
+      "start_day": 1589380,
+      "end_day": 1598505,
+      "days": 9125,
+      "threshold_failures": 0,
+      "report_sha256": "a672931711c1b46a0a1a2d3fe79961b0e9ced6a8b87c939de772812bba5fdfb3",
+      "save_sha256": "0b1ccbe0a141b3d606b94f414784dab26cbe8a3ab78588091b55897ecd60713e",
+      "population": 9502238305.220428,
+      "log_sha256": "18db46b85e25ac963e12d8db8e05d29f7444f4b1a325d9662925f8a896712e5e",
+      "logged_year_end_observations": 25,
+      "physical_storage_repair": true,
+      "persisted_utility_flow": false,
+      "dispatch_daily_audit": true,
+      "last_streak_interruption": {
+        "day": 1388044,
+        "food": 1.0,
+        "population": 9456544694.97266,
+        "poverty": 0.0203756461769032,
+        "power": 0.998735361167515,
+        "regions": [
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 0,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1295420478.62877,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 1,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1585594807.36136,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 2,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1706165055.27032,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 3,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1188023456.18523,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 4,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1637294938.55123,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "Blackout",
+            "id": 5,
+            "power": 0.991880265255804,
+            "pressure": 1.0,
+            "stock": 1772234305.24768,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 6,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1483337321.43257,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 7,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1455988312.28871,
+            "water": 1.0
+          }
+        ],
+        "streak": 1060580,
+        "water": 1.0
+      },
+      "longest_extended": 1060580,
+      "current_extended": 210460
+    },
+    {
+      "fixed_public_ledger": true,
+      "civil_reserve_model": true,
+      "report": "SEGMENT_04.json",
+      "save": "SEGMENT_04.save.json",
+      "start_day": 1598505,
+      "end_day": 1729905,
+      "days": 131400,
+      "threshold_failures": 0,
+      "report_sha256": "b8716bac7baa570c9075f938aeb79f43611fcc4834a1480f8024fa01e7926bd2",
+      "save_sha256": "b97eb4a90462c7201c4127a50dacf79a9084cf512e1cf3455211e78856bc7315",
+      "population": 9465139860.767967,
+      "log_sha256": "b96df19e42f6df88c12770e221cec8bbbda5872712b5909638d37fedf4281b7c",
+      "logged_year_end_observations": 360,
+      "physical_storage_repair": true,
+      "persisted_utility_flow": true,
+      "dispatch_daily_audit": true,
+      "last_streak_interruption": {
+        "day": 1388044,
+        "food": 1.0,
+        "population": 9456544694.97266,
+        "poverty": 0.0203756461769032,
+        "power": 0.998735361167515,
+        "regions": [
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 0,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1295420478.62877,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 1,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1585594807.36136,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 2,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1706165055.27032,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 3,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1188023456.18523,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 4,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1637294938.55123,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "Blackout",
+            "id": 5,
+            "power": 0.991880265255804,
+            "pressure": 1.0,
+            "stock": 1772234305.24768,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 6,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1483337321.43257,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 7,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1455988312.28871,
+            "water": 1.0
+          }
+        ],
+        "streak": 1060580,
+        "water": 1.0
+      },
+      "longest_extended": 1060580,
+      "current_extended": 341860
+    },
+    {
+      "fixed_public_ledger": true,
+      "civil_reserve_model": true,
+      "report": "SEGMENT_05.json",
+      "save": "SEGMENT_05.save.json",
+      "start_day": 1729905,
+      "end_day": 1910580,
+      "days": 180675,
+      "threshold_failures": 0,
+      "report_sha256": "ba0ae69483bdb694517d15635c6fc415502f146440fcfda1fc1195f1ac9feacc",
+      "save_sha256": "fa8b946c060af70325d141cf54ea25490484531e1765e8ed0e8b421e9158262d",
+      "population": 9476775182.927767,
+      "log_sha256": "b2cbc945f14d8eba1a112e537ce4072317702f7b875017332ed60e121db525b2",
+      "logged_year_end_observations": 495,
+      "physical_storage_repair": true,
+      "persisted_utility_flow": true,
+      "dispatch_daily_audit": true,
+      "last_streak_interruption": {
+        "day": 1388044,
+        "food": 1.0,
+        "population": 9456544694.97266,
+        "poverty": 0.0203756461769032,
+        "power": 0.998735361167515,
+        "regions": [
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 0,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1295420478.62877,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 1,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1585594807.36136,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 2,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1706165055.27032,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 3,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1188023456.18523,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 4,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1637294938.55123,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "Blackout",
+            "id": 5,
+            "power": 0.991880265255804,
+            "pressure": 1.0,
+            "stock": 1772234305.24768,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 6,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1483337321.43257,
+            "water": 1.0
+          },
+          {
+            "food": 1.0,
+            "hazard": "",
+            "id": 7,
+            "power": 1.0,
+            "pressure": 1.0,
+            "stock": 1455988312.28871,
+            "water": 1.0
+          }
+        ],
+        "streak": 1060580,
+        "water": 1.0
+      },
+      "longest_extended": 1060580,
+      "current_extended": 522535
+    }
+  ],
+  "threshold_failure_days": 0,
+  "regional_minimum": {
+    "0": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0
+    },
+    "1": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0
+    },
+    "2": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0
+    },
+    "3": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0
+    },
+    "4": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0
+    },
+    "5": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0
+    },
+    "6": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0
+    },
+    "7": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0
+    }
+  },
+  "global_minimum": {
+    "food": 1.0,
+    "water": 1.0,
+    "power": 1.0
+  },
+  "worst_waste": 0.0313947179295992,
+  "maximum_poverty": 0.020424539258854,
+  "current_extended": 522535,
+  "longest_extended": 1060580,
+  "last_streak_interruption": {
+    "day": 1388044,
+    "streak": 1060580,
+    "population": 9456544694.97266,
+    "food": 1.0,
+    "water": 1.0,
+    "power": 0.9987353611675152,
+    "poverty": 0.020375646176903163,
+    "regions": [
+      {
+        "id": 0,
+        "water": 1.0,
+        "power": 1.0,
+        "food": 1.0,
+        "hazard": "",
+        "pressure": 1.0,
+        "stock": 1295420478.6287744
+      },
+      {
+        "id": 1,
+        "water": 1.0,
+        "power": 1.0,
+        "food": 1.0,
+        "hazard": "",
+        "pressure": 1.0,
+        "stock": 1585594807.3613617
+      },
+      {
+        "id": 2,
+        "water": 1.0,
+        "power": 1.0,
+        "food": 1.0,
+        "hazard": "",
+        "pressure": 1.0,
+        "stock": 1706165055.2703207
+      },
+      {
+        "id": 3,
+        "water": 1.0,
+        "power": 1.0,
+        "food": 1.0,
+        "hazard": "",
+        "pressure": 1.0,
+        "stock": 1188023456.185234
+      },
+      {
+        "id": 4,
+        "water": 1.0,
+        "power": 1.0,
+        "food": 1.0,
+        "hazard": "",
+        "pressure": 1.0,
+        "stock": 1637294938.55123
+      },
+      {
+        "id": 5,
+        "water": 1.0,
+        "power": 0.9918802652558039,
+        "food": 1.0,
+        "hazard": "Blackout",
+        "pressure": 1.0,
+        "stock": 1772234305.2476823
+      },
+      {
+        "id": 6,
+        "water": 1.0,
+        "power": 1.0,
+        "food": 1.0,
+        "hazard": "",
+        "pressure": 1.0,
+        "stock": 1483337321.43257
+      },
+      {
+        "id": 7,
+        "water": 1.0,
+        "power": 1.0,
+        "food": 1.0,
+        "hazard": "",
+        "pressure": 1.0,
+        "stock": 1455988312.2887082
+      }
+    ]
+  }
+}

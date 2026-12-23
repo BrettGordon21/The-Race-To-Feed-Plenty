@@ -1,0 +1,13 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ACTOR EXPORT compact_car 0
+ACTOR EXPORT transit_bus 0
+ACTOR EXPORT cargo_truck 0
+ACTOR EXPORT pedestrian_01 0
+ACTOR EXPORT pedestrian_02 0
+ACTOR EXPORT pedestrian_03 0
+ACTOR EXPORT pedestrian_04 0
+ACTOR EXPORT passenger_rail 0
+ACTOR EXPORT freight_rail 0
+ACTOR EXPORT airliner 0
+ACTOR EXPORT ferry 0

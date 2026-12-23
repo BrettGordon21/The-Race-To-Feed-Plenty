@@ -1,0 +1,38 @@
+docs/ACTUAL_1000_SEGMENT_1.json — days 85580–107480, pop 8,684,093,979; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 58694; peak waste 4.6203%
+docs/ACTUAL_1000_SEGMENT_2.json — days 107480–113320, pop 8,721,476,220; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 64534; peak waste 2.8665%
+docs/ACTUAL_1000_SEGMENT_3.json — days 113320–163325, pop 9,036,503,910; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 114539; peak waste 2.8682%
+docs/ACTUAL_1000_SEGMENT_4.json — days 163325–187050, pop 9,170,587,197; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 138264; peak waste 2.8653%
+docs/ACTUAL_1000_SEGMENT_5.json — days 187050–196175, pop 9,224,090,073; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 147389; peak waste 3.0102%
+docs/ACTUAL_1000_SEGMENT_6.json — days 196175–200190, pop 9,239,509,278; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 151404; peak waste 2.9798%
+docs/ACTUAL_1000_SEGMENT_7.json — days 200190–203475, pop 9,258,101,530; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 154689; peak waste 2.8613%
+docs/ACTUAL_1000_SEGMENT_8.json — days 203475–206030, pop 9,265,754,137; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 157244; peak waste 2.8111%
+docs/ACTUAL_1000_SEGMENT_9.json — days 206030–212600, pop 9,296,275,136; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 163814; peak waste 2.8517%
+docs/ACTUAL_1000_SEGMENT_10.json — days 212600–233405, pop 9,386,697,811; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 184619; peak waste 2.9100%
+docs/ACTUAL_1000_SEGMENT_11.json — days 233405–236325, pop 9,399,635,289; minimum essential coverage {'food': 0.999413414537157, 'power': 1.0, 'water': 1.0}; longest extended 187539; peak waste 2.8451%
+docs/ACTUAL_1000_SEGMENT_12.json — days 236325–239610, pop 9,412,844,689; minimum essential coverage {'food': 0.982685717416102, 'power': 1.0, 'water': 1.0}; longest extended 187539; peak waste 2.8533%
+docs/ACTUAL_1000_SEGMENT_13.json — days 239610–242530, pop 9,423,233,758; minimum essential coverage {'food': 0.99822866695374, 'power': 1.0, 'water': 1.0}; longest extended 187539; peak waste 2.8577%
+docs/ACTUAL_1000_SEGMENT_14.json — days 242530–246545, pop 9,437,812,182; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 187539; peak waste 2.8569%
+docs/ACTUAL_1000_SEGMENT_15.json — days 246545–273920, pop 9,482,115,661; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 187539; peak waste 2.8458%
+docs/ACTUAL_1000_SEGMENT_16.json — days 273920–283410, pop 9,495,795,253; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 187539; peak waste 2.8343%
+docs/ACTUAL_1000_SEGMENT_17.json — days 283410–292900, pop 9,510,574,426; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 187539; peak waste 2.8550%
+docs/ACTUAL_1000_SEGMENT_18.json — days 292900–303120, pop 9,533,080,313; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 187539; peak waste 2.8997%
+docs/ACTUAL_1000_SEGMENT_19.json — days 303120–332685, pop 9,522,067,904; minimum essential coverage {'food': 1.0, 'power': 0.999753939126919, 'water': 1.0}; longest extended 187539; peak waste 2.8940%
+docs/ACTUAL_1000_SEGMENT_20.json — days 332685–359330, pop 9,540,104,601; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 187539; peak waste 2.8965%
+docs/ACTUAL_1000_SEGMENT_21.json — days 359330–370645, pop 9,554,314,263; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 187539; peak waste 2.8630%
+docs/ACTUAL_1000_SEGMENT_22.json — days 370645–395100, pop 9,617,894,614; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 187539; peak waste 2.8687%
+docs/ACTUAL_1000_SEGMENT_23.json — days 395100–450580, pop 8,167,915,746; minimum essential coverage {'food': 1.0, 'power': 1.0, 'water': 1.0}; longest extended 187539; peak waste 3.3256%
+Completed 1000.000 of 1000.000 requested years; final day 450580, target 450580.
+FULL TARGET REACHED
+Current qualifying days (may include inherited prior streak):  123117
+No recorded threshold interruption between delivered segment saves: False
+Peak daily modeled waste pressure across all segments: 4.6203%
+Regional daily extrema monitored across 167,170 days; older reports without these extrema: 197,830 days.
+  region 0: food=100.000000%, power=100.000000%, water=100.000000%
+  region 1: food=100.000000%, power=100.000000%, water=100.000000%
+  region 2: food=100.000000%, power=99.837668%, water=100.000000%
+  region 3: food=100.000000%, power=100.000000%, water=100.000000%
+  region 4: food=100.000000%, power=100.000000%, water=100.000000%
+  region 5: food=100.000000%, power=100.000000%, water=100.000000%
+  region 6: food=100.000000%, power=100.000000%, water=100.000000%
+  region 7: food=100.000000%, power=100.000000%, water=100.000000%
+Global threshold-failure days on enhanced reports: 39

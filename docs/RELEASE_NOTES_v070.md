@@ -1,0 +1,12 @@
+# Version 0.7.0
+- Private commercial bank accounting, household and business deposits, loan assets and capital adequacy.
+- Aquifer, surface-water, seasonal/drought recharge, protected emergency reserves, industrial water debit, sewage return.
+- Finite geothermal heat budget with dispatch curtailment; soil erosion and recovery; funded external regeneration.
+- Paid component retirement/replacement, delayed material recovery and residue; refurbishment works; mineral rubble fill.
+- Passenger/freight dimensional correction; modal traffic samples, queues and regional access factor.
+- Original detailed assets including banking, water, farm, repair works and dedicated bus terminal; more irregular tree canopy.
+- Four new scenarios; updated UI; exact resumable actual-engine simulation checkpoint.
+- Matched file recovery on yearly headless checkpoint writes.
+- See TEST_RESULTS.md for measured evidence; no claim of completed 1,000 years until the audit confirms it.
+- A late-stage trial of food prefetching ended the historical continuous streak; corrected via reserved freight and gradual, capped, paid external farm expansion. The final test reports the interruption transparently.
+- The exact 441-year additional run checkpoint includes the historical 513.8-year qualifying streak (with inherited earlier years), current streak 11.6 years, and all regression evidence. 559 additional years remain.

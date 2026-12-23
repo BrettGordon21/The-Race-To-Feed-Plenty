@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LAYOUT TEST: viewport=(1440.0, 900.0) map=(814.0, 535.0) camera=(814, 535)
+SMOKE BOOT: regions=8 catalog=82 map=17
+SMOKE DAYS: 2 pop=1145758.81481053 cash=42398.791572807
+SMOKE UI OK • zoom buttons, magnify handler, parcel picking, vegetation instances=5593

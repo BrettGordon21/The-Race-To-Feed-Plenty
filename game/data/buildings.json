@@ -1,0 +1,1992 @@
+[
+  {
+    "id": "res_low",
+    "name": "Garden housing",
+    "category": "Housing",
+    "asset": "house",
+    "cost": 1176,
+    "days": 18,
+    "jobs": 3000,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "housing": 650000,
+    "code": 0.65,
+    "materials": {
+      "concrete": 720000,
+      "timber": 300000,
+      "steel": 72000
+    },
+    "desc": "Low-rise, lower construction cost; large land footprint. Regional cluster; material and capital requirements reflect higher-density construction."
+  },
+  {
+    "id": "res_mid",
+    "name": "Mid-rise apartments",
+    "category": "Housing",
+    "asset": "apartments",
+    "cost": 2744,
+    "days": 30,
+    "jobs": 8000,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "housing": 1800000,
+    "code": 0.82,
+    "materials": {
+      "concrete": 1920000,
+      "steel": 384000,
+      "glass": 108000,
+      "copper": 28800
+    },
+    "desc": "Mixed-income block districts, six to twelve floors. Regional cluster; material and capital requirements reflect higher-density construction."
+  },
+  {
+    "id": "res_tower",
+    "name": "High-rise district",
+    "category": "Housing",
+    "asset": "tower",
+    "cost": 6160,
+    "days": 60,
+    "jobs": 18000,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "housing": 4200000,
+    "code": 0.94,
+    "materials": {
+      "concrete": 3600000,
+      "steel": 1152000,
+      "glass": 432000,
+      "copper": 72000
+    },
+    "desc": "120\u2013240 m engineered towers; pressure zoning, elevators and higher upkeep. Regional cluster; material and capital requirements reflect higher-density construction."
+  },
+  {
+    "id": "res_modular",
+    "name": "Modular timber district",
+    "category": "Housing",
+    "asset": "apartments",
+    "cost": 2015,
+    "days": 24,
+    "jobs": 6000,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "housing": 1200000,
+    "code": 0.77,
+    "materials": {
+      "timber": 1200000,
+      "steel": 192000,
+      "glass": 72000
+    },
+    "desc": "Fast prefabricated construction; timber supply and fire protection are important. Regional cluster; material and capital requirements reflect higher-density construction."
+  },
+  {
+    "id": "res_lux",
+    "name": "Premium mixed-use towers",
+    "category": "Housing",
+    "asset": "tower",
+    "cost": 8960,
+    "days": 70,
+    "jobs": 25000,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "housing": 2500000,
+    "code": 0.97,
+    "materials": {
+      "concrete": 2880000,
+      "steel": 1440000,
+      "glass": 672000,
+      "copper": 108000
+    },
+    "desc": "Premium 180\u2013300 m tower cluster; high tax yield and lower capacity. Regional cluster; material and capital requirements reflect higher-density construction.",
+    "wealth": 0.15
+  },
+  {
+    "id": "road",
+    "name": "Regional road",
+    "category": "Transport",
+    "asset": "road",
+    "cost": 16,
+    "days": 2,
+    "jobs": 500,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "capacity": 40000,
+    "materials": {
+      "asphalt": 8000
+    },
+    "desc": "Road freight and local bus access; tiles connect as a regional network."
+  },
+  {
+    "id": "bus",
+    "name": "Bus depot",
+    "category": "Transport",
+    "asset": "bus",
+    "cost": 115,
+    "days": 9,
+    "jobs": 6000,
+    "power": 18,
+    "water": 2000,
+    "inputs": {
+      "fuel": 80
+    },
+    "outputs": {},
+    "capacity": 100000,
+    "passengers": 350000,
+    "desc": "Fuel buses, garages and commuter routes.",
+    "materials": {
+      "concrete": 40250,
+      "steel": 11500
+    }
+  },
+  {
+    "id": "metro",
+    "name": "Electric metro hub",
+    "category": "Transport",
+    "asset": "metro",
+    "cost": 1750,
+    "days": 35,
+    "jobs": 22000,
+    "power": 250,
+    "water": 10000,
+    "inputs": {},
+    "outputs": {},
+    "capacity": 160000,
+    "passengers": 9500000,
+    "desc": "Regional metro network of multiple lines and stations; aggregate daily passenger trips.",
+    "materials": {
+      "concrete": 297500,
+      "steel": 85000
+    }
+  },
+  {
+    "id": "freight",
+    "name": "Freight rail terminal",
+    "category": "Transport",
+    "asset": "rail",
+    "cost": 560,
+    "days": 25,
+    "jobs": 10000,
+    "power": 65,
+    "water": 10000,
+    "inputs": {},
+    "outputs": {},
+    "capacity": 280000,
+    "desc": "Regional bulk freight and intermodal rail.",
+    "materials": {
+      "concrete": 196000,
+      "steel": 56000
+    }
+  },
+  {
+    "id": "intermodal_terminal",
+    "name": "Intermodal airport & rail terminal",
+    "category": "Transport",
+    "asset": "intermodal",
+    "cost": 1640,
+    "days": 55,
+    "jobs": 26000,
+    "power": 165,
+    "water": 30000,
+    "inputs": {
+      "fuel": 400
+    },
+    "outputs": {},
+    "capacity": 370000,
+    "desc": "Rail freight, airport terminal, local shuttle depot and road access on a shared regional parcel. Aviation and shuttles require actual fuel; rail cargo capacity is shared with the freight network.",
+    "materials": {
+      "concrete": 465000,
+      "steel": 139000,
+      "asphalt": 80000
+    },
+    "passengers": 750000
+  },
+  {
+    "id": "port",
+    "name": "Deepwater cargo port",
+    "category": "Transport",
+    "asset": "port",
+    "cost": 900,
+    "days": 40,
+    "jobs": 16000,
+    "power": 95,
+    "water": 12000,
+    "inputs": {},
+    "outputs": {},
+    "capacity": 650000,
+    "shore": true,
+    "desc": "Imports, exports and shipping; coastal or river edge parcel required.",
+    "materials": {
+      "concrete": 315000,
+      "steel": 90000
+    }
+  },
+  {
+    "id": "airport",
+    "name": "Cargo & passenger airport",
+    "category": "Transport",
+    "asset": "airport",
+    "cost": 1250,
+    "days": 45,
+    "jobs": 15000,
+    "power": 100,
+    "water": 20000,
+    "inputs": {
+      "fuel": 400
+    },
+    "outputs": {},
+    "capacity": 90000,
+    "passengers": 400000,
+    "desc": "High-value freight and passengers; costly aviation fuel.",
+    "materials": {
+      "concrete": 437500,
+      "steel": 125000
+    }
+  },
+  {
+    "id": "wheat",
+    "name": "Grain farms",
+    "category": "Food",
+    "asset": "farm",
+    "cost": 180,
+    "days": 9,
+    "jobs": 2500,
+    "power": 15,
+    "water": 18000,
+    "inputs": {
+      "fertilizer": 13,
+      "fuel": 8
+    },
+    "outputs": {
+      "grain": 220
+    },
+    "land": "fertile",
+    "desc": "About 12,500 ha at scale 1; five scales occupy up to 62,500 ha. Illustrative 6.4 t/ha/year yield.",
+    "materials": {
+      "concrete": 63000,
+      "steel": 18000
+    }
+  },
+  {
+    "id": "produce",
+    "name": "Fruit & vegetable farms",
+    "category": "Food",
+    "asset": "orchard",
+    "cost": 210,
+    "days": 10,
+    "jobs": 7000,
+    "power": 30,
+    "water": 45000,
+    "inputs": {
+      "fertilizer": 18,
+      "fuel": 9
+    },
+    "outputs": {
+      "produce": 750
+    },
+    "land": "fertile",
+    "desc": "About 12,500 ha at scale 1. Illustrative 22 t/ha/year yield, affected by fertility, soil and irrigation.",
+    "materials": {
+      "concrete": 73500,
+      "steel": 21000
+    }
+  },
+  {
+    "id": "protein",
+    "name": "Livestock & pulses",
+    "category": "Food",
+    "asset": "farm",
+    "cost": 290,
+    "days": 14,
+    "jobs": 5000,
+    "power": 50,
+    "water": 20000,
+    "inputs": {
+      "grain": 500,
+      "water": 15000
+    },
+    "outputs": {
+      "protein": 130
+    },
+    "land": "fertile",
+    "desc": "Mixed protein supply from livestock and legumes; uses feed and water, with stylized output.",
+    "materials": {
+      "concrete": 101500,
+      "steel": 29000
+    }
+  },
+  {
+    "id": "oilseed",
+    "name": "Oilseed farms",
+    "category": "Food",
+    "asset": "farm",
+    "cost": 160,
+    "days": 9,
+    "jobs": 2000,
+    "power": 12,
+    "water": 14000,
+    "inputs": {
+      "fertilizer": 8,
+      "fuel": 6
+    },
+    "outputs": {
+      "oilseed": 95
+    },
+    "land": "fertile",
+    "desc": "About 12,500 ha at scale 1. Illustrative 2.8 t/ha/year oilseed yield.",
+    "materials": {
+      "concrete": 56000,
+      "steel": 16000
+    }
+  },
+  {
+    "id": "mill",
+    "name": "Food processing mill",
+    "category": "Food",
+    "asset": "factory",
+    "cost": 230,
+    "days": 12,
+    "jobs": 14000,
+    "power": 70,
+    "water": 50000,
+    "inputs": {
+      "grain": 13000
+    },
+    "outputs": {
+      "staple": 12000
+    },
+    "desc": "Mills grains into edible staples; processing losses are tracked.",
+    "materials": {
+      "concrete": 80500,
+      "steel": 23000
+    }
+  },
+  {
+    "id": "oil_mill",
+    "name": "Edible oil refinery",
+    "category": "Food",
+    "asset": "factory",
+    "cost": 180,
+    "days": 12,
+    "jobs": 8000,
+    "power": 35,
+    "water": 20000,
+    "inputs": {
+      "oilseed": 6000
+    },
+    "outputs": {
+      "food_oil": 2400
+    },
+    "desc": "Processes seeds into edible oil.",
+    "materials": {
+      "concrete": 63000,
+      "steel": 18000
+    }
+  },
+  {
+    "id": "fish",
+    "name": "Coastal food fisheries",
+    "category": "Food",
+    "asset": "port",
+    "cost": 230,
+    "days": 10,
+    "jobs": 13000,
+    "power": 18,
+    "water": 2000,
+    "inputs": {
+      "fuel": 120
+    },
+    "outputs": {
+      "protein": 3500
+    },
+    "shore": true,
+    "resource": "fish",
+    "desc": "Finite renewable fish stock; overfishing reduces future catch.",
+    "materials": {
+      "concrete": 80500,
+      "steel": 23000
+    }
+  },
+  {
+    "id": "cold",
+    "name": "Cold storage warehouses",
+    "category": "Food",
+    "asset": "warehouse",
+    "cost": 160,
+    "days": 10,
+    "jobs": 6000,
+    "power": 100,
+    "water": 10000,
+    "inputs": {},
+    "outputs": {},
+    "cold": 600000,
+    "desc": "Protects perishable food inventory while powered.",
+    "materials": {
+      "concrete": 56000,
+      "steel": 16000
+    }
+  },
+  {
+    "id": "forest",
+    "name": "Managed forestry",
+    "category": "Extraction",
+    "asset": "forest",
+    "cost": 190,
+    "days": 12,
+    "jobs": 10000,
+    "power": 22,
+    "water": 6500,
+    "inputs": {
+      "fuel": 100
+    },
+    "outputs": {
+      "logs": 18000
+    },
+    "resource": "forest",
+    "desc": "Harvests timber; sustainable harvest depends on natural regeneration.",
+    "materials": {
+      "concrete": 66500,
+      "steel": 19000
+    }
+  },
+  {
+    "id": "iron",
+    "name": "Iron ore mine",
+    "category": "Extraction",
+    "asset": "mine",
+    "cost": 420,
+    "days": 21,
+    "jobs": 18000,
+    "power": 110,
+    "water": 42000,
+    "inputs": {
+      "fuel": 140
+    },
+    "outputs": {
+      "iron_ore": 32000
+    },
+    "resource": "iron_ore",
+    "desc": "Depletes a finite geological deposit.",
+    "materials": {
+      "concrete": 147000,
+      "steel": 42000
+    }
+  },
+  {
+    "id": "coal",
+    "name": "Coal mine",
+    "category": "Extraction",
+    "asset": "mine",
+    "cost": 280,
+    "days": 15,
+    "jobs": 14000,
+    "power": 75,
+    "water": 20000,
+    "inputs": {
+      "fuel": 100
+    },
+    "outputs": {
+      "coal": 28000
+    },
+    "resource": "coal",
+    "desc": "Thermal and metallurgical coal; finite reserves.",
+    "materials": {
+      "concrete": 98000,
+      "steel": 28000
+    }
+  },
+  {
+    "id": "quarry",
+    "name": "Stone & limestone quarry",
+    "category": "Extraction",
+    "asset": "mine",
+    "cost": 210,
+    "days": 12,
+    "jobs": 8000,
+    "power": 40,
+    "water": 10000,
+    "inputs": {
+      "fuel": 80
+    },
+    "outputs": {
+      "limestone": 30000,
+      "aggregate": 40000
+    },
+    "resource": "limestone",
+    "desc": "Rock for cement and concrete.",
+    "materials": {
+      "concrete": 73500,
+      "steel": 21000
+    }
+  },
+  {
+    "id": "sand",
+    "name": "Sand extraction",
+    "category": "Extraction",
+    "asset": "mine",
+    "cost": 150,
+    "days": 9,
+    "jobs": 6000,
+    "power": 20,
+    "water": 15000,
+    "inputs": {
+      "fuel": 50
+    },
+    "outputs": {
+      "sand": 28000
+    },
+    "resource": "sand",
+    "desc": "Construction-grade sand and silica; extraction affects land.",
+    "materials": {
+      "concrete": 52500,
+      "steel": 15000
+    }
+  },
+  {
+    "id": "copper",
+    "name": "Copper mine",
+    "category": "Extraction",
+    "asset": "mine",
+    "cost": 460,
+    "days": 22,
+    "jobs": 16000,
+    "power": 100,
+    "water": 50000,
+    "inputs": {
+      "fuel": 140
+    },
+    "outputs": {
+      "copper_ore": 14000
+    },
+    "resource": "copper_ore",
+    "desc": "Copper ore extraction, finite reserves.",
+    "materials": {
+      "concrete": 161000,
+      "steel": 46000
+    }
+  },
+  {
+    "id": "lithium",
+    "name": "Critical minerals mine",
+    "category": "Extraction",
+    "asset": "mine",
+    "cost": 520,
+    "days": 24,
+    "jobs": 14000,
+    "power": 110,
+    "water": 65000,
+    "inputs": {
+      "fuel": 110
+    },
+    "outputs": {
+      "lithium": 900,
+      "rare_earth": 260,
+      "phosphate": 4500
+    },
+    "resource": "lithium",
+    "desc": "Critical minerals and fertilizer feedstock; yields are stylized.",
+    "materials": {
+      "concrete": 182000,
+      "steel": 52000
+    }
+  },
+  {
+    "id": "gaswell",
+    "name": "Natural gas field",
+    "category": "Extraction",
+    "asset": "oil",
+    "cost": 310,
+    "days": 20,
+    "jobs": 8000,
+    "power": 40,
+    "water": 12000,
+    "inputs": {},
+    "outputs": {
+      "gas": 22000
+    },
+    "resource": "gas",
+    "desc": "Finite gas reserves; fuels heating, plants and chemical factories.",
+    "materials": {
+      "concrete": 108500,
+      "steel": 31000
+    }
+  },
+  {
+    "id": "oilwell",
+    "name": "Petroleum field",
+    "category": "Extraction",
+    "asset": "oil",
+    "cost": 410,
+    "days": 24,
+    "jobs": 10000,
+    "power": 60,
+    "water": 15000,
+    "inputs": {},
+    "outputs": {
+      "crude": 26000
+    },
+    "resource": "crude",
+    "desc": "Finite crude oil reserve; petrochemicals and liquid fuel.",
+    "materials": {
+      "concrete": 143500,
+      "steel": 41000
+    }
+  },
+  {
+    "id": "steel",
+    "name": "Integrated steelworks",
+    "category": "Manufacturing",
+    "asset": "steel",
+    "cost": 880,
+    "days": 35,
+    "jobs": 22000,
+    "power": 230,
+    "water": 90000,
+    "inputs": {
+      "iron_ore": 25000,
+      "coal": 11000,
+      "limestone": 3000
+    },
+    "outputs": {
+      "steel": 14000,
+      "scrap": 600
+    },
+    "desc": "Blast furnace / basic oxygen route; substantial fuel and material demand.",
+    "materials": {
+      "concrete": 308000,
+      "steel": 88000
+    }
+  },
+  {
+    "id": "eaf",
+    "name": "Electric arc furnace",
+    "category": "Manufacturing",
+    "asset": "steel",
+    "cost": 570,
+    "days": 25,
+    "jobs": 12000,
+    "power": 380,
+    "water": 45000,
+    "inputs": {
+      "scrap": 12500
+    },
+    "outputs": {
+      "steel": 11000
+    },
+    "desc": "Recycles steel scrap using grid electricity.",
+    "materials": {
+      "concrete": 199500,
+      "steel": 57000
+    }
+  },
+  {
+    "id": "cement",
+    "name": "Cement works",
+    "category": "Manufacturing",
+    "asset": "factory",
+    "cost": 390,
+    "days": 20,
+    "jobs": 12000,
+    "power": 95,
+    "water": 25000,
+    "inputs": {
+      "limestone": 23000,
+      "coal": 3500
+    },
+    "outputs": {
+      "cement": 14500
+    },
+    "desc": "Clinker and cement; emissions and heat.",
+    "materials": {
+      "concrete": 136500,
+      "steel": 39000
+    }
+  },
+  {
+    "id": "concrete",
+    "name": "Concrete batching",
+    "category": "Manufacturing",
+    "asset": "factory",
+    "cost": 170,
+    "days": 10,
+    "jobs": 8000,
+    "power": 25,
+    "water": 18000,
+    "inputs": {
+      "cement": 10000,
+      "sand": 18000,
+      "aggregate": 23000
+    },
+    "outputs": {
+      "concrete": 50000
+    },
+    "desc": "Concrete production for new construction.",
+    "materials": {
+      "concrete": 59500,
+      "steel": 17000
+    }
+  },
+  {
+    "id": "sawmill",
+    "name": "Lumber mill",
+    "category": "Manufacturing",
+    "asset": "warehouse",
+    "cost": 180,
+    "days": 10,
+    "jobs": 9000,
+    "power": 35,
+    "water": 13000,
+    "inputs": {
+      "logs": 14000
+    },
+    "outputs": {
+      "timber": 10000,
+      "biowaste": 3000
+    },
+    "desc": "Processes logs into timber and organic residues.",
+    "materials": {
+      "concrete": 63000,
+      "steel": 18000
+    }
+  },
+  {
+    "id": "glass",
+    "name": "Glassworks",
+    "category": "Manufacturing",
+    "asset": "factory",
+    "cost": 300,
+    "days": 17,
+    "jobs": 9000,
+    "power": 140,
+    "water": 25000,
+    "inputs": {
+      "sand": 13000,
+      "limestone": 2500,
+      "gas": 1700
+    },
+    "outputs": {
+      "glass": 14000
+    },
+    "desc": "Glass melting / forming; gas and electricity dependent.",
+    "materials": {
+      "concrete": 105000,
+      "steel": 30000
+    }
+  },
+  {
+    "id": "refinery",
+    "name": "Oil refinery",
+    "category": "Manufacturing",
+    "asset": "oil",
+    "cost": 710,
+    "days": 32,
+    "jobs": 17000,
+    "power": 160,
+    "water": 50000,
+    "inputs": {
+      "crude": 24000
+    },
+    "outputs": {
+      "fuel": 15000,
+      "polymer": 3500,
+      "asphalt": 2800
+    },
+    "desc": "Petroleum processing; finite upstream feedstock.",
+    "materials": {
+      "concrete": 248500,
+      "steel": 71000
+    }
+  },
+  {
+    "id": "plastic",
+    "name": "Plastics factory",
+    "category": "Manufacturing",
+    "asset": "factory",
+    "cost": 280,
+    "days": 15,
+    "jobs": 11000,
+    "power": 95,
+    "water": 24000,
+    "inputs": {
+      "polymer": 3000
+    },
+    "outputs": {
+      "plastic": 2800
+    },
+    "desc": "Polymer feedstock converted into plastic products.",
+    "materials": {
+      "concrete": 98000,
+      "steel": 28000
+    }
+  },
+  {
+    "id": "copper_smelter",
+    "name": "Copper smelter",
+    "category": "Manufacturing",
+    "asset": "steel",
+    "cost": 490,
+    "days": 23,
+    "jobs": 13000,
+    "power": 180,
+    "water": 60000,
+    "inputs": {
+      "copper_ore": 12000
+    },
+    "outputs": {
+      "copper": 2400
+    },
+    "desc": "Copper for electrical infrastructure.",
+    "materials": {
+      "concrete": 171500,
+      "steel": 49000
+    }
+  },
+  {
+    "id": "electronics",
+    "name": "Electronics manufacturing",
+    "category": "Manufacturing",
+    "asset": "factory",
+    "cost": 560,
+    "days": 25,
+    "jobs": 22000,
+    "power": 200,
+    "water": 40000,
+    "inputs": {
+      "copper": 700,
+      "plastic": 900,
+      "rare_earth": 120,
+      "glass": 600
+    },
+    "outputs": {
+      "electronics": 1500
+    },
+    "desc": "Semiconductor and equipment supply chain abstraction.",
+    "materials": {
+      "concrete": 196000,
+      "steel": 56000
+    }
+  },
+  {
+    "id": "battery",
+    "name": "Battery manufacturing",
+    "category": "Manufacturing",
+    "asset": "factory",
+    "cost": 440,
+    "days": 24,
+    "jobs": 16000,
+    "power": 180,
+    "water": 35000,
+    "inputs": {
+      "lithium": 450,
+      "copper": 450,
+      "plastic": 400
+    },
+    "outputs": {
+      "batteries": 1000
+    },
+    "desc": "Storage cells; chemistry and mineral supply simplified.",
+    "materials": {
+      "concrete": 154000,
+      "steel": 44000
+    }
+  },
+  {
+    "id": "fertilizer",
+    "name": "Fertilizer production",
+    "category": "Manufacturing",
+    "asset": "factory",
+    "cost": 320,
+    "days": 20,
+    "jobs": 11000,
+    "power": 120,
+    "water": 38000,
+    "inputs": {
+      "gas": 6000,
+      "phosphate": 2500
+    },
+    "outputs": {
+      "fertilizer": 6000
+    },
+    "desc": "Nitrogen and phosphate fertilizer, gas dependent.",
+    "materials": {
+      "concrete": 112000,
+      "steel": 32000
+    }
+  },
+  {
+    "id": "goods",
+    "name": "Consumer goods plant",
+    "category": "Manufacturing",
+    "asset": "warehouse",
+    "cost": 310,
+    "days": 18,
+    "jobs": 24000,
+    "power": 120,
+    "water": 30000,
+    "inputs": {
+      "plastic": 1600,
+      "timber": 1200,
+      "steel": 900,
+      "electronics": 200
+    },
+    "outputs": {
+      "goods": 3200
+    },
+    "desc": "Household goods and equipment for the growing population.",
+    "materials": {
+      "concrete": 108500,
+      "steel": 31000
+    }
+  },
+  {
+    "id": "medicine",
+    "name": "Pharmaceutical plant",
+    "category": "Manufacturing",
+    "asset": "factory",
+    "cost": 380,
+    "days": 22,
+    "jobs": 18000,
+    "power": 110,
+    "water": 30000,
+    "inputs": {
+      "plastic": 400,
+      "gas": 300,
+      "water": 15000
+    },
+    "outputs": {
+      "medicine": 650
+    },
+    "desc": "Medicines and medical packaging; clean water required.",
+    "materials": {
+      "concrete": 133000,
+      "steel": 38000
+    }
+  },
+  {
+    "id": "solar",
+    "name": "Solar generation park",
+    "category": "Power",
+    "asset": "solar",
+    "cost": 370,
+    "days": 20,
+    "jobs": 3000,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "generation": 2100,
+    "capacity_factor": 0.24,
+    "materials": {
+      "steel": 180000,
+      "glass": 190000,
+      "copper": 35000
+    },
+    "desc": "2.1 GW nameplate cluster; daylight and weather reduce average output."
+  },
+  {
+    "id": "wind",
+    "name": "Wind generation park",
+    "category": "Power",
+    "asset": "wind",
+    "cost": 580,
+    "days": 30,
+    "jobs": 4000,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "generation": 2500,
+    "capacity_factor": 0.38,
+    "materials": {
+      "steel": 300000,
+      "concrete": 400000,
+      "copper": 35000
+    },
+    "desc": "2.5 GW nameplate cluster, variable wind resource."
+  },
+  {
+    "id": "gasplant",
+    "name": "Combined-cycle gas",
+    "category": "Power",
+    "asset": "power",
+    "cost": 520,
+    "days": 28,
+    "jobs": 5000,
+    "power": 0,
+    "water": 0,
+    "inputs": {
+      "gas": 5800
+    },
+    "outputs": {},
+    "generation": 1600,
+    "capacity_factor": 0.8,
+    "emissions": 0.42,
+    "desc": "Dispatchable 1.6 GW cluster; fuel scarcity reduces generation.",
+    "materials": {
+      "concrete": 182000,
+      "steel": 52000
+    }
+  },
+  {
+    "id": "coalplant",
+    "name": "Coal generation cluster",
+    "category": "Power",
+    "asset": "power",
+    "cost": 620,
+    "days": 34,
+    "jobs": 7000,
+    "power": 0,
+    "water": 0,
+    "inputs": {
+      "coal": 8500
+    },
+    "outputs": {},
+    "generation": 1800,
+    "capacity_factor": 0.74,
+    "emissions": 0.9,
+    "desc": "Coal power, reliable with supplies but high air emissions.",
+    "materials": {
+      "concrete": 217000,
+      "steel": 62000
+    }
+  },
+  {
+    "id": "nuclear",
+    "name": "Nuclear power station",
+    "category": "Power",
+    "asset": "nuclear",
+    "cost": 2600,
+    "days": 100,
+    "jobs": 9000,
+    "power": 0,
+    "water": 0,
+    "inputs": {
+      "uranium": 2
+    },
+    "outputs": {},
+    "generation": 4400,
+    "capacity_factor": 0.9,
+    "materials": {
+      "concrete": 2000000,
+      "steel": 470000,
+      "copper": 50000
+    },
+    "desc": "Four nominal 1.1 GW reactors; long construction and fuel cycle."
+  },
+  {
+    "id": "hydro",
+    "name": "Hydroelectric dam",
+    "category": "Power",
+    "asset": "dam",
+    "cost": 1700,
+    "days": 70,
+    "jobs": 4000,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "generation": 2200,
+    "capacity_factor": 0.48,
+    "shore": true,
+    "desc": "River / coastal watershed site; output falls in drought.",
+    "materials": {
+      "concrete": 595000,
+      "steel": 170000
+    }
+  },
+  {
+    "id": "battery_grid",
+    "name": "Grid battery storage",
+    "category": "Power",
+    "asset": "battery",
+    "cost": 780,
+    "days": 18,
+    "jobs": 2500,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "storage": 30000,
+    "materials": {
+      "batteries": 12000,
+      "steel": 50000,
+      "copper": 10000
+    },
+    "desc": "Grid battery complex, 30 GWh energy capacity per base cluster; stores off-peak and renewable surplus."
+  },
+  {
+    "id": "substation",
+    "name": "Grid substation",
+    "category": "Power",
+    "asset": "substation",
+    "cost": 230,
+    "days": 8,
+    "jobs": 1600,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "grid": 15000,
+    "desc": "Regional transmission and distribution substation cluster, combined average MW capacity.",
+    "materials": {
+      "concrete": 38500,
+      "steel": 11000
+    }
+  },
+  {
+    "id": "waterworks",
+    "name": "Freshwater treatment",
+    "category": "Water",
+    "asset": "water",
+    "cost": 260,
+    "days": 18,
+    "jobs": 6000,
+    "power": 100,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "water_out": 1800000,
+    "resource": "freshwater",
+    "desc": "Freshwater withdrawal, filtration and purification; drought limits supply.",
+    "materials": {
+      "concrete": 91000,
+      "steel": 26000
+    }
+  },
+  {
+    "id": "desal",
+    "name": "Desalination plant",
+    "category": "Water",
+    "asset": "water",
+    "cost": 2000,
+    "days": 85,
+    "jobs": 7000,
+    "power": 650,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "water_out": 4000000,
+    "shore": true,
+    "desc": "Coastal desalination complex: 4 million m\u00b3/day, about 3.9 kWh/m\u00b3 at nameplate load (illustrative cluster).",
+    "materials": {
+      "concrete": 650000,
+      "steel": 180000,
+      "copper": 25000
+    },
+    "sea_only": true
+  },
+  {
+    "id": "sewage",
+    "name": "Wastewater treatment",
+    "category": "Water",
+    "asset": "water",
+    "cost": 290,
+    "days": 18,
+    "jobs": 5000,
+    "power": 140,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "sewage": 4000000,
+    "reclaim": 600000,
+    "desc": "Treats prior-day collected wastewater. Some advanced treatment is included; additional reuse needs a dedicated facility.",
+    "materials": {
+      "concrete": 101500,
+      "steel": 29000
+    }
+  },
+  {
+    "id": "reservoir",
+    "name": "Water storage reservoir",
+    "category": "Water",
+    "asset": "dam",
+    "cost": 220,
+    "days": 18,
+    "jobs": 2500,
+    "power": 25,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "reservoir": 18000000,
+    "desc": "Distributed closed potable-water reservoirs for drought, pipeline damage and emergency reserve (18M m\u00b3 per base cluster).",
+    "materials": {
+      "concrete": 77000,
+      "steel": 22000
+    }
+  },
+  {
+    "id": "pump",
+    "name": "High-rise pump & mains",
+    "category": "Water",
+    "asset": "substation",
+    "cost": 115,
+    "days": 9,
+    "jobs": 2200,
+    "power": 125,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "pressure": 18000000,
+    "desc": "Multiple high-rise pumping and pressure zones supporting a regional population cluster.",
+    "materials": {
+      "concrete": 40250,
+      "steel": 11500
+    }
+  },
+  {
+    "id": "recycle",
+    "name": "Material recovery center",
+    "category": "Recovery",
+    "asset": "warehouse",
+    "cost": 270,
+    "days": 14,
+    "jobs": 10000,
+    "power": 280,
+    "water": 40000,
+    "inputs": {
+      "solid_waste": 24000
+    },
+    "outputs": {
+      "scrap": 6000,
+      "plastic": 2000,
+      "glass": 2800,
+      "aggregate": 3200
+    },
+    "desc": "Regional materials recovery network; not all waste is recyclable.",
+    "materials": {
+      "concrete": 94500,
+      "steel": 27000
+    }
+  },
+  {
+    "id": "compost",
+    "name": "Compost and biogas",
+    "category": "Recovery",
+    "asset": "farm",
+    "cost": 160,
+    "days": 10,
+    "jobs": 6000,
+    "power": 25,
+    "water": 6000,
+    "inputs": {
+      "biowaste": 5000
+    },
+    "outputs": {
+      "fertilizer": 1400,
+      "gas": 280
+    },
+    "desc": "Organic material recovery and biogas.",
+    "materials": {
+      "concrete": 56000,
+      "steel": 16000
+    }
+  },
+  {
+    "id": "demolition",
+    "name": "Demolition recycling yard",
+    "category": "Recovery",
+    "asset": "mine",
+    "cost": 160,
+    "days": 10,
+    "jobs": 4500,
+    "power": 35,
+    "water": 8000,
+    "inputs": {
+      "rubble": 10000
+    },
+    "outputs": {
+      "aggregate": 7400,
+      "scrap": 900
+    },
+    "desc": "Crushes demolished buildings and recovers metals.",
+    "materials": {
+      "concrete": 56000,
+      "steel": 16000
+    }
+  },
+  {
+    "id": "ewaste",
+    "name": "Electronics recovery",
+    "category": "Recovery",
+    "asset": "factory",
+    "cost": 250,
+    "days": 15,
+    "jobs": 8000,
+    "power": 80,
+    "water": 18000,
+    "inputs": {
+      "e_waste": 1300
+    },
+    "outputs": {
+      "copper": 300,
+      "lithium": 40,
+      "plastic": 300
+    },
+    "desc": "Recovers valuable materials from old electronic products.",
+    "materials": {
+      "concrete": 87500,
+      "steel": 25000
+    }
+  },
+  {
+    "id": "hospital",
+    "name": "Hospital network",
+    "category": "Services",
+    "asset": "hospital",
+    "cost": 640,
+    "days": 30,
+    "jobs": 55000,
+    "power": 175,
+    "water": 15000,
+    "inputs": {
+      "medicine": 45
+    },
+    "outputs": {},
+    "health": 11000000,
+    "desc": "Regional medical network, staffing and medicines constrain service.",
+    "materials": {
+      "concrete": 224000,
+      "steel": 64000
+    }
+  },
+  {
+    "id": "school",
+    "name": "Schools & universities",
+    "category": "Services",
+    "asset": "school",
+    "cost": 350,
+    "days": 20,
+    "jobs": 55000,
+    "power": 90,
+    "water": 25000,
+    "inputs": {},
+    "outputs": {},
+    "education": 12000000,
+    "desc": "School and vocational networks with regional university affiliates; funded teaching and utilities govern participation.",
+    "materials": {
+      "concrete": 122500,
+      "steel": 35000
+    },
+    "university": 500000
+  },
+  {
+    "id": "fire",
+    "name": "Emergency services",
+    "category": "Services",
+    "asset": "fire",
+    "cost": 170,
+    "days": 10,
+    "jobs": 10000,
+    "power": 25,
+    "water": 10000,
+    "inputs": {},
+    "outputs": {},
+    "fire": 2400000,
+    "desc": "Regional fire brigades, inspections and water supply for 2.4 million people per cluster.",
+    "materials": {
+      "concrete": 59500,
+      "steel": 17000
+    }
+  },
+  {
+    "id": "telecom",
+    "name": "Telecom & data center",
+    "category": "Services",
+    "asset": "substation",
+    "cost": 280,
+    "days": 18,
+    "jobs": 12000,
+    "power": 180,
+    "water": 30000,
+    "inputs": {},
+    "outputs": {},
+    "telecom": 8000000,
+    "desc": "Communications for logistics, finance and public services.",
+    "materials": {
+      "concrete": 98000,
+      "steel": 28000
+    }
+  },
+  {
+    "id": "market",
+    "name": "Commercial services district",
+    "category": "Services",
+    "asset": "office",
+    "cost": 1450,
+    "days": 25,
+    "jobs": 1800000,
+    "power": 250,
+    "water": 25000,
+    "inputs": {
+      "goods": 450
+    },
+    "outputs": {},
+    "income": 90,
+    "desc": "Commercial and public-service district, supporting a regional employment cluster.",
+    "materials": {
+      "concrete": 192500,
+      "steel": 55000
+    }
+  },
+  {
+    "id": "park",
+    "name": "Urban parks & wetlands",
+    "category": "Services",
+    "asset": "forest",
+    "cost": 110,
+    "days": 7,
+    "jobs": 2000,
+    "power": 4,
+    "water": 12000,
+    "inputs": {},
+    "outputs": {},
+    "park": 1,
+    "desc": "Improves air, local heat and quality of life.",
+    "materials": {
+      "concrete": 38500,
+      "steel": 11000
+    }
+  },
+  {
+    "id": "shelter",
+    "name": "Emergency shelter network",
+    "category": "Services",
+    "asset": "school",
+    "cost": 180,
+    "days": 12,
+    "jobs": 6500,
+    "power": 20,
+    "water": 12000,
+    "inputs": {},
+    "outputs": {},
+    "shelter": 3500000,
+    "desc": "Emergency refuge, supplies, evacuation and civil protection for 3.5 million people per cluster.",
+    "materials": {
+      "concrete": 63000,
+      "steel": 18000
+    }
+  },
+  {
+    "id": "water_link",
+    "name": "Regional water interconnector",
+    "category": "Water",
+    "asset": "substation",
+    "cost": 1200,
+    "days": 55,
+    "jobs": 5000,
+    "power": 160,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "pipe": 20000000,
+    "desc": "Long-distance treated-water mains with pumping and leakage. Both ends and intermediate regions require capacity. 20M m\u00b3/day cluster.",
+    "materials": {
+      "steel": 280000,
+      "concrete": 410000,
+      "copper": 12000
+    }
+  },
+  {
+    "id": "water_reuse",
+    "name": "Advanced potable reuse",
+    "category": "Water",
+    "asset": "water",
+    "cost": 830,
+    "days": 40,
+    "jobs": 11000,
+    "power": 250,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "reclaim": 9000000,
+    "desc": "Advanced membrane and disinfection complex; reclaims only previously collected, treated wastewater. 9M m\u00b3/day rating.",
+    "materials": {
+      "steel": 120000,
+      "concrete": 350000,
+      "glass": 15000
+    }
+  },
+  {
+    "id": "grid_link",
+    "name": "Regional HVDC interconnector",
+    "category": "Power",
+    "asset": "substation",
+    "cost": 950,
+    "days": 50,
+    "jobs": 4000,
+    "power": 60,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "intertie": 22000,
+    "desc": "Long-distance HVDC transmission network. Transfers surplus power, with route losses and capacity limits at every region.",
+    "materials": {
+      "steel": 90000,
+      "concrete": 165000,
+      "copper": 160000
+    }
+  },
+  {
+    "id": "landfill",
+    "name": "Engineered residual waste park",
+    "category": "Recovery",
+    "asset": "mine",
+    "cost": 850,
+    "days": 50,
+    "jobs": 6500,
+    "power": 40,
+    "water": 5000,
+    "inputs": {},
+    "outputs": {},
+    "disposal": 120000,
+    "landfill": 800000000,
+    "materials": {
+      "concrete": 240000,
+      "steel": 60000,
+      "plastic": 30000
+    },
+    "desc": "Lined and monitored regional residual-waste disposal complex; finite 800M tonne modeled lifetime and 120,000 t/day throughput per cluster."
+  },
+  {
+    "id": "waste_energy",
+    "name": "Waste-to-energy complex",
+    "category": "Power",
+    "asset": "factory",
+    "cost": 720,
+    "days": 55,
+    "jobs": 5500,
+    "power": 20,
+    "water": 2000,
+    "inputs": {
+      "solid_waste": 30000
+    },
+    "outputs": {},
+    "generation": 350,
+    "capacity_factor": 0.82,
+    "emissions": 0.18,
+    "materials": {
+      "concrete": 240000,
+      "steel": 110000,
+      "copper": 15000
+    },
+    "desc": "Waste incineration and energy recovery, with modeled ash returned for material recovery. 350 MW nameplate per cluster."
+  },
+  {
+    "id": "coast_guard",
+    "name": "Flood defense and drainage",
+    "category": "Water",
+    "asset": "dam",
+    "cost": 1000,
+    "days": 90,
+    "jobs": 4000,
+    "power": 90,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "flood_protect": 12000000,
+    "materials": {
+      "concrete": 850000,
+      "steel": 140000,
+      "aggregate": 1000000
+    },
+    "desc": "Regional seawalls, levees, flood gates and backup drainage pumping; reduces flood damage when protecting an exposed area."
+  },
+  {
+    "id": "closed_cycle",
+    "name": "Closed-cycle advanced reactor",
+    "category": "Power",
+    "asset": "advanced_reactor",
+    "cost": 4800,
+    "days": 180,
+    "jobs": 9000,
+    "power": 0,
+    "water": 0,
+    "inputs": {
+      "uranium": 0.035
+    },
+    "outputs": {},
+    "generation": 4400,
+    "capacity_factor": 0.91,
+    "materials": {
+      "concrete": 2700000,
+      "steel": 650000,
+      "copper": 85000
+    },
+    "desc": "Research-dependent advanced fast-reactor scenario with recycled fuel and much lower fresh uranium consumption. Illustrative future fuel-cycle coefficient; still requires finite fresh feed."
+  },
+  {
+    "id": "geothermal",
+    "name": "Enhanced geothermal field",
+    "category": "Power",
+    "asset": "geothermal",
+    "cost": 3800,
+    "days": 150,
+    "jobs": 9000,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "generation": 2400,
+    "capacity_factor": 0.85,
+    "materials": {
+      "concrete": 850000,
+      "steel": 510000,
+      "copper": 85000
+    },
+    "desc": "Large distributed engineered geothermal cluster. Deep drilling and heat sustainability are scenario assumptions."
+  },
+  {
+    "id": "ash_recovery",
+    "name": "Residual material recovery",
+    "category": "Recovery",
+    "asset": "recovery",
+    "cost": 1100,
+    "days": 60,
+    "jobs": 10000,
+    "power": 220,
+    "water": 12000,
+    "inputs": {
+      "residue": 180000
+    },
+    "outputs": {
+      "aggregate": 145000,
+      "scrap": 5000,
+      "tailings": 30000
+    },
+    "desc": "Separates residual mineral materials for construction; unrecoverable tailings require permanent disposal.",
+    "materials": {
+      "concrete": 300000,
+      "steel": 100000
+    }
+  },
+  {
+    "id": "circular_sort",
+    "name": "Advanced circular sorting network",
+    "category": "Recovery",
+    "asset": "recovery",
+    "cost": 650,
+    "days": 40,
+    "jobs": 10000,
+    "power": 390,
+    "water": 42000,
+    "inputs": {
+      "solid_waste": 36000
+    },
+    "outputs": {
+      "scrap": 9000,
+      "plastic": 6000,
+      "glass": 5000,
+      "aggregate": 8000,
+      "residue": 8000
+    },
+    "desc": "Advanced processing recovers 28,000 tonnes of 36,000 tonnes per nominal day; residual mass tracked explicitly.",
+    "materials": {
+      "concrete": 94500,
+      "steel": 27000
+    }
+  },
+  {
+    "id": "research_campus",
+    "name": "Research university campus",
+    "category": "Services",
+    "asset": "campus",
+    "cost": 1200,
+    "days": 70,
+    "jobs": 70000,
+    "power": 80,
+    "water": 15000,
+    "inputs": {},
+    "outputs": {},
+    "education": 3000000,
+    "desc": "Specialized higher-education and technology research campus; expands funded places and research throughput.",
+    "materials": {
+      "concrete": 250000,
+      "steel": 85000,
+      "glass": 35000
+    },
+    "university": 3000000
+  },
+  {
+    "id": "repository",
+    "name": "Engineered tailings repository",
+    "category": "Recovery",
+    "asset": "repository",
+    "cost": 1800,
+    "days": 90,
+    "jobs": 6500,
+    "power": 40,
+    "water": 5000,
+    "inputs": {},
+    "outputs": {},
+    "disposal": 240000,
+    "landfill": 1200000000,
+    "materials": {
+      "concrete": 500000,
+      "steel": 90000,
+      "plastic": 100000
+    },
+    "desc": "Finite compartmentalized mineral tailings repository; costs land, structures, liner and transport."
+  },
+  {
+    "id": "hybrid_renewables",
+    "name": "Integrated wind and solar utility district",
+    "category": "Power",
+    "asset": "hybrid",
+    "cost": 2550,
+    "days": 160,
+    "jobs": 4000,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "generation": 5500,
+    "capacity_factor": 0.38,
+    "materials": {
+      "steel": 650000,
+      "concrete": 800000,
+      "glass": 350000,
+      "copper": 95000
+    },
+    "desc": "Large distributed hybrid park with variable wind and sunlight. Modeled capacity, weather dependence and paid equipment replacement; does not create fuel."
+  },
+  {
+    "id": "deep_geothermal",
+    "name": "Deep closed-loop geothermal district",
+    "category": "Power",
+    "asset": "deep_geothermal",
+    "cost": 7200,
+    "days": 365,
+    "jobs": 9000,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "generation": 4400,
+    "capacity_factor": 0.86,
+    "materials": {
+      "concrete": 1700000,
+      "steel": 1300000,
+      "copper": 180000
+    },
+    "desc": "Speculative future engineered closed-loop geothermal districts, subject to geographic heat potential and weather derating. Finite capital and land; illustrative technology."
+  },
+  {
+    "id": "mineral_recovery",
+    "name": "Mineral tailings beneficiation",
+    "category": "Recovery",
+    "asset": "mineral_recovery",
+    "cost": 2350,
+    "days": 120,
+    "jobs": 10000,
+    "power": 150,
+    "water": 18000,
+    "inputs": {
+      "tailings": 180000
+    },
+    "outputs": {
+      "aggregate": 176400,
+      "hazardous_waste": 3600
+    },
+    "desc": "Separates modeled nonhazardous mineral fractions for qualified construction fill. Remaining 2% hazardous reject requires permanent containment; illustrative recovery yield.",
+    "materials": {
+      "concrete": 550000,
+      "steel": 200000,
+      "copper": 18000
+    }
+  },
+  {
+    "id": "secure_repository",
+    "name": "Deep engineered containment facility",
+    "category": "Recovery",
+    "asset": "secure_repository",
+    "cost": 4500,
+    "days": 180,
+    "jobs": 6500,
+    "power": 40,
+    "water": 5000,
+    "inputs": {},
+    "outputs": {},
+    "disposal": 160000,
+    "landfill": 2600000000,
+    "materials": {
+      "concrete": 1200000,
+      "steel": 260000,
+      "plastic": 200000
+    },
+    "desc": "Paid expansion of finite lined and engineered containment volume, preserving previously deposited waste. Restricted to hazardous rejects and overflow."
+  },
+  {
+    "id": "aquifer_station",
+    "name": "Groundwater monitoring and treatment",
+    "category": "Water",
+    "asset": "aquifer",
+    "cost": 510,
+    "days": 50,
+    "jobs": 6000,
+    "power": 150,
+    "water": 0,
+    "inputs": {},
+    "outputs": {},
+    "water_out": 1100000,
+    "resource": "aquifer",
+    "desc": "Withdraws from finite regional groundwater reserves, subject to recharge and drought.",
+    "materials": {
+      "concrete": 150000,
+      "steel": 60000,
+      "copper": 14000
+    }
+  },
+  {
+    "id": "regenerative_farm",
+    "name": "Regenerative grain and pulse farm",
+    "category": "Food",
+    "asset": "regenerative_farm",
+    "cost": 320,
+    "days": 40,
+    "jobs": 2500,
+    "power": 22,
+    "water": 13000,
+    "inputs": {
+      "fertilizer": 5,
+      "fuel": 5
+    },
+    "outputs": {
+      "grain": 190,
+      "protein": 18
+    },
+    "land": "fertile",
+    "desc": "Crop rotation and cover crops reduce modeled erosion and fertilizer demand. Output is illustrative.",
+    "materials": {
+      "concrete": 63000,
+      "steel": 18000
+    }
+  },
+  {
+    "id": "bank_branch",
+    "name": "Regional commercial bank",
+    "category": "Services",
+    "asset": "bank",
+    "cost": 750,
+    "days": 35,
+    "jobs": 120000,
+    "power": 40,
+    "water": 2000,
+    "inputs": {},
+    "outputs": {},
+    "income": 12,
+    "desc": "Adds regional private credit service capacity. Lending remains limited by capital and reserve requirements.",
+    "materials": {
+      "concrete": 90000,
+      "steel": 30000,
+      "glass": 20000
+    },
+    "bank_capacity": 120000
+  },
+  {
+    "id": "renewal_works",
+    "name": "Equipment refurbishment works",
+    "category": "Recovery",
+    "asset": "renewal_works",
+    "cost": 580,
+    "days": 40,
+    "jobs": 12000,
+    "power": 150,
+    "water": 6000,
+    "inputs": {
+      "scrap": 6000,
+      "copper": 120,
+      "plastic": 120
+    },
+    "outputs": {
+      "steel": 4500,
+      "residue": 1740
+    },
+    "desc": "Recovers metals and industrial materials from replaced components; residue remains in the waste stream.",
+    "materials": {
+      "concrete": 150000,
+      "steel": 60000
+    }
+  },
+  {
+    "id": "emergency_depot",
+    "name": "Preserved food logistics campus",
+    "category": "Food",
+    "asset": "warehouse",
+    "cost": 4800,
+    "days": 180,
+    "jobs": 6000,
+    "power": 100,
+    "water": 10000,
+    "inputs": {},
+    "outputs": {},
+    "cold": 600000,
+    "desc": "Modular sealed grain silos, canning and preserved warehouses; each paid scale stores up to 20 million tonnes. Expanded sites can target 92 gross days to allow for spoilage during a 90-day embargo.",
+    "materials": {
+      "concrete": 1680000,
+      "steel": 480000
+    },
+    "reserve_storage": 20000000
+  },
+  {
+    "id": "agro_cooperative",
+    "name": "Diversified agricultural cooperative",
+    "category": "Services",
+    "asset": "regenerative_farm",
+    "cost": 7450,
+    "days": 210,
+    "jobs": 1800000,
+    "power": 340,
+    "water": 105000,
+    "inputs": {
+      "goods": 450,
+      "fertilizer": 95
+    },
+    "outputs": {
+      "staple": 3400,
+      "produce": 4500,
+      "protein": 850,
+      "food_oil": 375
+    },
+    "income": 90,
+    "desc": "An electrified regional farm-network and food processing cooperative. Retains commercial-service jobs; produces several food groups with paid fertilizer, water, electricity and fertile catchment. Production is representative of contracted regional acreage, not a single rooftop.",
+    "materials": {
+      "concrete": 1040000,
+      "steel": 298000
+    },
+    "land": "fertile"
+  },
+  {
+    "id": "circular_goods",
+    "name": "Circular goods and repair district",
+    "category": "Services",
+    "asset": "warehouse",
+    "cost": 6800,
+    "days": 160,
+    "jobs": 1800000,
+    "power": 410,
+    "water": 90000,
+    "inputs": {
+      "plastic": 6500,
+      "scrap": 6500
+    },
+    "outputs": {
+      "goods": 12000,
+      "residue": 1000
+    },
+    "income": 90,
+    "desc": "Regional remanufacturing and repair network turns recovered plastic and scrap into durable basic goods, using finite electricity, water and materials. Output runs only to fill local demand and buffer; retained service jobs depend on supplied goods.",
+    "materials": {
+      "concrete": 920000,
+      "steel": 275000
+    }
+  }
+]

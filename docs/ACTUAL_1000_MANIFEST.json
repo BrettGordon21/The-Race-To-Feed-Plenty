@@ -1,0 +1,339 @@
+{
+  "summary": {
+    "completed_days": 365000,
+    "completed_years": 1000.0,
+    "target_day": 450580,
+    "end_day": 450580,
+    "complete": true,
+    "remaining_days": 0,
+    "population": 8167915745.990077,
+    "global_final": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0,
+      "poverty": 0.019157950630612316,
+      "health": 1.0,
+      "education": 1.0,
+      "waste_pressure": 0.02911959676953188,
+      "employment": 1.0
+    },
+    "global_min_essential_coverage": {
+      "food": 0.982685717416102,
+      "water": 1.0,
+      "power": 0.999753939126919
+    },
+    "peak_waste_pressure": 0.0462034695698299,
+    "regional_daily_extrema_monitored_days": 167170,
+    "regional_daily_extrema": {
+      "0": {
+        "food": 1.0,
+        "water": 1.0,
+        "power": 1.0
+      },
+      "1": {
+        "food": 1.0,
+        "water": 1.0,
+        "power": 1.0
+      },
+      "2": {
+        "food": 1.0,
+        "water": 1.0,
+        "power": 0.998376680718737
+      },
+      "3": {
+        "food": 1.0,
+        "water": 1.0,
+        "power": 1.0
+      },
+      "4": {
+        "food": 1.0,
+        "water": 1.0,
+        "power": 1.0
+      },
+      "5": {
+        "food": 1.0,
+        "water": 1.0,
+        "power": 1.0
+      },
+      "6": {
+        "food": 1.0,
+        "water": 1.0,
+        "power": 1.0
+      },
+      "7": {
+        "food": 1.0,
+        "water": 1.0,
+        "power": 1.0
+      }
+    },
+    "global_threshold_failures_enhanced_reports": 39,
+    "current_goal_days": 123117,
+    "longest_goal_days": 225205,
+    "current_extended_days": 123117,
+    "longest_extended_days": 187539,
+    "cohorts": {
+      "children": 1899961892.91401,
+      "adults": 4343003676.772276,
+      "seniors": 1924950176.303784
+    },
+    "elections_held": 62,
+    "elections_won": 62,
+    "last_turnout": 0.779186744362365,
+    "all_segment_invariants_empty": true
+  },
+  "segments": [
+    {
+      "report": "ACTUAL_1000_SEGMENT_1.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_1.save.json",
+      "start_day": 85580,
+      "end_day": 107480,
+      "engine_days": 21900,
+      "report_sha256": "74bbf7132741a74b085068cd14d19824dc1d944c0421d1dd220598008997d9ca",
+      "snapshot_sha256": "435c7c1ad462dc94192a37e32ded864b81ef813b1757291905d2d14b008d9330",
+      "threshold_failure_days": null,
+      "regional_extrema_recorded": false
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_2.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_2.save.json",
+      "start_day": 107480,
+      "end_day": 113320,
+      "engine_days": 5840,
+      "report_sha256": "a11f7aa35b5da5208c698c7a2ea39614bc25002290db149050fbbe17728971cc",
+      "snapshot_sha256": "ad13e0c51988b936bd855ec80643b337e6fdc811c22b783d10539f16ec5cca7a",
+      "threshold_failure_days": null,
+      "regional_extrema_recorded": false
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_3.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_3.save.json",
+      "start_day": 113320,
+      "end_day": 163325,
+      "engine_days": 50005,
+      "report_sha256": "a02010f3a0aaf6014152e4e22af35087e64422694354a6cfbbf118041f876ee5",
+      "snapshot_sha256": "4003ed8d9f06f91caa6b024e367a91622bd081f964e40f6c1c9a3639a039e78b",
+      "threshold_failure_days": null,
+      "regional_extrema_recorded": false
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_4.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_4.save.json",
+      "start_day": 163325,
+      "end_day": 187050,
+      "engine_days": 23725,
+      "report_sha256": "b0ee7d71b52c014b814c402511c1953431e3533279fad35a32a6672a199a5c18",
+      "snapshot_sha256": "f7154046e0e66e61c1760c71b71f1c9747e98ccfec3a23af4a79132d3fc1fe54",
+      "threshold_failure_days": null,
+      "regional_extrema_recorded": false
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_5.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_5.save.json",
+      "start_day": 187050,
+      "end_day": 196175,
+      "engine_days": 9125,
+      "report_sha256": "4bac1cc45665bd4113b9281a9fad571e32bc14f6733d66d827faeb8516645f8f",
+      "snapshot_sha256": "34f8df658a5329ff6e2126b2753032434b6cd433ab8bc0724506d610ac80e7a1",
+      "threshold_failure_days": null,
+      "regional_extrema_recorded": false
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_6.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_6.save.json",
+      "start_day": 196175,
+      "end_day": 200190,
+      "engine_days": 4015,
+      "report_sha256": "a163d89b36188008136c95fca64ef231131d4dedd1e9bd60db99b6065d98e9c9",
+      "snapshot_sha256": "b14a7f54973647890f32a01a8f555f71c7d607571be7e0e8aea841aa5537d2d5",
+      "threshold_failure_days": null,
+      "regional_extrema_recorded": false
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_7.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_7.save.json",
+      "start_day": 200190,
+      "end_day": 203475,
+      "engine_days": 3285,
+      "report_sha256": "72d8d2f94f6db0325fcd76b6771de7d8b81d8a4c538f2b81430d7e4bc4ea36a5",
+      "snapshot_sha256": "72fd72d6b1bef28b04683aeb5492a0b90bf093cf59d0e8828d98f7f97cb68d8c",
+      "threshold_failure_days": null,
+      "regional_extrema_recorded": false
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_8.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_8.save.json",
+      "start_day": 203475,
+      "end_day": 206030,
+      "engine_days": 2555,
+      "report_sha256": "b0fb291c8875d8eaec9725d89f956f469914bfc48c64b304b40b7aeb65e2d6cc",
+      "snapshot_sha256": "1b22c6701af78e673fca3e687018eda7db6818695131fd59bbb6d322c2f18698",
+      "threshold_failure_days": null,
+      "regional_extrema_recorded": false
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_9.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_9.save.json",
+      "start_day": 206030,
+      "end_day": 212600,
+      "engine_days": 6570,
+      "report_sha256": "d9c95bc1519cb15c56dbb90d863eb3400b31d40a483ed4c8ecd9cfec6236ff16",
+      "snapshot_sha256": "570251532709a56695219e92bfc6c6e68575a649d6e1555079ee0247f65f75f2",
+      "threshold_failure_days": null,
+      "regional_extrema_recorded": false
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_10.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_10.save.json",
+      "start_day": 212600,
+      "end_day": 233405,
+      "engine_days": 20805,
+      "report_sha256": "4eba420d26f580002fca539fca189d5ac83aafeba38bfab6b34937ac1ffa6ce2",
+      "snapshot_sha256": "4f71595265f0de1ae14e9999e5cc8c8dfc02214081a23c17c3e4577ae6cfb6c3",
+      "threshold_failure_days": null,
+      "regional_extrema_recorded": false
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_11.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_11.save.json",
+      "start_day": 233405,
+      "end_day": 236325,
+      "engine_days": 2920,
+      "report_sha256": "7860e94f380fc987e0f0e131ccf37e0e3303172a2fd8a3d02acf9e3f238d67f8",
+      "snapshot_sha256": "c8346476145d2c32c37536fb5760bc68b6cbc228a56d5fdf065226bcb4a52467",
+      "threshold_failure_days": null,
+      "regional_extrema_recorded": false
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_12.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_12.save.json",
+      "start_day": 236325,
+      "end_day": 239610,
+      "engine_days": 3285,
+      "report_sha256": "8d195ec796037201c5a918943caa60a7e11e597da39d3b7e6f83bad423c7382e",
+      "snapshot_sha256": "8606ea95c25d918d6d66a82849a10a9d7e6589740ace2af56fa32bd3898b9e7a",
+      "threshold_failure_days": null,
+      "regional_extrema_recorded": false
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_13.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_13.save.json",
+      "start_day": 239610,
+      "end_day": 242530,
+      "engine_days": 2920,
+      "report_sha256": "062d1347430940c86b83841cfc630895d0a468311bd7678cad55f0168851f80f",
+      "snapshot_sha256": "3285241227787797aa0f7119b6eefa2c69e43aadc60e53fca51a51a7e2de5bcf",
+      "threshold_failure_days": null,
+      "regional_extrema_recorded": false
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_14.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_14.save.json",
+      "start_day": 242530,
+      "end_day": 246545,
+      "engine_days": 4015,
+      "report_sha256": "534f3e1b132c074b4bfdac6c2db4f2eae4ffe96373006109ebebb13da51a1f38",
+      "snapshot_sha256": "2d1af60751750636d66f8e77018b903a9071bcf2d3a116db6587c92bdd6f1879",
+      "threshold_failure_days": null,
+      "regional_extrema_recorded": false
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_15.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_15.save.json",
+      "start_day": 246545,
+      "end_day": 273920,
+      "engine_days": 27375,
+      "report_sha256": "63eb12c704f6716c2bce7224276e254eb242a25520926a1d4cf453360fece002",
+      "snapshot_sha256": "bb608845d6299e50fd2b8b60ec308e29d7fb7a95b9fc259afd444dd71b18938b",
+      "threshold_failure_days": null,
+      "regional_extrema_recorded": false
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_16.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_16.save.json",
+      "start_day": 273920,
+      "end_day": 283410,
+      "engine_days": 9490,
+      "report_sha256": "233006ad2d07e844cdd24fc52a37837fbcbeea826cd2952f60cb034eb79e75af",
+      "snapshot_sha256": "48fd27d92772c699fd39001179e641b42ed05fb461ace9290df8f9fabcbbd3a5",
+      "threshold_failure_days": null,
+      "regional_extrema_recorded": false
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_17.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_17.save.json",
+      "start_day": 283410,
+      "end_day": 292900,
+      "engine_days": 9490,
+      "report_sha256": "21718c3ba39064cf80af2d8e7e783ba317db1d9e509165c3cf29587e6a667947",
+      "snapshot_sha256": "395c189e2ed30750e602924e9c33e12f875e3dac9abd85757b9625646a417cdb",
+      "threshold_failure_days": 0,
+      "regional_extrema_recorded": true
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_18.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_18.save.json",
+      "start_day": 292900,
+      "end_day": 303120,
+      "engine_days": 10220,
+      "report_sha256": "5ff2b8397496ce834ce4c962680e772a6662df4186b4a4230de65fd47048ce7f",
+      "snapshot_sha256": "7a7d19031115f3d8cd39148e9660bf1c4685e6340808e9cd69998394521c9132",
+      "threshold_failure_days": 0,
+      "regional_extrema_recorded": true
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_19.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_19.save.json",
+      "start_day": 303120,
+      "end_day": 332685,
+      "engine_days": 29565,
+      "report_sha256": "255cfff48c6c3a99a911804feae3861c3c623c647ddb11bff07f5726f4c4f2ef",
+      "snapshot_sha256": "94b965a010e43d8feb8055dcaed2c10e3f2f5e0154436be1ec61370a93b92f23",
+      "threshold_failure_days": 39,
+      "regional_extrema_recorded": true
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_20.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_20.save.json",
+      "start_day": 332685,
+      "end_day": 359330,
+      "engine_days": 26645,
+      "report_sha256": "0305f041d8ac6d3e0d5dcd73f3215e63a05ea13d2b40dd560ffc6502dce05f67",
+      "snapshot_sha256": "a43f3c1dd313390cbe6d629994e2b5236eaabc5c45a850c1f547878e2b23dbe3",
+      "threshold_failure_days": 0,
+      "regional_extrema_recorded": true
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_21.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_21.save.json",
+      "start_day": 359330,
+      "end_day": 370645,
+      "engine_days": 11315,
+      "report_sha256": "dc24403d0649d76bcadc5f83cde2e7d86ffc305c71bf0e57a2cae42f5159a19d",
+      "snapshot_sha256": "9e2adf5553194f1dd13dd6a4153528ea011367fba8481e686d41cf3cafe036d5",
+      "threshold_failure_days": 0,
+      "regional_extrema_recorded": true
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_22.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_22.save.json",
+      "start_day": 370645,
+      "end_day": 395100,
+      "engine_days": 24455,
+      "report_sha256": "ceed19e48b9cd2f601f0d443505f668d04fd0d51906e8741595244314d079526",
+      "snapshot_sha256": "51bebcd8182cac509b7fb5c1a3ff3a8443535dfba171bbe187c7f13bb62dfcc1",
+      "threshold_failure_days": 0,
+      "regional_extrema_recorded": true
+    },
+    {
+      "report": "ACTUAL_1000_SEGMENT_23.json",
+      "snapshot": "ACTUAL_1000_SEGMENT_23.save.json",
+      "start_day": 395100,
+      "end_day": 450580,
+      "engine_days": 55480,
+      "report_sha256": "bf2fb0cafeafb45a1bc5ec65acb26d6b4a8545e06eb5829a2d4310fd870924ae",
+      "snapshot_sha256": "fcf9ba22fee0741b8910b366fd1b9676f2ccbfe8e6c438e99d510a2effa59b44",
+      "threshold_failure_days": 0,
+      "regional_extrema_recorded": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ACTUAL ENGINE START day=1180580 target=1182405 daily steps=1825
+YEAR 1.0 DAY 1180945 POP 9470398689.07663 FOOD 1.0 WATER 1.0 POWER 1.0 WASTE 0.02896487962817 URANIUM 6582420.56777343 GOAL 853482 EXTENDED 853482 RESEARCH { "circular_economy": 1.0, "closed_cycle": 1.0, "geothermal": 1.0, "regenerative_materials": 1.0, "renewable_transition": 1.0 } REFITS 17 FLAGS []
+YEAR 2.0 DAY 1181310 POP 9470411386.62025 FOOD 1.0 WATER 1.0 POWER 1.0 WASTE 0.02891453580561 URANIUM 6582420.56777343 GOAL 853847 EXTENDED 853847 RESEARCH { "circular_economy": 1.0, "closed_cycle": 1.0, "geothermal": 1.0, "regenerative_materials": 1.0, "renewable_transition": 1.0 } REFITS 17 FLAGS []
+YEAR 3.0 DAY 1181675 POP 9468130129.23284 FOOD 1.0 WATER 1.0 POWER 1.0 WASTE 0.02895018404806 URANIUM 6582420.56777343 GOAL 854212 EXTENDED 854212 RESEARCH { "circular_economy": 1.0, "closed_cycle": 1.0, "geothermal": 1.0, "regenerative_materials": 1.0, "renewable_transition": 1.0 } REFITS 17 FLAGS []
+YEAR 4.0 DAY 1182040 POP 9468003693.77212 FOOD 1.0 WATER 1.0 POWER 1.0 WASTE 0.02892281807634 URANIUM 6582420.56777343 GOAL 854577 EXTENDED 854577 RESEARCH { "circular_economy": 1.0, "closed_cycle": 1.0, "geothermal": 1.0, "regenerative_materials": 1.0, "renewable_transition": 1.0 } REFITS 17 FLAGS []
+YEAR 5.0 DAY 1182405 POP 9465249412.51218 FOOD 1.0 WATER 1.0 POWER 1.0 WASTE 0.02888056382159 URANIUM 6582420.56777343 GOAL 854942 EXTENDED 854942 RESEARCH { "circular_economy": 1.0, "closed_cycle": 1.0, "geothermal": 1.0, "regenerative_materials": 1.0, "renewable_transition": 1.0 } REFITS 17 FLAGS []
+FINAL 1825 days; elapsed ms 18209 longest legacy 854942 longest extended 854942

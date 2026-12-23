@@ -1,0 +1,21 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS multi-hop route across regions
+PASS route has finite throughput and transit losses
+PASS network conserves source water plus delivery and leakage
+PASS unmet need is not generated magically
+PASS missing interconnector prevents delivery
+PASS reserve fill reuses residual capacity rather than inventing new throughput
+PASS alternate path bypasses exhausted transit node
+PASS daily external supply quota enforced
+PASS same-day quota cannot be reused
+PASS finite external deposit enforced
+PASS exhausted mineral reserve does not become negative
+PASS water cannot be silently imported by freight
+PASS large utility complexes do not increase tower height limits
+PASS oversized housing construction rejected
+PASS normal funded in-place expansion starts
+PASS old capacity stays operational during expansion
+PASS freight continues during expansion
+PASS expanded capacity activates on completion
+UTILITY TEST RESULT: 0 failure(s)

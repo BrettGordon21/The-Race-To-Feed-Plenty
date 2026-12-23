@@ -1,0 +1,90 @@
+[
+  {
+    "seed": 1,
+    "start_day": 1545580,
+    "end_day": 1545640,
+    "min_local_power": 0.6622686216283846,
+    "min_global_power": 0.947247768689552,
+    "min_food": 1.0,
+    "min_water": 0.9890940924596909,
+    "unserved_mwh": 34896715.694761574,
+    "line_loss_mwh": 1429567.2801406235,
+    "interregional_received_mwh": 27523694.089796003,
+    "battery_discharge_mwh": 0.0,
+    "battery_charge_input_mwh": 5367424.224505398,
+    "curtailment_mwh": 5675620587.258781,
+    "end_local_power": 1.0,
+    "threshold_failure_days": 4,
+    "flags": [],
+    "exact_public_residual": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 2,
+    "start_day": 1545580,
+    "end_day": 1545640,
+    "min_local_power": 0.6164225272402727,
+    "min_global_power": 0.940089481797971,
+    "min_food": 1.0,
+    "min_water": 0.9788216278728267,
+    "unserved_mwh": 39667844.27613106,
+    "line_loss_mwh": 1308602.7541446774,
+    "interregional_received_mwh": 25194744.16524118,
+    "battery_discharge_mwh": 0.0,
+    "battery_charge_input_mwh": 5771163.216171079,
+    "curtailment_mwh": 5734826050.773848,
+    "end_local_power": 1.0,
+    "threshold_failure_days": 4,
+    "flags": [],
+    "exact_public_residual": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 3,
+    "start_day": 1545580,
+    "end_day": 1545640,
+    "min_local_power": 0.6648106763333879,
+    "min_global_power": 0.9476447438358943,
+    "min_food": 1.0,
+    "min_water": 0.9894715903718726,
+    "unserved_mwh": 34635593.101464555,
+    "line_loss_mwh": 1502084.28531515,
+    "interregional_received_mwh": 28919875.92359927,
+    "battery_discharge_mwh": 0.0,
+    "battery_charge_input_mwh": 5008099.967858467,
+    "curtailment_mwh": 5711961946.649434,
+    "end_local_power": 1.0,
+    "threshold_failure_days": 4,
+    "flags": [],
+    "exact_public_residual": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 4,
+    "start_day": 1545580,
+    "end_day": 1545640,
+    "min_local_power": 0.6105924458333277,
+    "min_global_power": 0.9391793075585595,
+    "min_food": 1.0,
+    "min_water": 0.9772463108284013,
+    "unserved_mwh": 40273149.78819807,
+    "line_loss_mwh": 1344782.8248020578,
+    "interregional_received_mwh": 25891325.019290205,
+    "battery_discharge_mwh": 0.0,
+    "battery_charge_input_mwh": 5372302.915012833,
+    "curtailment_mwh": 5683416437.723315,
+    "end_local_power": 1.0,
+    "threshold_failure_days": 4,
+    "flags": [],
+    "exact_public_residual": [
+      0,
+      0
+    ]
+  }
+]

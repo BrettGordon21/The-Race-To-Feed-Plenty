@@ -1,0 +1,56 @@
+{
+  "bank_loss_m": 36115535.7183595,
+  "days": 1825,
+  "end": 872155,
+  "essential_failure_days": 0,
+  "final_crude": 0.0,
+  "final_food": 1.0,
+  "final_gas": 0.0,
+  "final_population": 9455882228.53973,
+  "final_poverty": 0.0224597934467105,
+  "final_power": 1.0,
+  "final_water": 1.0,
+  "initial_crude": 208974192321.708,
+  "initial_gas": 164866943842.873,
+  "invariant_issues": [],
+  "migration": {
+    "cohort_errors": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "day": 872130,
+    "deposit_error": 0.0,
+    "links": [],
+    "population_error": 0.0
+  },
+  "minimum_food": 1.0,
+  "minimum_power": 1.0,
+  "minimum_water": 1.0,
+  "peak_poverty": 0.154259138550486,
+  "peak_waste": 0.0298724901202955,
+  "poverty_failure_days": 70,
+  "reserve_days_end": [
+    14.0,
+    14.0,
+    14.0,
+    14.0,
+    14.0,
+    14.0,
+    14.0,
+    14.0
+  ],
+  "reserve_days_start": [
+    14.0,
+    14.0,
+    14.0,
+    14.0,
+    14.0,
+    14.0,
+    14.0,
+    14.0
+  ],
+  "start": 870330,
+  "threshold_failure_days": 70,
+  "waste_failure_days": 0
+}

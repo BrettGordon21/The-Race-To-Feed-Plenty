@@ -1,0 +1,177 @@
+{
+  "anchor_sha256": "67c0170a25c0f08b67e8d0fa75286ff83b83bcdf770620a5570e368496a1735b",
+  "start": 815580,
+  "target": 1180580,
+  "end": 1180580,
+  "ticks": 365000,
+  "complete": true,
+  "segments": [
+    {
+      "report": "SEGMENT_01.json",
+      "save": "SEGMENT_01.save.json",
+      "start_day": 815580,
+      "end_day": 835655,
+      "days": 20075,
+      "threshold_failures": 0,
+      "report_sha256": "670903e02f00b46301bb6497ae34160e777fccf3f971fbeb6ebc483562f3fe95",
+      "save_sha256": "90ea29a53f0c29829440645f26f5b33bdbd3791eeb5f6fa5d1cc73c21ddb3208",
+      "population": 9418385065.345106,
+      "log_sha256": "74e94b6db5d60c16518ef833b65065909df3a67a517d26b71d9df7cf4c731da3",
+      "logged_year_end_observations": 55
+    },
+    {
+      "report": "SEGMENT_02.json",
+      "save": "SEGMENT_02.save.json",
+      "start_day": 835655,
+      "end_day": 842955,
+      "days": 7300,
+      "threshold_failures": 0,
+      "report_sha256": "0517596184f2a55273e60716d239f64e5595a9217b15b103e6064e8779f003d9",
+      "save_sha256": "03886673144525c8383a90f3af12ce72b6469b7a6417f0bc5c712602b43a5761",
+      "population": 9427411337.08902,
+      "log_sha256": "c1bcfdc4743f8bf6d8c57c9c6cb691f3096cc0bb4e9fed2dfdf55fa182e1a80e",
+      "logged_year_end_observations": 20
+    },
+    {
+      "report": "SEGMENT_03.json",
+      "save": "SEGMENT_03.save.json",
+      "start_day": 842955,
+      "end_day": 866680,
+      "days": 23725,
+      "threshold_failures": 0,
+      "report_sha256": "42685ab728b97a5699a64c88ee20121dc47c513d844c55406c7bd041f72ca1a9",
+      "save_sha256": "862f1626c7447b05867bc4935f3bc4e8ece32766e177390957ef98dbea25f26c",
+      "population": 9446991375.625576,
+      "log_sha256": "fb242f3fbc54cfc75cd51d08cdafc2f581eedb5f0f1c05b3895c4d49c6de46f1",
+      "logged_year_end_observations": 65
+    },
+    {
+      "report": "SEGMENT_04.json",
+      "save": "SEGMENT_04.save.json",
+      "start_day": 866680,
+      "end_day": 890405,
+      "days": 23725,
+      "threshold_failures": 0,
+      "report_sha256": "f2021a53edb2802e603005e9bcd47d52d44ffeb37eca9b5bbb7f27a8344efaad",
+      "save_sha256": "7e8d1c3a80cb3899d565c18fb9262b5cbdca903fcec3f1d910bcaa75f4ec1dda",
+      "population": 9461122616.148815,
+      "log_sha256": "87d8e60752c14f9ad63945e45b24b2da56229da140b87f81a4ceec42be7d70b7",
+      "logged_year_end_observations": 65
+    },
+    {
+      "report": "SEGMENT_05.json",
+      "save": "SEGMENT_05.save.json",
+      "start_day": 890405,
+      "end_day": 903180,
+      "days": 12775,
+      "threshold_failures": 0,
+      "report_sha256": "2056097d21961cd290f3594e02a5c781b8e4c9e0bce893983f5fe83620fd004b",
+      "save_sha256": "9b79104d31374197caa6ff1da3870742f48294346f7a8d9f5a6c059510dac206",
+      "population": 9464025667.987047,
+      "log_sha256": "1a93e3bc1132f5cf1e4cb6f15896d3cd9c10e7e833ad79ba38353f67fbc0aa4f",
+      "logged_year_end_observations": 35
+    },
+    {
+      "report": "SEGMENT_06.json",
+      "save": "SEGMENT_06.save.json",
+      "start_day": 903180,
+      "end_day": 945155,
+      "days": 41975,
+      "threshold_failures": 0,
+      "report_sha256": "fad7dfb6c6c5da43c5ccb4f3faaa674459a7d6f40dd6fe1eaadef2de139fdd22",
+      "save_sha256": "424b2a8632932a82bbce4f8d3dff658b48710663e4f7afd820eebe6a33fcd4e8",
+      "population": 9458476313.393705,
+      "log_sha256": "bdaf2ddf434f1b3e1b55359c851a7112a175f9f946ab75c676dde31e3b09a4e2",
+      "logged_year_end_observations": 115
+    },
+    {
+      "report": "SEGMENT_07.json",
+      "save": "SEGMENT_07.save.json",
+      "start_day": 945155,
+      "end_day": 1010855,
+      "days": 65700,
+      "threshold_failures": 0,
+      "report_sha256": "0cc4f5e7d51a5276f4de170efb08377a89a42a6a0cfa988fba399d9e6cdc906f",
+      "save_sha256": "5d832483433e79732781ef21a9c08084b63fc25bbf9824ddad4803bb1f6d9ece",
+      "population": 9446966294.70978,
+      "log_sha256": "5364991ca0298878fa0c3c61bfb17eedb1e16b6a78f0dd9c639bf8b2ad5497fc",
+      "logged_year_end_observations": 180
+    },
+    {
+      "report": "SEGMENT_08.json",
+      "save": "SEGMENT_08.save.json",
+      "start_day": 1010855,
+      "end_day": 1082030,
+      "days": 71175,
+      "threshold_failures": 0,
+      "report_sha256": "a48751de9eaddabbedaa11d30cf74117377ec425bf0d0d0ec68b8fba76b15424",
+      "save_sha256": "2fc75639012f044d67df3524975fde2bcc98e972ab630c76f02ff36047aaae14",
+      "population": 9468293038.133768,
+      "log_sha256": "5cd15417bd2bcbbbf1aa1033d0db451ae64f333721831afdca957395bdfbdb44",
+      "logged_year_end_observations": 195
+    },
+    {
+      "report": "SEGMENT_09.json",
+      "save": "SEGMENT_09.save.json",
+      "start_day": 1082030,
+      "end_day": 1180580,
+      "days": 98550,
+      "threshold_failures": 0,
+      "report_sha256": "6b023ef56872bad25fa56a32e7293eab7f62e11a3c854c720ab1ce4f9c4441a3",
+      "save_sha256": "0ea3434be6f9b03fa4ffe744932e960a16b78b0e9300df8fc5bc164fc410fc55",
+      "population": 9471624331.400887,
+      "log_sha256": "beabe9618cb65d67ea9005403e7aeaf7b25823daec8887b3147c1280a24ea28e",
+      "logged_year_end_observations": 270
+    }
+  ],
+  "threshold_failure_days": 0,
+  "regional_minimum": {
+    "0": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0
+    },
+    "1": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0
+    },
+    "2": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0
+    },
+    "3": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0
+    },
+    "4": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0
+    },
+    "5": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0
+    },
+    "6": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0
+    },
+    "7": {
+      "food": 1.0,
+      "water": 1.0,
+      "power": 1.0
+    }
+  },
+  "global_minimum": {
+    "food": 1.0,
+    "water": 1.0,
+    "power": 1.0
+  },
+  "worst_waste": 0.0305178516657222,
+  "maximum_poverty": 0.0229882705828025
+}

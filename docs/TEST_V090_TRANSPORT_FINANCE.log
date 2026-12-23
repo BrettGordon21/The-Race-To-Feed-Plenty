@@ -1,0 +1,32 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS shared bus and car road capacity
+PASS passengers cannot exceed requested trips
+PASS interregional departures, arrivals and rail intermediate capacities reconcile
+PASS regional passenger capacity 0
+PASS regional passenger capacity 1
+PASS regional passenger capacity 2
+PASS regional passenger capacity 3
+PASS regional passenger capacity 4
+PASS regional passenger capacity 5
+PASS regional passenger capacity 6
+PASS regional passenger capacity 7
+PASS interregional network moves passengers
+PASS fuel-starved aircraft and motor coaches cannot carry passengers
+PASS failed native command uses functional Godot passenger fallback
+PASS mismatched arrival count is detected
+PASS sector deposits and loans reconcile to banking aggregate
+PASS company-tax ledger and sum of independent sector payments reconcile
+PASS paid profits tax enters public cash
+PASS company-to-company paid procurement conserves funds
+PASS zero company tax stops company tax receipts
+PASS 50 percent retirement budget pays half the benefit and changes coverage
+PASS public revenue, spending, financing and cash reconcile
+PASS drivers cannot travel through unrelated buildings
+PASS sidewalk paths can connect adjacent developments
+PASS road-connected drivers can reach destination
+PASS train sample walks to stops, rides real rail and walks to destination
+PASS new snapshot reloads
+PASS company tax policy and receipts persist
+PASS business accounts and passenger network persist
+V090 TEST: 0 failure(s)

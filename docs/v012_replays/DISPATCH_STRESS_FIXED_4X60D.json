@@ -1,0 +1,98 @@
+[
+  {
+    "seed": 1,
+    "start_day": 1545580,
+    "end_day": 1545640,
+    "min_local_power": 0.6647776858837573,
+    "min_global_power": 0.9476395652144364,
+    "min_food": 1.0,
+    "min_water": 0.9896422091001643,
+    "unserved_mwh": 31284862.070268396,
+    "line_loss_mwh": 1429567.2801406235,
+    "interregional_received_mwh": 27523694.089796003,
+    "battery_discharge_mwh": 3615251.97246256,
+    "storage_remaining_after_blackout_mwh": 4045198.6356164003,
+    "capacity_loss_mwh": 815370.6826095488,
+    "battery_charge_input_mwh": 5367424.224505176,
+    "curtailment_mwh": 5675563516.850107,
+    "end_local_power": 1.0,
+    "threshold_failure_days": 4,
+    "flags": [],
+    "exact_public_residual": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 2,
+    "start_day": 1545580,
+    "end_day": 1545640,
+    "min_local_power": 0.6187789778573216,
+    "min_global_power": 0.9404574428287269,
+    "min_food": 1.0,
+    "min_water": 0.9793354418159532,
+    "unserved_mwh": 36250177.30891436,
+    "line_loss_mwh": 1308602.7541446774,
+    "interregional_received_mwh": 25194744.16524118,
+    "battery_discharge_mwh": 3424227.983623347,
+    "storage_remaining_after_blackout_mwh": 4045198.6356164003,
+    "capacity_loss_mwh": 1326275.3696355377,
+    "battery_charge_input_mwh": 5771163.216171254,
+    "curtailment_mwh": 5734731751.356099,
+    "end_local_power": 1.0,
+    "threshold_failure_days": 4,
+    "flags": [],
+    "exact_public_residual": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 3,
+    "start_day": 1545580,
+    "end_day": 1545640,
+    "min_local_power": 0.6672493363910702,
+    "min_global_power": 0.948025549623089,
+    "min_food": 1.0,
+    "min_water": 0.990003677880811,
+    "unserved_mwh": 31083198.33675351,
+    "line_loss_mwh": 1502084.28531515,
+    "interregional_received_mwh": 28919875.92359927,
+    "battery_discharge_mwh": 3555681.795532464,
+    "storage_remaining_after_blackout_mwh": 4045198.6356164003,
+    "capacity_loss_mwh": 671228.0386365373,
+    "battery_charge_input_mwh": 5008099.967858273,
+    "curtailment_mwh": 5711890953.290946,
+    "end_local_power": 1.0,
+    "threshold_failure_days": 4,
+    "flags": [],
+    "exact_public_residual": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 4,
+    "start_day": 1545580,
+    "end_day": 1545640,
+    "min_local_power": 0.6128670061705656,
+    "min_global_power": 0.939534490867249,
+    "min_food": 1.0,
+    "min_water": 0.9777411412893414,
+    "unserved_mwh": 36923808.15344998,
+    "line_loss_mwh": 1344782.8248020578,
+    "interregional_received_mwh": 25891325.019290205,
+    "battery_discharge_mwh": 3356383.039585307,
+    "storage_remaining_after_blackout_mwh": 4045198.6356164003,
+    "capacity_loss_mwh": 1090956.417108445,
+    "battery_charge_input_mwh": 5372302.915012392,
+    "curtailment_mwh": 5683321989.206611,
+    "end_local_power": 1.0,
+    "threshold_failure_days": 4,
+    "flags": [],
+    "exact_public_residual": [
+      0,
+      0
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS immutable v0.10 checkpoint migrates
+PASS legacy public balances reconciled as exact integer limbs
+PASS opening migration day retained
+PASS small signed postings preserve 1,234 cents exactly
+PASS noncash double entry does not affect cash
+PASS cent-exact statement balances
+PASS three competitive parties and normalized votes; controlled low-confidence turnover
+PASS winning platform enacts actual regional policy
+PASS save writes
+PASS small cents and opening ledger survive JSON
+PASS one-cent corruption is rejected, even at federation scale
+PASS one-cent month baseline corruption is rejected
+V011 TEST 0 failure(s)

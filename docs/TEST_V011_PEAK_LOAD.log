@@ -1,0 +1,37 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS fresh cohort counts match pioneer population immediately
+PASS fresh household deposits match actual pioneer population
+PASS recipe and operating water counted once
+PASS potable and industrial water stock reconcile
+PASS actual sewage returns reconcile
+PASS recipe production correct
+PASS utility forecast includes explicit recipe water
+PASS medicine-starved hospital cannot provide full health coverage
+PASS supplied hospital delivers medical coverage
+PASS a regional shortage suppresses reserve purchases
+PASS reserve uses residual freight and market quota
+PASS reserve is paid and deducted from market stock
+PASS flexible load shifts preserve total energy
+PASS bounded paid peak shift respects grid capacity
+PASS generation-constrained shift conserves total demand
+PASS generation-constrained shift is paid
+PASS disabled demand response leaves the original load profile
+PASS bounded household support affects only a modeled fraction
+PASS public household transfer is paid to private deposits
+PASS household transfer preserves bank balance identity
+PASS aging, migration, births and deaths reconcile across cohorts
+PASS age-specific mortality reflects higher senior risk
+PASS shared service risk increases mortality
+PASS no external admission above the target
+PASS admission fills only the newly available target headroom
+PASS retirement-age policy changes age transition
+PASS funded pension and preventive care reach eligible residents
+PASS paid social programs reconcile public and private finances
+PASS pension, university and healthcare transfers preserve bank balance
+PASS university affiliates provide funded places and graduations
+PASS disabled policies do not debit the treasury
+PASS legal parcel cache reconciles with terrain
+PASS last service interruption persists
+PASS demographic and policy settings persist
+V080 TEST: 0 failure(s)

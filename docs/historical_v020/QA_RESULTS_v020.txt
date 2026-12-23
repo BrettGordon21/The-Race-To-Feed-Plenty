@@ -1,0 +1,34 @@
+THE RACE TO FEED THE WORLD — VERSION 0.2.0 QA RESULTS
+Godot 4.8, Linux headless authoring environment. Visual preview rendered from exported actual terrain and building geometry in Blender, not a game screenshot.
+Simulation assertions passed: 433
+SIMULATION TEST RESULT: 0 failure(s)
+
+SOURCE GAME SMOKE TEST:
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LAYOUT TEST: viewport=(1440.0, 900.0) map=(819.0, 535.0) camera=(819, 535)
+SMOKE BOOT: regions=8 catalog=66 map=17
+SMOKE DAYS: 2 pop=1146319.44003275 cash=42183.3367575669
+SMOKE UI OK • zoom buttons, magnify handler, parcel picking, vegetation instances=3846
+
+EXPORTED PCK SMOKE TEST:
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LAYOUT TEST: viewport=(1440.0, 900.0) map=(819.0, 535.0) camera=(819, 535)
+SMOKE BOOT: regions=8 catalog=66 map=17
+SMOKE DAYS: 2 pop=1146319.44003275 cash=42183.3367575669
+SMOKE UI OK • zoom buttons, magnify handler, parcel picking, vegetation instances=3846
+
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+AUTOPLAY 365 DAYS: initial sites 0, built=195 blocked=55 pop=11555697.8975358 food=1.0 water=1.0 power=1.0 cash=81629.4397298071 ledger/stock errors=0 elapsed ms=1754
+Autoplay report is a stress scenario, not proof of victory.
+
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+AUTOPLAY 3650 DAYS: initial sites 0, built=1799 blocked=341 pop=429848452.720924 food=1.0 water=0.85308393299676 power=0.93004255280594 cash=17794725.3099161 ledger/stock errors=0 elapsed ms=63751
+Autoplay report is a stress scenario, not proof of victory.
+
+Asset files: 198 valid glTF binaries (66 original facility types, 3 variants each).
+Autoplay reports: all 66 construction types present at both endpoints. No accounting or inventory invariant failures. The 10-year test found incomplete water and power coverage; no claim of sustainable victory.
+Mac hardware, trackpad, actual shader output, performance and native Rust compilation unverified. Standalone Mac export requires installed templates on your Mac.

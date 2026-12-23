@@ -1,0 +1,31 @@
+{
+  "bank_loss_m": 49230728.7382846,
+  "days": 1825,
+  "end": 817405,
+  "final_crude": 0.0,
+  "final_food": 1.0,
+  "final_gas": 0.0,
+  "final_population": 9342315353.4511,
+  "final_poverty": 0.0208993273806548,
+  "final_power": 1.0,
+  "final_water": 1.0,
+  "initial_crude": 210145183235.106,
+  "initial_gas": 164866943842.873,
+  "invariant_issues": [],
+  "migration": {
+    "cohort_errors": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "day": 817380,
+    "deposit_error": 0.0,
+    "links": [],
+    "population_error": 0.0
+  },
+  "minimum_food": 0.000500005252240336,
+  "minimum_power": 1.0,
+  "minimum_water": 1.0,
+  "start": 815580,
+  "threshold_failure_days": 94
+}

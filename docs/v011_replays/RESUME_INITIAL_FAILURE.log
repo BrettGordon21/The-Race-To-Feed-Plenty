@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/cc8cf013b627/v011/The_Race_to_Feed_the_World_v0_10_0/scripts/test_resume_v011.py", line 21, in <module>
+    assert math.isclose(a['cash'],b['cash'],abs_tol=.001,rel_tol=1e-13)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+INDEXED TERRAIN: 25921 vertices, 51200 triangles; clockwise surface winding checked
+LOW TERRAIN: 9409 vertices
+INCREMENTAL REFRESH: 1 changed parcel, 5 ms; other parcels retained
+GRAPHICS PROFILE mature region: balanced 25987 MeshInstance3D nodes / 1397 ms initial build; low 6771 nodes / 323 ms refresh; mesh reduction 73.9446646400123% (headless construction, not GPU FPS)

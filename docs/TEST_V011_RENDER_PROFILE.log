@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+V011 TERRAIN CACHE same indexed mesh and bathymetry texture: cold 208184 us / warm 1241 us (headless CPU only)
+V011 MATERIAL CACHE: shared normal texture and quad mesh, responsive window emission

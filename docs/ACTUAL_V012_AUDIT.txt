@@ -1,0 +1,22 @@
+SEGMENT_01.json: 1,545,580 -> 1,565,655 (55.00 years); population 9,468,573,131; threshold failures 0; invariant flags 0
+SEGMENT_02.json: 1,565,655 -> 1,589,380 (65.00 years); population 9,488,428,147; threshold failures 0; invariant flags 0
+SEGMENT_03.json: 1,589,380 -> 1,598,505 (25.00 years); population 9,502,238,305; threshold failures 0; invariant flags 0
+SEGMENT_04.json: 1,598,505 -> 1,729,905 (360.00 years); population 9,465,139,861; threshold failures 0; invariant flags 0
+SEGMENT_05.json: 1,729,905 -> 1,910,580 (495.00 years); population 9,476,775,183; threshold failures 0; invariant flags 0
+Matched actual daily engine ticks: 365,000 / 365,000; 1000.00 / 1,000.00 years.
+FULL TARGET REACHED
+Exact final day 1,910,580; current qualifying streak 522,535 days (inherited 157,535 at anchor).
+Power dispatch and battery conservation monitored 344,925 daily ticks; corrected storage-capacity treatment 321,200 ticks; persisted utility snapshots 312,075 ticks.
+Exact cent-ledger monitored 365,000 daily ticks; expanded civil supply model 365,000 daily ticks.
+Final public trial balance: 0 cents. Opening migration correction: -544,680,271 cents; noncash.
+Minimum essential coverage: {'food': '100.00000000%', 'water': '100.00000000%', 'power': '100.00000000%'}
+Global threshold-failure days: 0; peak daily waste: 3.139472%; peak modeled poverty: 2.042454%.
+Regional daily minimum coverage monitored 365,000 days; missing comparable extrema 0 days.
+  0: food=100.00000000%, water=100.00000000%, power=100.00000000%
+  1: food=100.00000000%, water=100.00000000%, power=100.00000000%
+  2: food=100.00000000%, water=100.00000000%, power=100.00000000%
+  3: food=100.00000000%, water=100.00000000%, power=100.00000000%
+  4: food=100.00000000%, water=100.00000000%, power=100.00000000%
+  5: food=100.00000000%, water=100.00000000%, power=100.00000000%
+  6: food=100.00000000%, water=100.00000000%, power=100.00000000%
+  7: food=100.00000000%, water=100.00000000%, power=100.00000000%

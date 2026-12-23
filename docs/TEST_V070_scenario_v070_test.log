@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS aquifer_crisis value=1.0 day=242531
+PASS credit_crisis value=0.05 day=242531
+PASS soil_crisis value=0.55998805475147 day=242531
+PASS millennium value=1.0 day=242531

@@ -1,0 +1,19 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS exact v090 save can migrate
+PASS constrained relocation moves actual residents
+PASS people and deposits conserved
+PASS regional relocation invariant
+PASS unpaid trade invoice remains matched payable/receivable
+PASS trade paid using conserved bank reserves
+PASS trade ledger invariant
+PASS arrears settled with subsequent available capital
+PASS regional borrowing creates equal central receivable
+PASS regional tax finances debt repayment and services
+PASS price competition and temporary failure influence market shares
+PASS market shares conserve demand
+PASS invalid native executable preserves the 48 deterministic sector allocations
+PASS lost regional mandate changes party and local tax policy
+PASS scheduled seats cannot exceed terminal capacity
+PASS regional government and firms persist
+V010 TEST 0 failure(s)

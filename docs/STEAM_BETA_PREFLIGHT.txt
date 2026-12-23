@@ -1,0 +1,9 @@
+PASS    Actual 365,000 daily tick lineage: Strict audit manifest and exact final checkpoint SHA256.
+PASS    Portable game pack and packaged fresh/mature UI smoke: Headless engine tests, not native graphics tests.
+PASS    Local save recovery: Staged save, interruption and previous-generation recovery.
+PENDING Windows native executable present: Presence and file signature only; does not prove Windows execution.
+PENDING macOS native app bundle present: Presence and archive integrity only; does not prove Mac execution/signing.
+PENDING Native GPU and installation QA: Requires real external test devices and recorded human verification.
+PENDING Independent onboarding and beta playtest: Requires owner and independent testers.
+PENDING Steam distribution and authorized private branch QA: Requires owner account, App ID, SDK, actual client launch/update tests and authorization.
+Private Steam beta: NOT VERIFIED. Never use this script alone as publication approval.

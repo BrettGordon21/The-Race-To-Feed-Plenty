@@ -1,0 +1,8 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STRESS YEAR 1 day 870695 essentials 1.0 1.0 1.0 poverty 0.02205195703167 flags []
+STRESS YEAR 2 day 871060 essentials 1.0 1.0 1.0 poverty 0.02259482677376 flags []
+STRESS YEAR 3 day 871425 essentials 1.0 1.0 1.0 poverty 0.02204908337141 flags []
+STRESS YEAR 4 day 871790 essentials 1.0 1.0 1.0 poverty 0.02176877519852 flags []
+STRESS YEAR 5 day 872155 essentials 1.0 1.0 1.0 poverty 0.02245979344671 flags []
+STRESS RESULT { "start": 870330, "reserve_days_start": [14.0, 14.0, 14.0, 14.0, 14.0, 14.0, 14.0, 14.0], "reserve_days_end": [14.0, 14.0, 14.0, 14.0, 14.0, 14.0, 14.0, 14.0], "end": 872155, "days": 1825, "bank_loss_m": 36115535.7183595, "initial_crude": 208974192321.708, "initial_gas": 164866943842.873, "final_crude": 0.0, "final_gas": 0.0, "peak_poverty": 0.15425913855049, "peak_waste": 0.0298724901203, "poverty_failure_days": 70, "waste_failure_days": 0, "essential_failure_days": 0, "minimum_food": 1.0, "minimum_water": 1.0, "minimum_power": 1.0, "final_food": 1.0, "final_water": 1.0, "final_power": 1.0, "final_population": 9455882228.53973, "final_poverty": 0.02245979344671, "invariant_issues": [], "threshold_failure_days": 70, "migration": { "day": 872130, "links": [], "population_error": 0.0, "deposit_error": 0.0, "cohort_errors": [0.0, 0.0, 0.0] } }

@@ -1,0 +1,162 @@
+[
+  {
+    "seed": 1,
+    "start_day": 1392280,
+    "days": 30,
+    "severity": 0.3818236291408539,
+    "hazard_days": 12,
+    "minimum_local_power": 0.9999999999999999,
+    "minimum_global_power": 1.0,
+    "minimum_food": 1.0,
+    "minimum_water": 1.0,
+    "threshold_failure_days": 0,
+    "shifted_mwh": 0.0,
+    "paid_cost_m": 0.0,
+    "end_power": 1.0,
+    "invariant_flags": [],
+    "public_exact_residual": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 2,
+    "start_day": 1392280,
+    "days": 30,
+    "severity": 0.5311529636383057,
+    "hazard_days": 15,
+    "minimum_local_power": 0.9999999999999999,
+    "minimum_global_power": 0.9999999999999998,
+    "minimum_food": 1.0,
+    "minimum_water": 1.0,
+    "threshold_failure_days": 0,
+    "shifted_mwh": 0.0,
+    "paid_cost_m": 0.0,
+    "end_power": 1.0,
+    "invariant_flags": [],
+    "public_exact_residual": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 3,
+    "start_day": 1392280,
+    "days": 30,
+    "severity": 0.4497964382171631,
+    "hazard_days": 7,
+    "minimum_local_power": 0.9999999999999999,
+    "minimum_global_power": 1.0,
+    "minimum_food": 1.0,
+    "minimum_water": 1.0,
+    "threshold_failure_days": 0,
+    "shifted_mwh": 0.0,
+    "paid_cost_m": 0.0,
+    "end_power": 1.0,
+    "invariant_flags": [],
+    "public_exact_residual": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 4,
+    "start_day": 1392280,
+    "days": 30,
+    "severity": 0.6100707650184631,
+    "hazard_days": 10,
+    "minimum_local_power": 0.9999999999999999,
+    "minimum_global_power": 0.9999999999999998,
+    "minimum_food": 1.0,
+    "minimum_water": 1.0,
+    "threshold_failure_days": 0,
+    "shifted_mwh": 0.0,
+    "paid_cost_m": 0.0,
+    "end_power": 1.0,
+    "invariant_flags": [],
+    "public_exact_residual": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 5,
+    "start_day": 1392280,
+    "days": 30,
+    "severity": 0.47431039810180664,
+    "hazard_days": 11,
+    "minimum_local_power": 1.0,
+    "minimum_global_power": 1.0,
+    "minimum_food": 1.0,
+    "minimum_water": 1.0,
+    "threshold_failure_days": 0,
+    "shifted_mwh": 0.0,
+    "paid_cost_m": 0.0,
+    "end_power": 1.0,
+    "invariant_flags": [],
+    "public_exact_residual": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 6,
+    "start_day": 1392280,
+    "days": 30,
+    "severity": 0.6135794520378113,
+    "hazard_days": 14,
+    "minimum_local_power": 0.9999999999999999,
+    "minimum_global_power": 0.9999999999999998,
+    "minimum_food": 1.0,
+    "minimum_water": 1.0,
+    "threshold_failure_days": 0,
+    "shifted_mwh": 0.0,
+    "paid_cost_m": 0.0,
+    "end_power": 1.0,
+    "invariant_flags": [],
+    "public_exact_residual": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 7,
+    "start_day": 1392280,
+    "days": 30,
+    "severity": 0.4226027727127075,
+    "hazard_days": 3,
+    "minimum_local_power": 1.0,
+    "minimum_global_power": 1.0,
+    "minimum_food": 1.0,
+    "minimum_water": 1.0,
+    "threshold_failure_days": 0,
+    "shifted_mwh": 0.0,
+    "paid_cost_m": 0.0,
+    "end_power": 1.0,
+    "invariant_flags": [],
+    "public_exact_residual": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 8,
+    "start_day": 1392280,
+    "days": 30,
+    "severity": 0.4190638065338135,
+    "hazard_days": 14,
+    "minimum_local_power": 0.9999999999999999,
+    "minimum_global_power": 1.0,
+    "minimum_food": 1.0,
+    "minimum_water": 1.0,
+    "threshold_failure_days": 0,
+    "shifted_mwh": 0.0,
+    "paid_cost_m": 0.0,
+    "end_power": 1.0,
+    "invariant_flags": [],
+    "public_exact_residual": [
+      0,
+      0
+    ]
+  }
+]

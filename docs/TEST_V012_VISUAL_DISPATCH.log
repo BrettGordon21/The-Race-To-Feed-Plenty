@@ -1,0 +1,26 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS registered road graph contains actual intersection
+PASS bounded traffic representative agents
+PASS visible freight truck uses a connected road
+PASS visible transit bus uses a connected road
+PASS vehicle lanes never enter terminal platforms or occupied building parcels
+PASS one graded deck per real road link; both ends meet the junction-cap elevations
+PASS traffic completes connected turns without leaving the road graph
+PASS vehicle motion is continuous: max step 0.02023
+PASS articulated pedestrian reverses continuously, with an animated gait
+PASS visual processing is isolated from simulation day, cash, RNG and construction state
+PASS operating thermal facilities produce a bounded visual steam layer
+PASS zero modeled thermal production hides steam
+PASS motion switch freezes representative traffic and pedestrians
+PASS hurricane fades to heavy rain and wind
+PASS weather fades rather than instantly resetting
+PASS unrelated parcel refresh preserves existing road actor and transform
+PASS changed transport type updates junction geometry
+PASS v0.11 fixture migration loads
+PASS 90 actual days reconcile generation, transfer, storage, charge loss and load
+PASS deliberate 100 MWh corruption detected
+PASS restored electricity audit passes
+PASS save of dispatch fixture
+PASS saved utility flows reconcile immediately on reload
+V012 TEST 0 failure(s); route transitions 214; vehicle jump 0.02022966183722; walking jump 0.00487055210397

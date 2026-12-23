@@ -1,0 +1,23 @@
+SEGMENT_01.json: 815,580 -> 835,655 (55.00 years); population 9,418,385,065; threshold failures 0; invariant flags 0
+SEGMENT_02.json: 835,655 -> 842,955 (20.00 years); population 9,427,411,337; threshold failures 0; invariant flags 0
+SEGMENT_03.json: 842,955 -> 866,680 (65.00 years); population 9,446,991,376; threshold failures 0; invariant flags 0
+SEGMENT_04.json: 866,680 -> 890,405 (65.00 years); population 9,461,122,616; threshold failures 0; invariant flags 0
+SEGMENT_05.json: 890,405 -> 903,180 (35.00 years); population 9,464,025,668; threshold failures 0; invariant flags 0
+SEGMENT_06.json: 903,180 -> 945,155 (115.00 years); population 9,458,476,313; threshold failures 0; invariant flags 0
+SEGMENT_07.json: 945,155 -> 1,010,855 (180.00 years); population 9,446,966,295; threshold failures 0; invariant flags 0
+SEGMENT_08.json: 1,010,855 -> 1,082,030 (195.00 years); population 9,468,293,038; threshold failures 0; invariant flags 0
+SEGMENT_09.json: 1,082,030 -> 1,180,580 (270.00 years); population 9,471,624,331; threshold failures 0; invariant flags 0
+Matched actual daily engine ticks: 365,000 / 365,000; 1000.00 / 1,000.00 years.
+FULL TARGET REACHED
+Exact final day 1,180,580; current qualifying streak 853,117 days (inherited 488,117 at anchor).
+Minimum essential coverage: {'food': '100.00000000%', 'water': '100.00000000%', 'power': '100.00000000%'}
+Global threshold-failure days: 0; peak daily waste: 3.051785%; peak modeled poverty: 2.298827%.
+Regional daily minimum coverage monitored 365,000 days; missing comparable extrema 0 days.
+  0: food=100.00000000%, water=100.00000000%, power=100.00000000%
+  1: food=100.00000000%, water=100.00000000%, power=100.00000000%
+  2: food=100.00000000%, water=100.00000000%, power=100.00000000%
+  3: food=100.00000000%, water=100.00000000%, power=100.00000000%
+  4: food=100.00000000%, water=100.00000000%, power=100.00000000%
+  5: food=100.00000000%, water=100.00000000%, power=100.00000000%
+  6: food=100.00000000%, water=100.00000000%, power=100.00000000%
+  7: food=100.00000000%, water=100.00000000%, power=100.00000000%

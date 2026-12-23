@@ -1,0 +1,11 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS prior checkpoint initializes empty preserved stocks
+PASS food depot requires real construction cash and materials
+PASS existing cold storage remains during refit
+PASS preserved food is bought from finite market and invoiced
+PASS closed external market prevents reserve purchase
+PASS reserve mass persists
+PASS decommissioning last depot releases actual food into ordinary stock
+PASS food mass reconciles after unloading
+RESERVE TEST 0 failure(s)

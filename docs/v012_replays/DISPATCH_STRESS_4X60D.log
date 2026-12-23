@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+DISPATCH STRESS { "seed": 1, "start_day": 1545580, "end_day": 1545640, "min_local_power": 0.66226862162838, "min_global_power": 0.94724776868955, "min_food": 1.0, "min_water": 0.98909409245969, "unserved_mwh": 34896715.6947616, "line_loss_mwh": 1429567.28014062, "interregional_received_mwh": 27523694.089796, "battery_discharge_mwh": 0.0, "battery_charge_input_mwh": 5367424.2245054, "curtailment_mwh": 5675620587.25878, "end_local_power": 1.0, "threshold_failure_days": 4, "flags": [], "exact_public_residual": [0, 0] }

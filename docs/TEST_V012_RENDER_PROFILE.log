@@ -1,0 +1,9 @@
+REGION 0 balanced meshes 27295 low 7022 batched 5727 into 247 groups; visual CPU ms/frame 0.408175
+REGION 1 balanced meshes 38718 low 8518 batched 7115 into 318 groups; visual CPU ms/frame 0.9758
+REGION 2 balanced meshes 40024 low 8405 batched 7000 into 313 groups; visual CPU ms/frame 0.77791666666667
+REGION 3 balanced meshes 29179 low 6529 batched 5345 into 243 groups; visual CPU ms/frame 0.59465
+REGION 4 balanced meshes 37708 low 7974 batched 6670 into 285 groups; visual CPU ms/frame 0.700875
+REGION 5 balanced meshes 41142 low 8407 batched 6994 into 324 groups; visual CPU ms/frame 0.78309166666667
+REGION 6 balanced meshes 27083 low 7085 batched 5751 into 254 groups; visual CPU ms/frame 0.795775
+REGION 7 balanced meshes 35834 low 7802 batched 6505 into 292 groups; visual CPU ms/frame 0.71296666666667
+V012 RENDER PREBETA: max 1 roads / 94 walkers / 14 transit; max display CPU 0.9758 ms/frame, headless only; mesh winding valid.

@@ -1,0 +1,1666 @@
+extends Node3D
+const BG=Color("102328")
+const PANEL=Color("172e33")
+const INSET=Color("1c383d")
+const TEXT=Color("edf4ee")
+const MUTED=Color("a1bab7")
+const ACCENT=Color("8cd4af")
+const GOLD=Color("e7c379")
+const BAD=Color("e6967e")
+var sim:Civilization
+var director:AutoDirector
+var auto_summary:RichTextLabel
+var auto_button:Button
+var bulk_update=false
+var auto_days:SpinBox
+var auto_victory=false
+var menu_open=false
+var ambience:AudioStreamPlayer
+var tutorial_step=-1
+var tutorial_label:Label
+var tutorial_start_sites=0
+var tutorial_start_day=0
+var map:RegionalMap
+var region=0
+var selected=Vector2i(-1,-1)
+var build_id=""
+var category="Housing"
+var speed=0
+var elapsed=0.0
+var root:Control
+var viewport_container:SubViewportContainer
+var map_view:SubViewport
+var build_list:VBoxContainer
+var build_detail:RichTextLabel
+var inspector:RichTextLabel
+var overview:VBoxContainer
+var region_buttons:Array=[]
+var category_buttons:Dictionary={}
+var header_stats:Dictionary={}
+var map_title:Label
+var map_status:Label
+var time_label:Label
+var progress_label:Label
+var toast:Label
+var status:Label
+var build_mode_label:Label
+var speed_buttons:Dictionary={}
+var level_control:OptionButton
+var code_control:OptionButton
+var detail_window:Window
+var detail_content:VBoxContainer
+var detail_type=""
+var detail_text:RichTextLabel
+var commodity:OptionButton
+var amount_edit:SpinBox
+var other_region:OptionButton
+var disaster_select:OptionButton
+var ticker:Label
+var day_count_since_refresh=0
+var last_fast_refresh_ms=0
+var fast_visual_dirty=false
+var starter_help=true
+var ui_theme:Theme
+var preference_path="user://display_preferences.cfg"
+var diagnostic_path="user://beta_diagnostics.json"
+var ambient_volume:float=-24.0
+var test_mode=false
+var font_normal=preload("res://assets/Inter_400Regular.ttf")
+var font_bold=preload("res://assets/Inter_700Bold.ttf")
+
+func _ready():
+	sim=Civilization.new()
+	director=AutoDirector.new(sim)
+	make_theme()
+	test_mode=Array(OS.get_cmdline_user_args()).any(func(a):return str(a).ends_with("smoke-test"))
+	if not test_mode:
+		ambience=AudioStreamPlayer.new()
+		ambience.stream=preload("res://assets/ambient_wind.wav")
+		ambience.stream.loop_mode=AudioStreamWAV.LOOP_FORWARD
+		ambience.stream.loop_end=264600
+		ambience.volume_db=-24
+		add_child(ambience)
+		ambience.play()
+	create_ui()
+	if not test_mode:load_preferences()
+	update_all(true)
+	sim.changed.connect(on_model_changed)
+	set_toast("Welcome, Director. Select a parcel or choose a construction type. Time is paused.")
+	if "--smoke-test" in OS.get_cmdline_user_args():
+		call_deferred("smoke_test")
+	elif "--benchmark-smoke-test" in OS.get_cmdline_user_args() or "--extended-smoke-test" in OS.get_cmdline_user_args() or "--long-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v010-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v011-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v012-checkpoint-smoke-test" in OS.get_cmdline_user_args():
+		call_deferred("benchmark_smoke_test")
+	else: call_deferred("open_detail","menu")
+
+func make_style(color:Color,border_color:Color=Color.TRANSPARENT,radius:int=8,pad:int=10)->StyleBoxFlat:
+	var s=StyleBoxFlat.new()
+	s.bg_color=color
+	s.border_color=border_color
+	s.set_border_width_all(1 if border_color.a>0 else 0)
+	s.set_corner_radius_all(radius)
+	s.content_margin_left=pad
+	s.content_margin_right=pad
+	s.content_margin_top=pad*.60
+	s.content_margin_bottom=pad*.60
+	return s
+
+func make_theme():
+	ui_theme=Theme.new()
+	ui_theme.default_font=font_normal
+	ui_theme.default_font_size=14
+	for k in ["Label","Button","OptionButton","CheckButton","CheckBox","LineEdit","SpinBox","RichTextLabel"]:
+		ui_theme.set_color("font_color",k,TEXT)
+	ui_theme.set_color("font_pressed_color","Button",BG)
+	ui_theme.set_color("font_hover_color","Button",TEXT)
+	ui_theme.set_color("font_disabled_color","Button",Color("71888a"))
+	ui_theme.set_stylebox("normal","Button",make_style(INSET,Color("2b474b"),6,9))
+	ui_theme.set_stylebox("hover","Button",make_style(Color("2b4d50"),ACCENT,6,9))
+	ui_theme.set_stylebox("pressed","Button",make_style(ACCENT,ACCENT,6,9))
+	ui_theme.set_stylebox("disabled","Button",make_style(Color("253437"),Color("314247"),6,9))
+	ui_theme.set_stylebox("focus","Button",make_style(Color.TRANSPARENT,GOLD,6,8))
+	ui_theme.set_stylebox("panel","PanelContainer",make_style(PANEL,Color("28484a"),10,12))
+	ui_theme.set_stylebox("panel","PopupPanel",make_style(PANEL,Color("3a595a"),9,10))
+	ui_theme.set_stylebox("panel","TabContainer",make_style(PANEL))
+	ui_theme.set_stylebox("background","ProgressBar",make_style(BG,Color.TRANSPARENT,6,0))
+	ui_theme.set_stylebox("fill","ProgressBar",make_style(ACCENT,Color.TRANSPARENT,6,0))
+	ui_theme.set_color("font_color","PopupMenu",TEXT)
+	ui_theme.set_stylebox("panel","PopupMenu",make_style(PANEL,Color("355757"),8,6))
+	ui_theme.set_stylebox("normal","LineEdit",make_style(INSET,Color("355757"),6,8))
+	ui_theme.set_stylebox("normal","OptionButton",make_style(INSET,Color("355757"),6,8))
+	ui_theme.set_stylebox("hover","OptionButton",make_style(Color("2c4c50"),ACCENT,6,8))
+	ui_theme.set_stylebox("pressed","OptionButton",make_style(INSET,ACCENT,6,8))
+	ui_theme.set_stylebox("grabber","VScrollBar",make_style(Color("476e6b"),Color.TRANSPARENT,5,1))
+	ui_theme.set_stylebox("scroll","VScrollBar",make_style(Color("203a3d"),Color.TRANSPARENT,5,1))
+
+func label(parent:Node,value:String,size:int=14,color:Color=TEXT,bold:bool=false)->Label:
+	var l=Label.new()
+	l.text=value
+	l.add_theme_font_size_override("font_size",size)
+	l.add_theme_color_override("font_color",color)
+	if bold: l.add_theme_font_override("font",font_bold)
+	l.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	parent.add_child(l)
+	return l
+
+func button(parent:Node,value:String,call:Callable,toggle:bool=false)->Button:
+	var b=Button.new()
+	b.text=value
+	b.toggle_mode=toggle
+	b.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+	b.pressed.connect(call)
+	parent.add_child(b)
+	return b
+
+func column(parent:Node,separation:int=7)->VBoxContainer:
+	var v=VBoxContainer.new()
+	v.add_theme_constant_override("separation",separation)
+	parent.add_child(v)
+	return v
+
+func row(parent:Node,separation:int=7)->HBoxContainer:
+	var h=HBoxContainer.new()
+	h.add_theme_constant_override("separation",separation)
+	parent.add_child(h)
+	return h
+
+func panel(parent:Node,width:float=0)->VBoxContainer:
+	var p=PanelContainer.new()
+	if width>0: p.custom_minimum_size.x=width
+	parent.add_child(p)
+	return column(p,7)
+
+func spacer(parent:Node):
+	var s=Control.new()
+	s.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	parent.add_child(s)
+
+func rule(parent:Node):
+	var sep=HSeparator.new()
+	sep.modulate=Color("35575b")
+	parent.add_child(sep)
+
+func rich(parent:Node,fit:bool=true)->RichTextLabel:
+	var r=RichTextLabel.new()
+	r.bbcode_enabled=true
+	r.fit_content=fit
+	r.scroll_active=not fit
+	r.add_theme_color_override("default_color",TEXT)
+	r.add_theme_font_size_override("normal_font_size",13)
+	r.add_theme_font_size_override("bold_font_size",13)
+	r.add_theme_font_override("normal_font",font_normal)
+	r.add_theme_font_override("bold_font",font_bold)
+	parent.add_child(r)
+	return r
+
+func create_ui():
+	var canvas=CanvasLayer.new()
+	add_child(canvas)
+	root=Control.new()
+	root.theme=ui_theme
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	canvas.add_child(root)
+	var bg=ColorRect.new()
+	bg.color=BG
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.add_child(bg)
+	var margin=MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for n in ["left","right","top","bottom"]: margin.add_theme_constant_override("margin_"+n,14)
+	root.add_child(margin)
+	var layout=column(margin,10)
+	var titlebar=row(layout,12)
+	var names=column(titlebar,1)
+	label(names,"THE RACE TO FEED THE WORLD",24,TEXT,true)
+	label(names,"INFINITE SPACE TECHNOLOGIES   /   v0.12.0",10,ACCENT,true)
+	spacer(titlebar)
+	time_label=label(titlebar,"DAY 001",15,GOLD,true)
+	for kv in [[0,"Pause"],[1,"1×"],[4,"4×"],[20,"20×"]]:
+		var speed_value=int(kv[0])
+		speed_buttons[speed_value]=button(titlebar,kv[1],func(): set_speed(speed_value),true)
+	button(titlebar,"+1 day",func(): advance(1))
+	button(titlebar,"Menu",func(): set_speed(0);open_detail("menu"))
+	auto_button=button(titlebar,"Auto Test",func(): open_detail("autoplay"))
+	button(titlebar,"Save",func(): set_toast(PlayerSave.write(sim)))
+	button(titlebar,"Load",func(): director.running=false;set_toast(PlayerSave.load_current(sim));update_all(true))
+	var metrics=row(layout,7)
+	for pair in [["Population","pop"],["Treasury","cash"],["Food security","food"],["Water access","water"],["Power access","power"],["Poverty","poverty"]]:
+		var metric=panel(metrics)
+		metric.get_parent().size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		label(metric,pair[0].to_upper(),11,MUTED,true)
+		header_stats[pair[1]]=label(metric,"—",23,ACCENT,true)
+	progress_label=label(layout,"",12,MUTED)
+	tutorial_label=label(layout,"",13,GOLD,true)
+	tutorial_label.visible=false
+	var content=row(layout,9)
+	content.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	# Left construction catalog
+	var left=panel(content,252)
+	label(left,"CONSTRUCTION",15,TEXT,true)
+	label(left,"Choose a type, then click a free parcel.",11,MUTED)
+	var cats=GridContainer.new()
+	cats.columns=2
+	cats.add_theme_constant_override("h_separation",5)
+	cats.add_theme_constant_override("v_separation",4)
+	left.add_child(cats)
+	for c in ["Housing","Food","Extraction","Manufacturing","Power","Water","Transport","Recovery","Services"]:
+		var cat=c
+		var b=button(cats,c,func(): choose_category(cat),true)
+		b.add_theme_font_size_override("font_size",12)
+		b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		category_buttons[c]=b
+	var scroll=ScrollContainer.new()
+	scroll.custom_minimum_size.y=170
+	scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	left.add_child(scroll)
+	build_list=column(scroll,4)
+	build_list.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	rule(left)
+	build_detail=rich(left)
+	build_detail.custom_minimum_size.y=92
+	var scales=row(left,5)
+	label(scales,"Scale",11,MUTED)
+	level_control=OptionButton.new()
+	for i in range(1,11): level_control.add_item(str(i)+"×",i)
+	level_control.item_selected.connect(func(_i): refresh_build_detail())
+	scales.add_child(level_control)
+	label(scales,"Code",11,MUTED)
+	code_control=OptionButton.new()
+	code_control.add_item("Standard")
+	code_control.add_item("Enhanced")
+	code_control.add_item("Economy")
+	code_control.item_selected.connect(func(_i): refresh_build_detail())
+	scales.add_child(code_control)
+	button(left,"Cancel build / Inspect",func(): build_id="";refresh_build_detail();refresh_catalog();update_map_labels())
+	# Map workspace
+	var central=PanelContainer.new()
+	central.add_theme_stylebox_override("panel",make_style(Color("203d41"),Color("36575b"),10,6))
+	central.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	content.add_child(central)
+	var middle=column(central,4)
+	var mapbar=row(middle,6)
+	var maphead=column(mapbar,1)
+	map_title=label(maphead,"Harbor Crown",19,TEXT,true)
+	map_status=label(maphead,"METROPOLITAN COAST",10,ACCENT,true)
+	spacer(mapbar)
+	var overlay_box=OptionButton.new()
+	for o in ["Terrain","Land value","Condition","Water","Power","Air quality"]: overlay_box.add_item(o)
+	overlay_box.item_selected.connect(func(i): map.update_overlay(overlay_box.get_item_text(i)))
+	mapbar.add_child(overlay_box)
+	button(mapbar,"Rotate",func(): map.rotate_map())
+	button(mapbar,"Fit",func(): map.fit())
+	viewport_container=SubViewportContainer.new()
+	viewport_container.stretch=true
+	viewport_container.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	viewport_container.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	viewport_container.custom_minimum_size=Vector2(380,280)
+	viewport_container.mouse_default_cursor_shape=Control.CURSOR_CROSS
+	middle.add_child(viewport_container)
+	map_view=SubViewport.new()
+	map_view.handle_input_locally=false
+	map_view.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+	map_view.own_world_3d=true
+	map_view.msaa_3d=Viewport.MSAA_2X
+	viewport_container.add_child(map_view)
+	map=RegionalMap.new()
+	map_view.add_child(map)
+	map.setup(sim)
+	viewport_container.gui_input.connect(func(e): map.input_event(e))
+	map.parcel_clicked.connect(on_parcel)
+	map.parcel_hovered.connect(func(p): status.text="Parcel %02d, %02d  •  %s"%( [p.x+1,p.y+1,sim.terrain(region,p).capitalize()] ) if p.x>=0 else "Scroll/pinch • +/− • Right drag")
+	var mapfoot=row(middle,5)
+	button(mapfoot,"−",func():map.change_zoom(1.21))
+	button(mapfoot,"+",func():map.change_zoom(.82))
+	var levels=OptionButton.new()
+	for n in ["Regional","District","Street"]:levels.add_item(n)
+	levels.item_selected.connect(func(i):map.camera_level(i))
+	mapfoot.add_child(levels)
+	build_mode_label=label(mapfoot,"INSPECT MODE",12,GOLD,true)
+	spacer(mapfoot)
+	status=label(mapfoot,"Scroll/pinch • +/− • Right drag",11,MUTED)
+	# Right management
+	var right=panel(content,300)
+	label(right,"REGIONAL COMMAND",15,TEXT,true)
+	var overview_scroll=ScrollContainer.new()
+	overview_scroll.custom_minimum_size.y=190
+	overview_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	overview_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	right.add_child(overview_scroll)
+	overview=column(overview_scroll,5)
+	overview.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	rule(right)
+	label(right,"PARCEL INSPECTOR",12,MUTED,true)
+	inspector=rich(right)
+	inspector.custom_minimum_size.y=107
+	var siteactions=row(right,5)
+	button(siteactions,"Upgrade",func(): set_toast(sim.upgrade(region,selected)))
+	button(siteactions,"Repair",func(): set_toast(sim.repair(region,selected)))
+	button(siteactions,"Renew",func(): set_toast(sim.renew_site(region,selected)))
+	button(siteactions,"Demolish",func(): confirm_demolish())
+	button(siteactions,"Refit",func():open_refit())
+	var tools_grid=GridContainer.new()
+	tools_grid.columns=2
+	tools_grid.add_theme_constant_override("h_separation",5)
+	tools_grid.add_theme_constant_override("v_separation",5)
+	right.add_child(tools_grid)
+	for pair in [["Resources","resources"],["Trade & stock","trade"],["Ledger","ledger"],["Policy","policy"],["Disasters","disasters"],["Mobility","mobility"],["Civilization","civilization"],["Power grid","grid"],["Guide","guide"],["Settings","settings"]]:
+		var type=pair[1]
+		var b=button(tools_grid,pair[0],func(): open_detail(type))
+		b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	# Region selector
+	var regionsbar=panel(layout)
+	var regionhead=row(regionsbar)
+	label(regionhead,"WORLD REGIONS",12,ACCENT,true)
+	spacer(regionhead)
+	ticker=label(regionhead,"",11,MUTED)
+	ticker.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	ticker.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	var regionrow=row(regionsbar,6)
+	for g in sim.geography:
+		var idx=int(g.id)
+		var b=button(regionrow,"%02d  %s"%[idx+1,g.name],func(): switch_region(idx),true)
+		b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size",12)
+		b.tooltip_text=g.subtitle
+		region_buttons.append(b)
+	toast=label(layout,"",13,GOLD)
+	toast.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	refresh_catalog()
+	set_speed(0)
+
+func clear_children(node:Node):
+	for c in node.get_children():
+		node.remove_child(c)
+		c.queue_free()
+
+func choose_category(c:String):
+	category=c
+	build_id=""
+	refresh_catalog()
+	refresh_build_detail()
+	update_map_labels()
+
+func refresh_catalog():
+	clear_children(build_list)
+	for c in category_buttons: category_buttons[c].set_pressed_no_signal(c==category)
+	for d in sim.definitions:
+		if d.category!=category: continue
+		var id=d.id
+		var b=button(build_list,"%s  ·  $%sM"%[d.name,str(int(d.cost))],func(): choose_build(id),true)
+		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_font_size_override("font_size",12)
+		b.set_pressed_no_signal(build_id==id)
+		b.tooltip_text=d.desc
+	refresh_build_detail()
+
+func choose_build(id:String):
+	build_id=id
+	if tutorial_step==0 and sim.catalog[id].category=="Housing":
+		tutorial_step=1
+		var suggestion=tutorial_parcel()
+		if suggestion.x>=0:
+			map.select(suggestion);selected=suggestion;map.camera_level(1)
+		update_tutorial()
+	refresh_catalog()
+	update_map_labels()
+	set_toast("Build mode: %s. Click a valid, vacant parcel."%sim.catalog[id].name)
+
+func code_factor()->float:
+	return [1.0,1.2,.82][code_control.selected]
+
+func refresh_build_detail():
+	if build_id=="":
+		build_detail.text="[color=#a1bab7]Inspect mode. Choose a project above to see its costs and requirements.[/color]"
+		return
+	var d=sim.catalog[build_id]
+	var level=mini(level_control.get_selected_id(),sim.maximum_scale(build_id))
+	level_control.select(level-1)
+	var facts="[b]%s[/b]  •  [color=#e7c379]$%.0fM[/color]\n%s\n%d days · %s jobs"%[d.name,sim.construction_cost(region,build_id,level,code_factor()),d.desc,int(d.days*sqrt(level)),sim.fmt(d.jobs*level)]
+	var materials=[]
+	for g in d.materials: materials.append("%s %st"%[g,sim.fmt(d.materials[g]*level*code_factor())])
+	facts+="\n[color=#a1bab7]Build: "+", ".join(materials)+"[/color]"
+	build_detail.text=facts
+
+func update_map_labels():
+	map.set_build_mode(build_id!="")
+	map_title.text=sim.geography[region].name
+	map_status.text=sim.geography[region].subtitle.to_upper()
+	build_mode_label.text="INSPECT MODE" if build_id=="" else "BUILD: "+sim.catalog[build_id].name.to_upper()
+	for i in range(8): region_buttons[i].set_pressed_no_signal(i==region)
+
+func on_parcel(p:Vector2i):
+	selected=p
+	if build_id!="":
+		var result=sim.build(region,p,build_id,level_control.get_selected_id(),code_factor())
+		set_toast(result)
+		if tutorial_step==1 and result.begins_with("Construction queued"):tutorial_step=2;tutorial_start_day=sim.day;update_tutorial()
+		map.select(p)
+	else: update_inspector()
+
+func update_inspector():
+	if selected.x<0:
+		inspector.text="[color=#a1bab7]Select a parcel on the map to inspect a site, land, or terrain.[/color]"
+		return
+	var t=sim.get_tile(region,selected)
+	if t.is_empty():
+		inspector.text="[b]Parcel %02d / %02d[/b]\n%s · land value index %.2f\n%s"%[selected.x+1,selected.y+1,sim.terrain(region,selected).capitalize(),sim.regions[region].land_index,"Water access / shore parcel" if sim.shore(region,selected) else "Vacant regional land"]
+		return
+	var d=sim.catalog[t.id]
+	var op=("Operating · expansion in %d days"%int(t.remaining) if t.get("upgrade_pending",false) else "Under construction · %d days"%int(t.remaining)) if t.remaining>0 else "Operational · %.0f%% condition"%(100*t.condition)
+	if t.remaining>0:
+		var progress=1.0-float(t.remaining)/maxf(1,float(t.get("duration",t.remaining)))
+		var stage="Foundation" if progress<.20 else "Structure" if progress<.55 else "Systems" if progress<.85 else "Inspection"
+		op=stage+" · "+str(int(t.remaining))+" days remaining"
+		if t.has("refit_to"):op="Refit to "+sim.catalog[t.refit_to].name+" · "+str(int(t.remaining))+" days"
+	inspector.text="[b]%s[/b]  ×%d\n%s\nCondition [color=#8cd4af]%.1f%%[/color] · code %.0f%%\nJobs %s  ·  age %d days\n%s"%[d.name,int(t.level),op,t.condition*100,t.code*100,sim.fmt(d.jobs*t.level),int(t.age),d.desc]
+
+func metric(parent:Node,name:String,value:float):
+	var h=row(parent,8)
+	label(h,name,12,MUTED)
+	spacer(h)
+	label(h,"%.1f%%"%(value*100),13,ACCENT if value>=.8 else GOLD if value>=.5 else BAD,true)
+	var bar=ProgressBar.new()
+	bar.show_percentage=false
+	bar.max_value=1
+	bar.value=clampf(value,0,1)
+	bar.custom_minimum_size.y=5
+	var filled=make_style(ACCENT if value>=.8 else GOLD if value>=.5 else BAD,Color.TRANSPARENT,4,0)
+	bar.add_theme_stylebox_override("fill",filled)
+	parent.add_child(bar)
+
+func update_overview():
+	clear_children(overview)
+	var r=sim.regions[region]
+	var st=r.stats
+	var geo=sim.geography[region]
+	var h=row(overview)
+	label(h,sim.fmt(r.pop)+" people",21,TEXT,true)
+	spacer(h)
+	label(h,"LAND %.2f"%r.land_index,11,GOLD,true)
+	label(overview,"%s housing  ·  %s jobs"%[sim.fmt(st.housing),sim.fmt(st.jobs)],12,MUTED)
+	if r.hazard!="": label(overview,"! "+r.hazard+" · "+str(int(r.hazard_days))+" days",13,BAD,true)
+	for pair in [["Balanced food","food"],["Potable water","water"],["Grid supply","power"],["Employment","employment"],["Healthcare","health"],["Sanitation","sanitation"],["Transport","transport"]]:
+		metric(overview,pair[0],st.get(pair[1],0))
+	rule(overview)
+	label(overview,"Generation %s / %s MW • peak %s"%[sim.fmt(st.generation),sim.fmt(st.demand),sim.fmt(st.get("peak_mw",st.demand))],12,MUTED)
+	var dispatch:Dictionary=r.get("power_dispatch",{})
+	if not dispatch.is_empty():
+		var mix:Dictionary=dispatch.mix_mw
+		var ranked=mix.keys()
+		ranked.sort_custom(func(a,b):return float(mix[a])>float(mix[b]))
+		var mix_labels=[]
+		for id in ranked:
+			if float(mix[id])<=.001:continue
+			mix_labels.append("%s %s%%"%[sim.catalog[id].name,str(roundi(100*float(mix[id])/maxf(1,float(dispatch.generation_mw))))])
+			if mix_labels.size()==3:break
+		label(overview,"Dispatch: "+" · ".join(mix_labels),11,MUTED)
+		label(overview,"Direct grid delivery %s MWh · intraday battery %s MWh"%[sim.fmt(dispatch.direct_mwh),sim.fmt(dispatch.battery_mwh)],11,MUTED)
+		label(overview,"Charge loss %s MWh · curtailed %s MWh"%[sim.fmt(dispatch.charge_loss_mwh),sim.fmt(float(dispatch.curtailed_mwh)+float(dispatch.grid_rejected_generation_mwh))],11,MUTED)
+	label(overview,"Water: %s m³/day new · %s reused"%[sim.fmt(st.get("water_supply",0)),sim.fmt(st.get("water_reuse",0))],11,MUTED)
+	label(overview,"Stored water %.1f days · battery %s MWh"%[st.get("water_reserve_days",0),sim.fmt(st.get("battery_mwh",0))],11,MUTED)
+	label(overview,"Residual landfill capacity %s t · waste pressure %.1f%%"%[sim.fmt(st.get("landfill_remaining",0)),st.get("waste_pressure",0)*100],11,MUTED)
+	if st.get("waste_pressure",0)>.5:
+		var warning=label(overview,"Waste backlog: transfer to spare recovery capacity.",11,BAD)
+		warning.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	label(overview,"Interties: %s MW · %s m³/day"%[sim.fmt(st.get("intertie",0)),sim.fmt(st.get("pipe",0))],11,MUTED)
+	label(overview,"Freight %s t/day  ·  stock food %.1f days"%[sim.fmt(st.freight),st.food_days],11,MUTED)
+	var network=sim.network_info(r)
+	label(overview,"Transport links %d · separate networks %d"%[network.links,network.components],11,MUTED)
+	label(overview,"Poverty %.1f%%  ·  skills %.0f%%  ·  unrest %.0f%%"%[st.poverty*100,r.skills*100,r.unrest*100],11,MUTED)
+	label(overview,"Air pollution %.0f%%  ·  heat %.0f%%"%( [r.air*100,r.heat*100] ),11,MUTED)
+	label(overview,"Soil %.0f%%  ·  fertility %.0f%%"%[r.soil*100,geo.fertility*100],11,MUTED)
+	label(overview,"Wage index $%.0f/day · housing affordability %.0f%%"%[st.get("wage",0),st.get("affordability",0)*100],11,MUTED)
+	label(overview,"Children %.0f%% · seniors %.0f%%"%[st.get("children",.21)*100,st.get("seniors",.16)*100],11,MUTED)
+
+func set_toast(message:String):
+	toast.text=message
+
+func set_speed(value:int):
+	if speed==1000 and value!=1000 and fast_visual_dirty and not bulk_update:
+		fast_visual_dirty=false
+		update_all(true)
+	speed=value
+	elapsed=0.0
+	for i in speed_buttons: speed_buttons[i].set_pressed_no_signal(i==value)
+
+func switch_region(index:int):
+	region=index
+	if tutorial_step==3 and index!=0:tutorial_step=4;update_tutorial()
+	selected=Vector2i(-1,-1)
+	map.show_region(index)
+	refresh_build_detail()
+	update_all(false)
+
+func update_all(redraw:bool):
+	sim.recompute_global()
+	var st=sim.stats
+	header_stats.pop.text=sim.fmt(st.pop)+" / 8B"
+	header_stats.cash.text="$"+sim.fmt(sim.cash*1000000)
+	header_stats.cash.add_theme_color_override("font_color",ACCENT if sim.cash>=0 else BAD)
+	for k in ["food","water","power","poverty"]:
+		header_stats[k].text="%.1f%%"%(st[k]*100)
+		var good=1-st[k] if k=="poverty" else st[k]
+		header_stats[k].add_theme_color_override("font_color",ACCENT if good>.80 else GOLD if good>.5 else BAD)
+	time_label.text="YEAR %02d  •  DAY %03d"%[1+int(sim.day/365),1+sim.day%365]
+	progress_label.text="WORLD OBJECTIVE     %s residents of 8 billion   |   %.4f%% reached   |   Sustainable target days: %d / 36,500"%[sim.fmt(st.pop),st.pop/Civilization.TARGET*100,sim.goal_days]
+	if sim.goal_days>=36500:progress_label.text="MISSION COMPLETE  •  "+sim.fmt(st.pop)+" residents  •  100 continuous qualifying years"
+	elif sim.longest_goal_days>=36500:progress_label.text+="  •  Victory achieved previously"
+	if not sim.log_entries.is_empty(): ticker.text=sim.log_entries[0].text
+	update_map_labels()
+	update_overview()
+	update_inspector()
+	if redraw: map.refresh_sites()
+	else: map.update_overlay(map.overlay)
+
+func on_model_changed():
+	if is_instance_valid(map) and not bulk_update: update_all(true)
+
+func advance(days:int,refresh_visual:bool=true):
+	bulk_update=true
+	for x in range(days):
+		var was_running=director.running
+		director.before_day()
+		sim.simulate_day()
+		director.after_day()
+		if was_running and not director.running:
+			set_speed(0)
+			break
+	bulk_update=false
+	if not refresh_visual and director.running:
+		fast_visual_dirty=true
+		return
+	fast_visual_dirty=false
+	update_all(true)
+	if is_instance_valid(detail_window) and detail_window.visible and detail_type in ["resources","ledger","grid"]: populate_detail()
+	if director.running:
+		set_toast("AUTOPLAY • %d sites queued • Day %d / %d • %d constraints"%[director.constructed,sim.day,director.end_day,director.blocked])
+	else:
+		set_toast("Advanced to day %d. All eight regions simulated."%sim.day)
+	if tutorial_step==2 and sim.day>=tutorial_start_day+1:tutorial_step=3;update_tutorial()
+	auto_button.text="Auto ON" if director.running else "Auto Test"
+	if is_instance_valid(detail_window) and detail_window.visible and detail_type=="autoplay" and is_instance_valid(auto_summary):
+		auto_summary.text=director.summary()
+
+func _process(delta:float):
+	if speed==1000 and director.running:
+		# All daily steps still run, but 3D geometry and panels refresh at a lower frequency.
+		# Smaller batches keep Pause and ordinary input responsive.
+		var now=Time.get_ticks_msec()
+		var refresh=now-last_fast_refresh_ms>=500
+		advance(12,refresh)
+		if refresh:last_fast_refresh_ms=now
+		return
+	if speed>0 and is_instance_valid(sim):
+		elapsed+=delta*speed
+		if elapsed>=maxf(1.0,speed*.20):
+			var count=mini(10,int(elapsed))
+			elapsed-=count
+			advance(count)
+
+func _input(event:InputEvent):
+	if not is_instance_valid(map) or not is_instance_valid(viewport_container):return
+	if is_instance_valid(detail_window) and detail_window.visible:return
+	if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+		if viewport_container.get_global_rect().has_point(event.position):
+			map.change_zoom(.86 if event.button_index==MOUSE_BUTTON_WHEEL_UP else 1.16)
+			get_viewport().set_input_as_handled()
+	elif event is InputEventGesture:
+		if viewport_container.get_global_rect().has_point(get_viewport().get_mouse_position()):
+			map.input_event(event)
+			get_viewport().set_input_as_handled()
+
+func _unhandled_key_input(event:InputEvent):
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode==KEY_SPACE: set_speed(0 if speed>0 else 1)
+		elif event.keycode==KEY_ESCAPE: build_id="";refresh_catalog();update_map_labels()
+		elif event.keycode==KEY_F5: set_toast(PlayerSave.write(sim))
+		elif event.keycode==KEY_F9: director.running=false;set_toast(PlayerSave.load_current(sim))
+		elif event.keycode in [KEY_EQUAL,KEY_KP_ADD]:map.change_zoom(.82)
+		elif event.keycode in [KEY_MINUS,KEY_KP_SUBTRACT]:map.change_zoom(1.21)
+		elif event.keycode==KEY_R:map.rotate_map()
+		elif event.keycode==KEY_UP:map.pan_by(Vector2(0,45))
+		elif event.keycode==KEY_DOWN:map.pan_by(Vector2(0,-45))
+		elif event.keycode==KEY_LEFT:map.pan_by(Vector2(45,0))
+		elif event.keycode==KEY_RIGHT:map.pan_by(Vector2(-45,0))
+
+func open_refit():
+	if selected.x<0:return
+	var t=sim.get_tile(region,selected)
+	if t.is_empty():return
+	var allowed={"nuclear":["closed_cycle"],"recycle":["circular_sort","ash_recovery"],"gasplant":["geothermal"],"coalplant":["geothermal"],"landfill":["repository","secure_repository"],"repository":["secure_repository"],"solar":["hybrid_renewables"],"wind":["hybrid_renewables"],"geothermal":["deep_geothermal"],"closed_cycle":["deep_geothermal"],"waste_energy":["mineral_recovery"],"ash_recovery":["mineral_recovery"],"freight":["intermodal_terminal"],"cold":["emergency_depot"],"market":["agro_cooperative","circular_goods"]}
+	if not allowed.has(t.id):set_toast("This infrastructure has no compatible retrofit.");return
+	var dlg=AcceptDialog.new()
+	dlg.title="Retrofit infrastructure"
+	var v=VBoxContainer.new();dlg.add_child(v)
+	label(v,"Paid retrofit retains old capacity until commissioning.",13,MUTED)
+	for dest in allowed[t.id]:
+		var id=dest
+		button(v,sim.catalog[id].name,func():set_toast(sim.refit(region,selected,id));dlg.queue_free())
+	root.add_child(dlg);dlg.popup_centered(Vector2i(440,200))
+
+func funding_slider(c:Control,title_text:String,initial:float,callback:Callable):
+	var name=label(c,title_text+" · %.0f%%"%(initial*100),13,MUTED)
+	var amount=HSlider.new();amount.min_value=0;amount.max_value=1;amount.step=.05;amount.value=initial
+	amount.value_changed.connect(func(v):callback.call(v);name.text=title_text+" · %.0f%%"%(v*100))
+	c.add_child(amount)
+
+func civilization_panel():
+	var index=sim.sustainability()
+	subheading(detail_content,"Civilization sustainability","Score is a game metric, not a real-world engineering certification.")
+	var c=detail_scroll()
+	label(c,"%.1f / 100  ·  %d consecutive low-waste qualifying days"%[index.score,index.extended_days],22,ACCENT,true)
+	for k in index.metrics:metric(c,k.capitalize(),float(index.metrics[k]))
+	rule(c)
+	label(c,"ECONOMY AND CENTRAL RESERVE",12,GOLD,true)
+	resource_line(c,"Annual GDP (model)","$"+sim.fmt(sim.gdp_annual)+"M")
+	resource_line(c,"Annual inflation (index)","%.2f%%"%(100*sim.inflation))
+	resource_line(c,"Nominal price-history index","%.2f"%sim.price_index,"Capped historical index; game costs use constant model dollars")
+	resource_line(c,"Bank / central reserve","$"+sim.fmt(sim.banking_reserve)+"M")
+	resource_line(c,"Government approval","%.1f%%"%(100*sim.policy_approval))
+	var elections=CheckButton.new();elections.text="Optional elections every four years";elections.button_pressed=sim.elections_enabled;elections.toggled.connect(func(v):sim.elections_enabled=v);c.add_child(elections)
+	resource_line(c,"Mandates renewed",str(sim.elections_won),"of "+str(sim.elections_held))
+	if sim.elections_held>0:resource_line(c,"Last election participation","%.1f%%"%(100*sim.last_turnout))
+	if not sim.election_history.is_empty():
+		label(c,"RECENT ELECTIONS",11,GOLD,true)
+		for i in range(sim.election_history.size()-1,maxi(-1,sim.election_history.size()-7),-1):
+			var e=sim.election_history[i]
+			resource_line(c,"D%d · %s"%[int(e.day),"Mandate renewed" if e.mandate else "Confidence lost"],"%.1f%% approval"%(100*float(e.approval)),"%.1f%% turnout"%(100*float(e.turnout)))
+
+	rule(c)
+	label(c,"PEOPLE, EDUCATION & RETIREMENT",12,GOLD,true)
+	var people=sim.regions[region]
+	var cohort:Dictionary=people.cohorts
+	resource_line(c,"Children / under 18",sim.fmt(cohort.children))
+	resource_line(c,"Working-age population",sim.fmt(cohort.adults))
+	resource_line(c,"Retirement-age cohort",sim.fmt(cohort.seniors))
+	resource_line(c,"Modeled labor participation","%.1f%%"%(100*sim.workforce_fraction(people)))
+	var retire_title=label(c,"Retirement age: %d years"%sim.retirement_age,13,MUTED)
+	var retirement=HSlider.new();retirement.min_value=60;retirement.max_value=70;retirement.step=1;retirement.value=sim.retirement_age
+	retirement.value_changed.connect(func(v):sim.retirement_age=int(v);retire_title.text="Retirement age: %d years"%sim.retirement_age)
+	c.add_child(retirement)
+	var pension=CheckButton.new();pension.text="Fund monthly retirement benefits";pension.button_pressed=sim.pensions_enabled;pension.toggled.connect(func(v):sim.pensions_enabled=v);c.add_child(pension)
+	funding_slider(c,"Retirement benefit budget",sim.pension_funding,func(v):sim.pension_funding=v)
+	metric(c,"Retirement benefit coverage",float(people.pension_coverage))
+	var grants=CheckButton.new();grants.text="Fund university teaching and grants";grants.button_pressed=sim.education_grants;grants.toggled.connect(func(v):sim.education_grants=v);c.add_child(grants)
+	funding_slider(c,"Higher education budget",sim.education_funding,func(v):sim.education_funding=v)
+	metric(c,"Modeled higher education access",float(people.university_access))
+	resource_line(c,"Graduates since tracking",sim.fmt(people.graduates))
+	var health=CheckButton.new();health.text="Fund preventive healthcare";health.button_pressed=sim.preventive_health;health.toggled.connect(func(v):sim.preventive_health=v);c.add_child(health)
+	funding_slider(c,"Preventive healthcare budget",sim.prevention_funding,func(v):sim.prevention_funding=v)
+	metric(c,"Preventive health coverage",float(people.prevention_coverage))
+	resource_line(c,"Pensions paid","$"+sim.fmt(sim.pension_cost_m)+"M")
+	resource_line(c,"University grants paid","$"+sim.fmt(sim.university_cost_m)+"M")
+	resource_line(c,"Preventive care paid","$"+sim.fmt(sim.prevention_cost_m)+"M")
+	rule(c)
+	label(c,"Migration admission rate (target "+sim.fmt(sim.migration_target)+")",12,GOLD,true)
+	var migration=HSlider.new();migration.min_value=0;migration.max_value=1;migration.step=.05;migration.value=sim.migration_policy;migration.value_changed.connect(func(v):sim.migration_policy=v);c.add_child(migration)
+	var bank=row(c)
+	button(bank,"Deposit $5B",func():set_toast(sim.reserve_deposit(5000));populate_detail())
+	button(bank,"Withdraw $5B",func():set_toast(sim.reserve_withdraw(5000));populate_detail())
+	var rate=HSlider.new();rate.min_value=.01;rate.max_value=.15;rate.step=.005;rate.value=sim.interest_rate
+	label(c,"Public borrowing rate %.1f%% (affects actual interest)"%(sim.interest_rate*100),13,MUTED)
+	rate.value_changed.connect(func(v):sim.interest_rate=v)
+	c.add_child(rate)
+	rule(c)
+	label(c,"PRIVATE BANKING / SELECTED REGION",12,GOLD,true)
+	var selected_region=sim.regions[region]
+	var b=selected_region.private
+	resource_line(c,"Household deposits","$"+sim.fmt(b.household)+"M")
+	resource_line(c,"Business deposits","$"+sim.fmt(b.business)+"M")
+	resource_line(c,"Commercial loans outstanding","$"+sim.fmt(b.loans)+"M")
+	resource_line(c,"Bank liquid reserves","$"+sim.fmt(b.reserves)+"M")
+	resource_line(c,"Bank equity","$"+sim.fmt(b.equity)+"M")
+	resource_line(c,"Lifetime loan defaults","$"+sim.fmt(b.defaults)+"M")
+	resource_line(c,"External financial losses","$"+sim.fmt(b.get("wholesale_loss",0))+"M")
+	resource_line(c,"Cumulative private wages","$"+sim.fmt(b.wages)+"M")
+	resource_line(c,"Cumulative private sales","$"+sim.fmt(b.sales)+"M")
+	rule(c)
+	label(c,"REGIONAL GOVERNMENT & INTERNAL MIGRATION",12,GOLD,true)
+	sim.regional_systems.ensure(selected_region)
+	var gov=selected_region.government
+	resource_line(c,"Regional treasury / debt","$"+sim.fmt(gov.cash)+"M / $"+sim.fmt(gov.debt)+"M")
+	resource_line(c,"Regional administration",str(gov.party),str(gov.elections)+" elections; "+str(gov.mandates)+" renewed")
+	metric(c,"Regional voter approval",float(gov.approval))
+	resource_line(c,"Changes of administration",str(int(gov.get("turnovers",0))))
+	for party in gov.get("last_election",{}).get("shares",{}):metric(c,party+" vote share",float(gov.last_election.shares[party]))
+	resource_line(c,"Enacted local wage tax / services funding","%.2f%% / %.0f%%"%[float(gov.tax_rate)*100,float(gov.funding)*100])
+	resource_line(c,"Enacted food reserve / farm policy",str(int(gov.get("reserve_target",92)))+" days / "+str(int(gov.get("agro_goal",2)))+" cooperatives")
+	label(c,"Elections enact the winning platform every four years.",11,MUTED)
+	var lt=label(c,"Local wage tax: %.1f%%"%(100*float(gov.tax_rate)),13,TEXT,true)
+	var ls=HSlider.new();ls.min_value=0;ls.max_value=.08;ls.step=.005;ls.value=gov.tax_rate
+	ls.value_changed.connect(func(v):gov.tax_rate=v;lt.text="Local wage tax: %.1f%%"%(100*v));c.add_child(ls)
+	funding_slider(c,"Regional operating/repair budget",float(gov.funding),func(v):gov.funding=v)
+	if not gov.last.is_empty():
+		resource_line(c,"Last month tax / equalization grant","$"+sim.fmt(gov.last.tax)+"M / $"+sim.fmt(gov.last.grant)+"M")
+		resource_line(c,"Regional borrowing / principal","$"+sim.fmt(gov.last.borrow)+"M / $"+sim.fmt(gov.last.principal)+"M")
+		resource_line(c,"Actual local services / infrastructure repairs","$"+sim.fmt(gov.last.operating)+"M / $"+sim.fmt(gov.last.capital)+"M")
+		resource_line(c,"Budget reconciliation error","%.8f M"%float(gov.last.error))
+	if not gov.history.is_empty():
+		var monthly=[]
+		for statement in gov.history:
+			monthly.append({"day":statement.day,"revenue":float(statement.tax)+float(statement.grant),"expenditure":float(statement.operating)+float(statement.capital)+float(statement.interest)})
+		var regional_chart=preload("res://scripts/budget_chart.gd").new()
+		c.add_child(regional_chart);regional_chart.setup(monthly,font_normal)
+		label(c,"Regional budget • last 12 months; loans/principal excluded from operating bars",11,MUTED)
+	resource_line(c,"Cumulative infrastructure repairs",str(gov.repairs))
+	var move=selected_region.relocation
+	resource_line(c,"Housing utilization","%.2f%%"%(100*selected_region.pop/maxf(1,float(selected_region.stats.housing))))
+	resource_line(c,"Last month internal arrivals / departures",sim.fmt(move.last_in)+" / "+sim.fmt(move.last_out))
+	resource_line(c,"Lifetime internal arrivals / departures",sim.fmt(move.incoming)+" / "+sim.fmt(move.outgoing))
+	var tr=selected_region.trade_finance
+	resource_line(c,"Last month interregional trade paid / received","$"+sim.fmt(tr.last_paid)+"M / $"+sim.fmt(tr.last_received)+"M")
+	resource_line(c,"Outstanding private trade invoices","$"+sim.fmt(tr.unsettled)+"M","physical cargo accounted separately")
+	resource_line(c,"Receivables / aged write-offs","$"+sim.fmt(tr.get("receivable",0))+"M / $"+sim.fmt(tr.get("import_writeoffs",0))+"M")
+
+	rule(c)
+	label(c,"COMPETING BUSINESSES / SELECTED REGION",12,GOLD,true)
+	label(c,sim.firm_economy.native_status,11,MUTED)
+	resource_line(c,"Regional real basket price index","%.4f"%float(selected_region.get("market_price",1)))
+	var macro=selected_region.macro
+	resource_line(c,"Business cycle",str(macro.phase),"%d recession months / %d recoveries"%[int(macro.recession_months),int(macro.recoveries)])
+	resource_line(c,"Real sales change (month)","%.2f%%"%(float(macro.last_growth)*100))
+	resource_line(c,"Unemployment insurance / bank support","$"+sim.fmt(macro.benefits)+"M / $"+sim.fmt(macro.bank_support)+"M")
+	resource_line(c,"Unmet private market demand","$"+sim.fmt(selected_region.get("firm_month",{}).get("unmet_demand_m",0))+"M")
+	var company_rate=label(c,"Company operating profit tax: %.0f%%"%(sim.business_tax_rate*100),13,TEXT,true)
+	var company_slider=HSlider.new();company_slider.min_value=0;company_slider.max_value=.35;company_slider.step=.01;company_slider.value=sim.business_tax_rate
+	company_slider.value_changed.connect(func(v):sim.business_tax_rate=v;company_rate.text="Company operating profit tax: %.0f%%"%(v*100))
+	c.add_child(company_slider)
+	resource_line(c,"Cumulative company taxes","$"+sim.fmt(sim.company_tax_collected)+"M","paid into public cash")
+	if selected_region.get("firms",{}).is_empty():label(c,"Sector accounts will open on the next monthly settlement.",13,MUTED)
+	for id in selected_region.get("firms",{}):
+		var f=selected_region.firms[id]
+		label(c,sim.firm_economy.LABELS.get(id,id),14,TEXT,true)
+		resource_line(c,"Deposits / debt","$"+sim.fmt(f.deposits)+"M / $"+sim.fmt(f.loans)+"M")
+		resource_line(c,"Last month sales / wages","$"+sim.fmt(f.last_sales)+"M / $"+sim.fmt(f.last_wages)+"M")
+		var paid_jobs=selected_region.pop*sim.workforce_fraction(selected_region)*(.48/.52)*float(selected_region.stats.employment)*float(selected_region.get("firm_month",{}).get("payroll_coverage",0))*float(f.last_wages)/maxf(.0001,float(selected_region.get("firm_month",{}).get("wages",0)))
+		resource_line(c,"Estimated payroll-supported workers",sim.fmt(paid_jobs))
+
+		resource_line(c,"Last month operating profit","$"+sim.fmt(f.last_profit)+"M","Cumulative taxes $"+sim.fmt(f.tax)+"M")
+		resource_line(c,"Supplier purchases / receipts","$"+sim.fmt(f.procurement)+"M / $"+sim.fmt(f.get("contract_revenue",0))+"M")
+		for enterprise in f.get("enterprises",[]):
+			resource_line(c,str(enterprise.id)+" · %.1f%% market share"%(100*float(enterprise.share)),"$"+sim.fmt(enterprise.deposits)+"M / $"+sim.fmt(enterprise.loans)+"M")
+			resource_line(c,"Quote / operating profit / failures","%.3f · $%sM · %d"%[enterprise.quote,sim.fmt(enterprise.last_profit),enterprise.failures])
+
+
+	rule(c)
+	label(c,"ECOLOGICAL LIMITS & ASSET RENEWAL",12,GOLD,true)
+	metric(c,"Groundwater storage",float(selected_region.aquifer)/maxf(1,selected_region.aquifer_capacity))
+	metric(c,"Surface water storage",float(selected_region.reserves.freshwater)/maxf(1,selected_region.surface_capacity))
+	metric(c,"Geothermal heat reserve",float(selected_region.heat_stock_mwh)/maxf(1,selected_region.heat_capacity_mwh))
+	metric(c,"Regional soil organic index",float(selected_region.soil_organic))
+	metric(c,"External food supply soil index",sim.external_soil)
+	resource_line(c,"Paid external farm capacity","%.1f%%"%(sim.external_food_capacity*100))
+	resource_line(c,"Local food reserve",("%.2f days"%float(selected_region.stats.get("food_days",0))))
+	resource_line(c,"Preserved food reserve","%.2f days"%sim.reserve_days(selected_region),"limiting food category / "+str(int(selected_region.government.get("reserve_target",92)))+" gross-day target")
+	var civil=selected_region.civil_supply
+	for good in ["goods","medicine"]:
+		var days=float(civil.stock[good])/maxf(1,float(selected_region.pop)*float(sim.resilience.CIVIL_RATES[good]))
+		resource_line(c,"Strategic "+good+" reserve","%.2f days"%days,sim.fmt(civil.stock[good])+" t held / "+sim.fmt(civil.capacity[good])+" t paid capacity")
+	resource_line(c,"Basic goods remanufactured",sim.fmt(civil.local_produced)+" tonnes")
+	if int(civil.days)>0:resource_line(c,"Civil supplies warehouse",str(int(civil.days))+" days to commissioning")
+	for good in selected_region.agro_harvest:resource_line(c,"Cooperative "+good+" harvest",sim.fmt(selected_region.agro_harvest[good])+" t", "cumulative actual output")
+	var preserved_mass=0.0;var preserved_used=0.0;var preserved_spoil=0.0
+	for good in sim.RESERVE_RATES:
+		preserved_mass+=float(selected_region.emergency_food[good])
+		preserved_used+=float(selected_region.emergency_food_used[good])
+		preserved_spoil+=float(selected_region.emergency_food_spoiled[good])
+	resource_line(c,"Preserved food stock",sim.fmt(preserved_mass),"tonnes")
+	resource_line(c,"Emergency food released / spoiled",sim.fmt(preserved_used)+" / "+sim.fmt(preserved_spoil),"tonnes since installation")
+	resource_line(c,"Selected-region preserved purchase costs","$"+sim.fmt(selected_region.emergency_food_cost)+"M")
+	resource_line(c,"Strategic reserve purchased",sim.fmt(sim.buffer_food_purchased),"tonnes (cumulative)")
+	resource_line(c,"Strategic reserve cost","$"+sim.fmt(sim.buffer_food_cost_m)+"M")
+	resource_line(c,"Flexible peak demand shifted",sim.fmt(sim.shifted_peak_mwh),"MWh (cumulative)")
+	resource_line(c,"Demand-response spending","$"+sim.fmt(sim.demand_response_cost_m)+"M")
+	resource_line(c,"Selected region pre-transfer poverty","%.2f%%"%(float(selected_region.stats.get("market_poverty",selected_region.stats.poverty))*100))
+	resource_line(c,"Post-transfer poverty","%.2f%%"%(100*float(selected_region.stats.poverty)))
+	resource_line(c,"Household assistance spending","$"+sim.fmt(sim.household_support_cost_m)+"M")
+	var support=CheckButton.new();support.text="Fund targeted household income assistance";support.button_pressed=sim.social_safety_net;support.toggled.connect(func(v):sim.social_safety_net=v);c.add_child(support)
+	var response=CheckButton.new();response.text="Schedule flexible peak load into shoulder hours";response.button_pressed=sim.smart_load_management;response.toggled.connect(func(v):sim.smart_load_management=v);c.add_child(response)
+	var reserve=CheckButton.new();reserve.text="Buy strategic food reserves with spare daily freight";reserve.button_pressed=sim.food_security_stockpile;reserve.toggled.connect(func(v):sim.food_security_stockpile=v);c.add_child(reserve)
+	resource_line(c,"External farm capital invested","$"+sim.fmt(sim.external_food_investment)+"M")
+	resource_line(c,"Industrial water withdrawal",sim.fmt(selected_region.stats.get("industrial_water",0)),"m³/day")
+	resource_line(c,"Components awaiting renewal",str(selected_region.renewal_backlog))
+	resource_line(c,"Completed renewal orders",str(sim.renewal_completed))
+	resource_line(c,"Replaced materials recovered",sim.fmt(sim.renewal_recovered),"tonnes")
+	resource_line(c,"Replacement residue",sim.fmt(sim.renewal_residue),"tonnes")
+	resource_line(c,"Farm regeneration contracts","$"+sim.fmt(sim.ecology_cost_m)+"M")
+	var renewal=CheckButton.new();renewal.text="Director schedules component renewal";renewal.button_pressed=sim.auto_renewal;renewal.toggled.connect(func(v):sim.auto_renewal=v);c.add_child(renewal)
+	var groundwater=CheckButton.new();groundwater.text="Preserve 15% of aquifers except in water emergencies";groundwater.button_pressed=sim.groundwater_protection;groundwater.toggled.connect(func(v):sim.groundwater_protection=v);c.add_child(groundwater)
+	var soil=CheckButton.new();soil.text="Fund sustainable external food contracts";soil.button_pressed=sim.agricultural_contracts;soil.toggled.connect(func(v):sim.agricultural_contracts=v);c.add_child(soil)
+	rule(c)
+	label(c,"RESEARCH & TECHNOLOGY",12,GOLD,true)
+	for tech in sim.research:
+		var name=tech
+		metric(c,tech.replace("_"," ").capitalize(),float(sim.research[tech]))
+		button(c,"Fund "+tech.replace("_"," "),func():sim.research_focus=name;sim.research_budget=400;populate_detail())
+	button(c,"Pause research",func():sim.research_budget=0;populate_detail())
+	resource_line(c,"Research funding","$%.0fM/day"%sim.research_budget,sim.research_focus)
+	var chk=CheckButton.new();chk.text="Automatic paid waste routing";chk.button_pressed=sim.waste_routing;chk.toggled.connect(func(v):sim.waste_routing=v);c.add_child(chk)
+	resource_line(c,"Waste transferred",sim.fmt(sim.waste_shipped),"tonnes")
+	resource_line(c,"Materials recovered",sim.fmt(sim.recovered_mass),"tonnes")
+	resource_line(c,"Fresh uranium market reserve",sim.fmt(sim.market_reserves.get("uranium",0)),"tonnes")
+	resource_line(c,"Hazardous rejects contained",sim.fmt(sim.hazardous_stored),"tonnes")
+	resource_line(c,"Mineral fill used",sim.fmt(sim.mineral_fill_used),"tonnes")
+	label(c,"Waste prevention (paid reuse and repair services)",12,GOLD,true)
+	var prevention=HSlider.new();prevention.min_value=0;prevention.max_value=.5;prevention.step=.05;prevention.value=sim.waste_prevention
+	prevention.editable=sim.research.get("regenerative_materials",0)>=1
+	prevention.value_changed.connect(func(v):sim.waste_prevention=v);c.add_child(prevention)
+	rule(c)
+	label(c,"REGIONAL BUSINESS AND LABOR",12,GOLD,true)
+	var firms={}
+	for r in sim.regions:
+		for t in r.tiles.values():
+			if t.remaining>0 and not t.get("upgrade_pending",false):continue
+			var d=sim.catalog[t.id]
+			if d.category not in ["Food","Manufacturing","Extraction","Services","Recovery"]:continue
+			if not firms.has(d.category):firms[d.category]={"sites":0,"jobs":0.0}
+			firms[d.category].sites+=1;firms[d.category].jobs+=float(d.jobs)*t.level*t.condition
+	for category in firms:resource_line(c,category+" clusters",str(firms[category].sites),sim.fmt(firms[category].jobs)+" jobs")
+	rule(c)
+	label(c,"ACHIEVEMENTS",12,GOLD,true)
+	for goal in sim.milestones:label(c,"Population reached: "+sim.fmt(float(goal)),14,ACCENT)
+	if sim.longest_goal_days>=36500:label(c,"100-year legacy objective",14,ACCENT)
+	if sim.longest_extended>=36500:label(c,"100-year low-waste civilization",14,ACCENT)
+	if sim.longest_extended>=182500:label(c,"500-year low-waste civilization",14,ACCENT)
+	if sim.longest_extended>=365000:label(c,"1,000-year low-waste civilization",14,ACCENT)
+
+func scenario_panel():
+	subheading(detail_content,"Scenario campaigns","Each scenario places its own constraints on the simulation. Select a challenge to replace the current unsaved world.")
+	var c=detail_scroll()
+	if sim.scenario_id!="standard":
+		resource_line(c,"Active scenario",sim.scenario_id,"End day "+str(sim.scenario_until))
+		resource_line(c,"Objective value","%.3f"%sim.scenario_value(),sim.scenario_result)
+	for item in sim.scenarios:
+		var id=str(item.id)
+		label(c,item.name,17,TEXT,true)
+		var body=label(c,item.description+" • "+str(int(item.days)/365)+" years",12,MUTED);body.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		button(c,"Start "+item.name,func():confirm_scenario(id))
+		rule(c)
+
+func confirm_scenario(id:String):
+	var dlg=ConfirmationDialog.new()
+	dlg.title="Start scenario?";dlg.dialog_text="Unsaved progress will be replaced. The local save slot remains untouched."
+	detail_window.add_child(dlg)
+	dlg.confirmed.connect(func():
+		set_speed(0);director.running=false;set_toast(sim.start_scenario(id));switch_region(0);detail_window.hide();update_all(true);dlg.queue_free())
+	dlg.canceled.connect(dlg.queue_free);dlg.popup_centered(Vector2i(460,160))
+
+func confirm_demolish():
+	if selected.x<0 or sim.get_tile(region,selected).is_empty():
+		set_toast("Select a structure first.")
+		return
+	var dialog=ConfirmationDialog.new()
+	dialog.title="Demolish selected site?"
+	dialog.dialog_text="This removes the site, including housing and production capacity. Recoverable material becomes regional inventory."
+	dialog.confirmed.connect(func(): set_toast(sim.demolish(region,selected));dialog.queue_free())
+	dialog.canceled.connect(dialog.queue_free)
+	root.add_child(dialog)
+	dialog.popup_centered(Vector2i(420,140))
+
+func open_detail(type:String):
+	if tutorial_step==4 and type=="resources":tutorial_step=5;update_tutorial()
+	if is_instance_valid(detail_window):
+		detail_window.queue_free()
+	detail_type=type
+	detail_window=Window.new()
+	detail_window.title={"resources":"Regional resources","trade":"Commodity trade","ledger":"Financial ledger","policy":"Civilization policy","disasters":"Resilience & disasters","mobility":"District mobility","grid":"Electricity dispatch","guide":"Field guide","menu":"The Race to Feed the World","settings":"Settings","autoplay":"Autoplay / simulation laboratory","civilization":"Civilization command","scenarios":"Scenario campaigns"}[type]
+	detail_window.size=Vector2i(730,640)
+	detail_window.min_size=Vector2i(560,400)
+	detail_window.theme=ui_theme
+	detail_window.exclusive=false
+	detail_window.transient=true
+	detail_window.close_requested.connect(func(): detail_window.hide())
+	root.add_child(detail_window)
+	var wrapper=PanelContainer.new()
+	wrapper.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	detail_window.add_child(wrapper)
+	detail_content=column(wrapper,10)
+	populate_detail()
+	detail_window.popup_centered(Vector2i(730,640))
+
+func subheading(parent:Node,heading:String,desc:String=""):
+	label(parent,heading,20,TEXT,true)
+	if desc!="":
+		var l=label(parent,desc,13,MUTED)
+		l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+
+func populate_detail():
+	clear_children(detail_content)
+	match detail_type:
+		"resources": resources_panel()
+		"grid": grid_panel()
+		"trade": trade_panel()
+		"mobility": mobility_panel()
+		"ledger": ledger_panel()
+		"policy": policy_panel()
+		"disasters": disaster_panel()
+		"guide": guide_panel()
+		"menu": menu_panel()
+		"settings": settings_panel()
+		"autoplay": autoplay_panel()
+		"civilization":civilization_panel()
+		"scenarios":scenario_panel()
+
+func detail_scroll()->VBoxContainer:
+	var sc=ScrollContainer.new()
+	sc.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	detail_content.add_child(sc)
+	var c=column(sc,6)
+	c.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	return c
+
+func resource_line(parent:Node,heading:String,amount:String,extra:String=""):
+	var h=row(parent,4)
+	label(h,heading,13,TEXT)
+	spacer(h)
+	label(h,amount,13,ACCENT,true)
+	if extra!="":
+		var l=label(h,extra,11,MUTED)
+		l.custom_minimum_size.x=120
+		l.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+
+func grid_panel():
+	var r=sim.regions[region]
+	var d:Dictionary=r.get("power_dispatch",{})
+	subheading(detail_content,sim.geography[region].name+" / Electricity dispatch","Actual last simulated day's generation, network receipts, daily storage and four six-hour load periods. MW is power; MWh is energy.")
+	var c=detail_scroll()
+	if d.is_empty():
+		label(c,"Advance one day to calculate electricity dispatch.",14,GOLD,true)
+		return
+	var cover=clampf(float(d.served_mwh)/maxf(1,float(d.requested_mwh)),0,1)
+	metric(c,"Total requested energy served",cover)
+	resource_line(c,"Requested",sim.fmt(d.requested_mwh),"MWh")
+	resource_line(c,"Delivered",sim.fmt(d.served_mwh),"MWh")
+	resource_line(c,"Unserved",sim.fmt(maxf(0,float(d.requested_mwh)-float(d.served_mwh))),"MWh")
+	rule(c)
+	label(c,"FOUR SIX-HOUR LOAD PERIODS",12,GOLD,true)
+	var periods=["00:00–06:00","06:00–12:00","12:00–18:00","18:00–24:00"]
+	for i in range(d.slots.size()):
+		var slot=d.slots[i]
+		var served=float(slot.direct_mw)+float(slot.battery_mw);var required=float(slot.demand_mw)
+		metric(c,periods[i]+" • "+sim.fmt(served)+" / "+sim.fmt(required)+" MW",served/maxf(1,required))
+		resource_line(c,"Grid delivery / battery",sim.fmt(slot.direct_mw)+" / "+sim.fmt(slot.battery_mw),"MW")
+		resource_line(c,"Storage after period",sim.fmt(slot.stored_mwh),"MWh")
+	rule(c)
+	label(c,"GENERATION BY SOURCE",12,GOLD,true)
+	var mix=d.get("mix_mw",{});var ranked=mix.keys()
+	ranked.sort_custom(func(a,b):return float(mix[a])>float(mix[b]))
+	for id in ranked:
+		var source=sim.catalog.get(id,{})
+		resource_line(c,source.get("name",id),sim.fmt(float(mix[id])*24),"MWh")
+		metric(c,"Share of total generation",float(mix[id])/maxf(1,float(d.generation_mw)))
+	rule(c)
+	label(c,"ENERGY BALANCE",12,GOLD,true)
+	for item in [["Produced","generation_mw",24.0],["Generated energy reaching grid","generation_to_grid_mwh",1.0],["Generation blocked by local grid","grid_rejected_generation_mwh",1.0],["Storage before capacity change","storage_before_damage_mwh",1.0],["Inaccessible storage capacity","storage_capacity_loss_mwh",1.0],["Early battery contribution to grid","pre_dispatch_battery_mwh",1.0],["Grid input after interregional exchange","grid_input_mwh",1.0],["Direct grid delivery","direct_mwh",1.0],["Intraday storage discharge","battery_mwh",1.0],["Charging input","charging_input_mwh",1.0],["Charging loss","charge_loss_mwh",1.0],["Unallocated input","curtailed_mwh",1.0],["Remaining stored energy","final_stored_mwh",1.0]]:
+		resource_line(c,item[0],sim.fmt(float(d.get(item[1],0))*float(item[2])),"MWh")
+	var net=float(d.grid_input_mwh)-float(d.grid_source_mwh)
+	resource_line(c,"Net regional grid exchange (signed)",sim.fmt(net),"MWh")
+	if sim.utility_flow.has("power"):
+		resource_line(c,"Federation-wide network loss",sim.fmt(float(sim.utility_flow.power.loss)*24),"MWh")
+		label(c,"Electricity conservation: "+("PASS" if sim.dispatch_invariant() else "CHECK REQUIRED"),13,ACCENT if sim.dispatch_invariant() else BAD,true)
+	else:label(c,"Network audit available after the next simulated day.",12,MUTED)
+
+func resources_panel():
+	var r=sim.regions[region]
+	subheading(detail_content,sim.geography[region].name+" / Inventory","Stock is local. Tonnes except potable water (m³). Production and use are measured each simulated day.")
+	var c=detail_scroll()
+	label(c,"COMMODITIES",12,GOLD,true)
+	for g in Civilization.GOODS:
+		resource_line(c,g.replace("_"," ").capitalize(),sim.fmt(r.inventory[g]),"m³" if g=="water" else "tonnes")
+	rule(c)
+	label(c,"EXTRACTABLE RESERVES",12,GOLD,true)
+	for g in r.reserves:
+		resource_line(c,g.replace("_"," ").capitalize(),sim.fmt(r.reserves[g]),"m³" if g=="freshwater" else "tonnes")
+	rule(c)
+	label(c,"ACTIVE PROJECTS",12,GOLD,true)
+	for k in r.tiles:
+		var t=r.tiles[k]
+		resource_line(c,sim.catalog[t.id].name+" @ "+k,(("Expansion %d days"%int(t.remaining)) if t.get("upgrade_pending",false) else ("%d days left"%int(t.remaining))) if t.remaining>0 else ("%.0f%% condition"%(t.condition*100)),"Scale "+str(int(t.level)))
+		var d=sim.catalog[t.id]
+		if not d.inputs.is_empty() or not d.outputs.is_empty():
+			var out=PackedStringArray()
+			var inputs=PackedStringArray()
+			for g in d.inputs: inputs.append("%s %s"%( [g,sim.fmt(d.inputs[g]*t.level)] ))
+			for g in d.outputs: out.append("%s %s"%( [g,sim.fmt(d.outputs[g]*t.level)] ))
+			var flow=label(c,"Nominal per day: "+", ".join(inputs)+" → "+", ".join(out),11,MUTED)
+			flow.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+
+func trade_panel():
+	var r=sim.regions[region]
+	subheading(detail_content,sim.geography[region].name+" / Regional exchange","Trades consume endpoint and intermediate regional freight capacity. Overseas imports also require available daily market supply and remaining deposits. Water moves via interconnectors, not freight.")
+	var h=row(detail_content)
+	label(h,"Commodity",13,MUTED)
+	commodity=OptionButton.new()
+	commodity.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	for g in Civilization.GOODS:
+		if g!="water":commodity.add_item(g)
+	h.add_child(commodity)
+	var a=row(detail_content)
+	label(a,"Quantity (tonnes)",13,MUTED)
+	amount_edit=SpinBox.new()
+	amount_edit.min_value=100
+	amount_edit.max_value=100000000
+	amount_edit.step=100
+	amount_edit.value=100000
+	a.add_child(amount_edit)
+	label(a,"Other region",13,MUTED)
+	other_region=OptionButton.new()
+	for g in sim.geography: other_region.add_item(g.name,int(g.id))
+	other_region.select((region+1)%8)
+	a.add_child(other_region)
+	var cmds=row(detail_content)
+	button(cmds,"Buy external",func(): set_trade_feedback(sim.import_goods(region,commodity.get_item_text(commodity.selected),amount_edit.value)))
+	button(cmds,"Sell external",func(): set_trade_feedback(sim.export_goods(region,commodity.get_item_text(commodity.selected),amount_edit.value)))
+	button(cmds,"Transfer in",func(): set_trade_feedback(sim.transfer(other_region.get_selected_id(),region,commodity.get_item_text(commodity.selected),amount_edit.value)))
+	button(cmds,"Transfer out",func(): set_trade_feedback(sim.transfer(region,other_region.get_selected_id(),commodity.get_item_text(commodity.selected),amount_edit.value)))
+	detail_text=rich(detail_content,false)
+	detail_text.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	commodity.item_selected.connect(func(_i): trade_info())
+	other_region.item_selected.connect(func(_i): trade_info())
+	trade_info()
+
+func set_trade_feedback(msg:String):
+	set_toast(msg)
+	trade_info(msg)
+
+func trade_info(msg:String=""):
+	var r=sim.regions[region]
+	var g=commodity.get_item_text(commodity.selected)
+	var lines="[color=#e7c379]"+msg+"[/color]\n\n[b]Selected commodity[/b]\n"+g.replace("_"," ").capitalize()+("  •  $"+str(Civilization.PRICES[g])+"/tonne" if Civilization.PRICES.has(g) else "  •  internal recovery transfers only")+"\nLocal stock: "+sim.fmt(r.inventory[g])+"\nAvailable freight today: "+sim.fmt(maxf(0,sim.available_trade(r)-r.imports-r.exports))+" t\n\n[b]World inventory[/b]\n"
+	lines+="External daily quota: "+sim.fmt(sim.market_config.daily.get(g,0))+" t/day\nRemaining today: "+sim.fmt(sim.market_left.get(g,sim.market_config.daily.get(g,0)))+" t\n"
+	if sim.market_reserves.has(g):lines+="Remaining overseas deposit: "+sim.fmt(sim.market_reserves[g])+" t\n"
+	var route_names=PackedStringArray()
+	for index in sim.network.route(region,other_region.get_selected_id()):route_names.append(sim.geography[index].name)
+	lines+="\n[b]Internal cargo route[/b] "+ " → ".join(route_names)+"\n"
+	for other in sim.regions: lines+=sim.geography[other.id].name+"  "+sim.fmt(other.inventory[g])+" t\n"
+	detail_text.text=lines
+
+func mobility_panel():
+	var planner=preload("res://scripts/mobility.gd").new()
+	var result=planner.analyze(sim,region)
+	subheading(detail_content,sim.geography[region].name+" / Mobility","Capacity-limited trips allocated from residential districts to accessible bus, metro, road and airport hubs. Routes avoid water and ridge cells; distances are district-scale, not walking distances.")
+	var h=row(detail_content)
+	label(h,"Requested trips "+sim.fmt(result.demand)+"/day",16,TEXT,true)
+	spacer(h)
+	label(h,"Served "+sim.fmt(result.served)+"/day",16,ACCENT,true)
+	metric(detail_content,"Assigned passenger trips",result.served/maxf(1,result.demand))
+	metric(detail_content,"Modeled district transit access",float(sim.regions[region].mobility_access))
+	label(detail_content,"Unassigned demand: "+sim.fmt(result.unserved)+" · mean access distance %.1f districts"%result.mean_district_distance,13,MUTED)
+	var c=detail_scroll()
+	var monthly=sim.regions[region].get("journey",{})
+	label(c,"MONTHLY PASSENGER NETWORK",12,GOLD,true)
+	label(c,sim.transport_native_status,11,MUTED)
+	if not monthly.is_empty():
+		resource_line(c,"Last surveyed simulation day",str(monthly.day))
+		resource_line(c,"Local passengers",sim.fmt(monthly.local_served),"of "+sim.fmt(monthly.local_requested)+" requested / representative day")
+		resource_line(c,"Interregional departures",sim.fmt(monthly.external_served),"of "+sim.fmt(monthly.external_requested)+" requested")
+		resource_line(c,"Interregional arrivals",sim.fmt(monthly.external_arrivals))
+		resource_line(c,"Unserved passengers",sim.fmt(monthly.blocked))
+		resource_line(c,"Mean journey duration","%.1f minutes"%float(monthly.mean_minutes))
+		for mode in monthly.modes:
+			resource_line(c,mode.capitalize(),sim.fmt(monthly.modes[mode])+" trips/day",sim.fmt(monthly.capacity[mode])+" terminal/road capacity")
+			metric(c,mode.capitalize()+" share",float(monthly.modes[mode])/maxf(1,float(monthly.local_served)+float(monthly.external_served)))
+		label(c,"OPERATING TIMETABLE",12,GOLD,true)
+		resource_line(c,"Shared road utilization / delay","%.1f%% / %.1f min"%[100*float(monthly.get("road_utilization",0)),float(monthly.get("traffic_delay_minutes",0))])
+		for mode in monthly.get("schedule",{}):
+			var sc=monthly.schedule[mode]
+			resource_line(c,mode.capitalize()+" daily departures",sim.fmt(sc.departures)+" / "+sim.fmt(sc.capacity_slots),"%.1f%% load; %.1f min queue"%[100*sc.load_factor,sc.queue_minutes])
+		label(c,"DEPARTURES BY DESTINATION",12,GOLD,true)
+		for link in sim.transport_snapshot.get("links",[]):
+			if int(link.from)==region:resource_line(c,sim.geography[int(link.to)].name+" · "+str(link.mode),sim.fmt(link.passengers)+" passengers/day")
+	else:label(c,"Passenger capacity is allocated at month end.",13,MUTED)
+	rule(c)
+	label(c,"DISTRICT ACCESS DIAGNOSTIC",12,GOLD,true)
+	for mode in result.modes:resource_line(c,mode.capitalize(),sim.fmt(result.modes[mode])+" trips/day")
+	rule(c)
+	label(c,"HUB CAPACITY AND ASSIGNMENT",12,GOLD,true)
+	for hub in result.hubs:
+		resource_line(c,sim.catalog[hub.id].name+" @ "+sim.key(hub.p),sim.fmt(hub.served),"/ "+sim.fmt(hub.capacity)+" trips/day")
+	rule(c)
+	label(c,"INDIVIDUAL REPRESENTATIVE TRAFFIC TEST",12,GOLD,true)
+	var traffic=preload("res://scripts/traffic_lab.gd").new().solve(sim,region,180)
+	resource_line(c,"Representative trips arriving",str(traffic.arrivals),"of 180 agents")
+	resource_line(c,"Unfinished / disconnected",str(traffic.blocked))
+	resource_line(c,"Mean travel ticks","%.1f"%float(traffic.mean_ticks))
+	resource_line(c,"Used route edges",str(traffic.edges.size()))
+	resource_line(c,"Congestion waiting ticks",str(traffic.wait_ticks))
+	resource_line(c,"Adaptive signal phase changes",str(traffic.get("signal_switches",0)))
+	resource_line(c,"Signal / timetable waiting ticks",str(traffic.get("signal_wait_ticks",0))+" / "+str(traffic.get("schedule_wait_ticks",0)))
+	for mode in traffic.modes:
+		var m=traffic.modes[mode]
+		resource_line(c,mode.capitalize(),str(m.arrived)+" / "+str(m.requested),"arrived; "+str(m.blocked)+" blocked")
+	label(c,"Sample traffic agents use developed parcel connections and shared edge queues. This is a diagnostic, not 8 billion individually simulated journeys.",12,MUTED)
+
+func ledger_panel():
+	subheading(detail_content,"Double-entry public ledger","All amounts in millions of fictional dollars. Each journal entry debits and credits equal amounts.")
+	var h=row(detail_content)
+	label(h,"Cash $"+sim.fmt(sim.cash)+"M",20,ACCENT,true)
+	spacer(h)
+	label(h,"Debt $"+sim.fmt(sim.debt)+"M",15,GOLD,true)
+	button(h,"Issue $5B bond",func(): sim.borrow(5000);populate_detail())
+	button(h,"Repay $1B",func(): sim.repay(1000);populate_detail())
+	var c=detail_scroll()
+	var sum=0.0
+	for k in sim.accounts: sum+=sim.accounts[k]
+	var exact=sim.fixed_ledger.audit(sim.accounts,sim.cash)
+	label(c,"EXACT PUBLIC TRIAL BALANCE  "+sim.fixed_ledger.cents_text(sim.fixed_ledger.residual())+" cents",12,ACCENT if exact else BAD,true)
+	resource_line(c,"Fixed-point postings",sim.fmt(sim.fixed_ledger.postings),"since migration / founding")
+	resource_line(c,"Legacy noncash opening correction",sim.fixed_ledger.cents_text(sim.fixed_ledger.opening_adjustment)+" cents")
+	label(c,sim.rust_status,11,MUTED)
+	if not sim.fiscal_snapshot.is_empty():
+		var budget=sim.fiscal_snapshot
+		label(c,"MONTH-END PUBLIC BUDGET · D"+str(budget.day),12,GOLD,true)
+		resource_line(c,"Operating revenue","$"+sim.fmt(budget.revenue)+"M")
+		resource_line(c,"Operating expenditure","$"+sim.fmt(budget.expenditure)+"M")
+		resource_line(c,"Operating surplus / deficit","$"+sim.fmt(budget.surplus)+"M")
+		resource_line(c,"Net financing / transfers","$"+sim.fmt(budget.financing)+"M")
+		resource_line(c,"Change in treasury cash","$"+sim.fmt(budget.cash_change)+"M")
+		resource_line(c,"Cash reconciliation error",sim.fixed_ledger.cents_text(budget.fixed.residual)+" cents" if budget.has("fixed") else "%.6f M"%float(budget.balance_error))
+		var graph=preload("res://scripts/budget_chart.gd").new();c.add_child(graph);graph.setup(sim.fiscal_history,font_normal)
+		label(c,"Most recent 12 month-end statements · constant model dollars",12,MUTED)
+
+		for account in budget.lines:resource_line(c,account,"$"+sim.fmt(budget.lines[account])+"M")
+		rule(c)
+
+	var local_r=sim.regions[region]
+	sim.regional_systems.ensure(local_r)
+	var local_budget=local_r.government
+	label(c,"SELECTED REGIONAL SUBTREASURY · "+str(sim.geography[region].name),12,GOLD,true)
+	resource_line(c,"Cash / loan principal","$"+sim.fmt(local_budget.cash)+"M / $"+sim.fmt(local_budget.debt)+"M")
+	if not local_budget.last.is_empty():
+		var b=local_budget.last
+		resource_line(c,"Opening treasury","$"+sim.fmt(b.opening)+"M")
+		resource_line(c,"Local tax + grants","$"+sim.fmt(float(b.tax)+float(b.grant))+"M")
+		resource_line(c,"Services + repairs + interest","$"+sim.fmt(float(b.operating)+float(b.capital)+float(b.interest))+"M")
+		resource_line(c,"Net financing","$"+sim.fmt(float(b.borrow)-float(b.principal))+"M")
+		resource_line(c,"Closing treasury","$"+sim.fmt(b.closing)+"M")
+		resource_line(c,"Statement reconciliation","%.8f M"%float(b.error))
+	rule(c)
+	for k in sim.accounts: resource_line(c,k,"$"+sim.fmt(sim.accounts[k])+"M")
+	rule(c)
+	label(c,"LATEST TRANSACTIONS",12,GOLD,true)
+	for idx in range(sim.ledger.size()-1,maxi(-1,sim.ledger.size()-101),-1):
+		var e=sim.ledger[idx]
+		var amount_text=sim.fixed_ledger.cents_text(e.minor)+" cents" if e.has("minor") and float(e.amount)<.001 else "$%.3fM"%float(e.amount)
+		var tx=label(c,"D%04d  %s  |  %s"%[int(e.day),e.memo,amount_text],12,TEXT,true)
+		tx.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		var desc=label(c,"Dr "+e.debit+"   •   Cr "+e.credit,11,MUTED)
+		desc.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+
+func policy_panel():
+	subheading(detail_content,"Civilization policy","Policy applies across all eight regions. Changes influence future simulated days.")
+	label(detail_content,"PUBLIC TAX RATE",12,GOLD,true)
+	var tax_label=label(detail_content,"%.0f%%"%(sim.tax_rate*100),20,TEXT,true)
+	var tax=HSlider.new()
+	tax.min_value=.05
+	tax.max_value=.40
+	tax.step=.01
+	tax.value=sim.tax_rate
+	tax.value_changed.connect(func(v): sim.tax_rate=v;tax_label.text="%.0f%%"%(v*100))
+	detail_content.add_child(tax)
+	label(detail_content,"GAS SHARE OF HEATING & HOUSEHOLD ENERGY",12,GOLD,true)
+	var gas_label=label(detail_content,"%.0f%% gas / %.0f%% electric"%[sim.gas_share*100,(1-sim.gas_share)*100],18,TEXT,true)
+	var gas=HSlider.new()
+	gas.min_value=0
+	gas.max_value=1
+	gas.step=.05
+	gas.value=sim.gas_share
+	gas.value_changed.connect(func(v): sim.gas_share=v;gas_label.text="%.0f%% gas / %.0f%% electric"%[v*100,(1-v)*100])
+	detail_content.add_child(gas)
+	for pair in [["Automatic external emergency imports","imports",sim.import_policy],["Crop rotation / soil recovery","rotation",sim.rotation],["Geographic natural hazards","disasters",sim.disasters_enabled]]:
+		var check=CheckButton.new()
+		check.text=pair[0]
+		check.button_pressed=pair[2]
+		var field=pair[1]
+		check.toggled.connect(func(v):
+			match field:
+				"imports": sim.import_policy=v
+				"rotation": sim.rotation=v
+				"disasters": sim.disasters_enabled=v
+		)
+		detail_content.add_child(check)
+	var note=label(detail_content,"Enhanced construction codes cost more but reduce disaster damage. Economy construction saves money and materials at the cost of resilience. Gas use reduces electricity demand but creates a gas supply dependency.",13,MUTED)
+	note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	button(detail_content,"Apply & close",func(): detail_window.hide();set_toast("Global policy updated."))
+
+func disaster_panel():
+	var geo=sim.geography[region]
+	subheading(detail_content,"Regional resilience / "+geo.name,"Natural events are weighted by geography and disrupt production, infrastructure and public health. Drills deliberately apply simulated damage.")
+	label(detail_content,"RISK PROFILE",12,GOLD,true)
+	for p in [["Coastal exposure",geo.coastal],["Seismic risk",geo.seismic],["Agricultural soil",geo.fertility]]: metric(detail_content,p[0],p[1])
+	disaster_select=OptionButton.new()
+	for name in ["random","Hurricane","Tsunami","Earthquake","Tornado","Fire","Flood","Heat wave","Drought","Epidemic","Blackout"]: disaster_select.add_item(name)
+	detail_content.add_child(disaster_select)
+	button(detail_content,"Run selected disaster drill",func():
+		sim.disaster(region,disaster_select.get_item_text(disaster_select.selected))
+		set_toast("Disaster drill applied: "+sim.regions[region].hazard)
+		detail_window.hide())
+	var c=detail_scroll()
+	label(c,"INCIDENT LOG",12,GOLD,true)
+	for e in sim.log_entries:
+		var l=label(c,"Day %d  ·  %s"%[int(e.day),e.text],12,MUTED)
+		l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+
+func guide_panel():
+	subheading(detail_content,"Director's field guide","The objective: sustain eight billion people, secure essential services and maintain low poverty for 100 simulated years.")
+	var t=rich(detail_content,false)
+	t.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	t.text="""[b]01 / Select a region[/b]
+Start in Harbor Crown. The eight maps continue operating when you switch. Each parcel represents a 25 km × 25 km regional development cluster, not a single literal facility.
+
+[b]02 / Develop supply before population[/b]
+Build water, sewage, housing, power, education and transport. Choose a construction category, select a site, configure scale and code, then click a vacant parcel. Projects reserve all materials and capital up front and take days to complete. Click a built site to inspect, repair, upgrade or demolish it.
+
+[b]03 / Connect production and trade[/b]
+Farms need fertilizer, energy and water. Grain becomes staples, ore becomes steel, and cement becomes concrete. Use Trade & stock to import and transfer materials. Rail, port and road infrastructure increase aggregate freight limits. External imports cost money.
+
+[b]04 / Operate your economy[/b]
+Advance a day or use 1×, 4× or 20×. Population responds to vacancy, jobs, services, health and nutrition. Use Ledger to inspect public accounts and issue or repay debt. Use Policy to change taxes, fuel choices, cropping and hazard settings.
+
+[b]05 / Prepare for failure[/b]
+Geographic events weaken infrastructure. Higher construction codes, repairs, emergency services, treatment, battery storage and cold-chain capacity improve resilience. A power shortage reduces manufacturing, water and food operations.
+
+[b]06 / Win the long race[/b]
+Food, water and power must all remain at least 99.9%, poverty below 3%, while sustaining 8B residents for 36,500 days. The goal timer resets if any condition falls below its threshold. Open Autoplay laboratory and use Victory test to run until this condition is achieved, or the test limit is reached.
+
+[b]Controls[/b]
+Click parcel • Scroll zoom • Right-drag pan • Rotate / Fit • Space pause • Esc cancel construction • F5 save • F9 load
+
+[color=#a1bab7]Prototype model: rates and capacities are illustrative, not engineering-certified. Aggregate freight and population replace individual vehicles and people. Save is local, one slot.[/color]"""
+	button(detail_content,"New mission (reset)",func():
+		set_speed(0)
+		director.running=false
+		sim.reset()
+		switch_region(0)
+		detail_window.hide()
+		set_toast("New mission started."))
+
+func menu_panel():
+	subheading(detail_content,"THE RACE TO FEED THE WORLD","Eight billion people. Finite resources. One future.  •  v0.12.0")
+	label(detail_content,"CHOOSE YOUR MISSION",12,GOLD,true)
+	var menu_items=detail_scroll()
+	button(menu_items,"Continue current world",func():detail_window.hide())
+	button(menu_items,"New game — starter civilization",func():confirm_new(false))
+	button(menu_items,"Founding world — build from scratch",func():confirm_new(true))
+	button(menu_items,"Scenario campaigns",func():open_detail("scenarios"))
+	button(menu_items,"Civilization command",func():open_detail("civilization"))
+	button(menu_items,"Autoplay laboratory",func():open_detail("autoplay"))
+	button(menu_items,"Load saved game",func():director.running=false;set_toast(PlayerSave.load_current(sim));detail_window.hide();update_all(true))
+	if FileAccess.file_exists(sim.save_path+".previous") or FileAccess.file_exists(sim.save_path+".rollback"):
+		button(menu_items,"Load previous saved generation",func():confirm_previous_save())
+	if FileAccess.file_exists("res://data/victory_world.json"):
+		button(menu_items,"Explore original century world",func():confirm_benchmark())
+	if FileAccess.file_exists("res://data/extended_world.json"):
+		button(menu_items,"Explore v0.5 extended test world",func():confirm_benchmark("res://data/extended_world.json"))
+	if FileAccess.file_exists("res://data/actual_v010_checkpoint.json"):
+		button(menu_items,"Explore v0.10 endurance checkpoint",func():confirm_benchmark("res://data/actual_v010_checkpoint.json"))
+	if FileAccess.file_exists("res://data/actual_v012_checkpoint.json"):
+		button(menu_items,"Explore v0.12 living-world checkpoint",func():confirm_benchmark("res://data/actual_v012_checkpoint.json"))
+	if FileAccess.file_exists("res://data/actual_v011_checkpoint.json"):
+		button(menu_items,"Explore v0.11 resilience checkpoint",func():confirm_benchmark("res://data/actual_v011_checkpoint.json"))
+	if FileAccess.file_exists("res://data/actual_v090_checkpoint.json"):
+		button(menu_items,"Explore v0.9 endurance checkpoint",func():confirm_benchmark("res://data/actual_v090_checkpoint.json"))
+	if FileAccess.file_exists("res://data/actual_1000_checkpoint.json"):
+		button(menu_items,"Explore v0.8 thousand-year test checkpoint",func():confirm_benchmark("res://data/actual_1000_checkpoint.json"))
+	button(menu_items,"Guided tutorial — start practice world",func():confirm_tutorial())
+	button(menu_items,"Field guide",func():open_detail("guide"))
+	button(menu_items,"Graphics & display settings",func():open_detail("settings"))
+	button(menu_items,"Quit game",func():get_tree().quit())
+
+func confirm_previous_save():
+	var dialog=ConfirmationDialog.new()
+	dialog.title="Load previous saved generation?"
+	dialog.dialog_text="This opens the last protected save in memory, replacing unsaved progress. It does not overwrite the primary saved file."
+	detail_window.add_child(dialog)
+	dialog.confirmed.connect(func():
+		set_speed(0);director.running=false
+		set_toast(PlayerSave.load_previous(sim));switch_region(0);update_all(true)
+		detail_window.hide();dialog.queue_free())
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.popup_centered(Vector2i(500,180))
+
+func confirm_benchmark(path:String="res://data/victory_world.json"):
+	var dialog=ConfirmationDialog.new()
+	dialog.title="Open the included test world?"
+	dialog.dialog_text="This opens a snapshot from the automated test. Unsaved progress will be replaced; your local save slot is not overwritten."
+	detail_window.add_child(dialog)
+	dialog.confirmed.connect(func():
+		set_speed(0)
+		director.running=false
+		var local_path=sim.save_path
+		sim.save_path=path
+		var message=sim.load_game()
+		sim.save_path=local_path
+		switch_region(0)
+		detail_window.hide()
+		update_all(true)
+		set_toast("Benchmark: "+message)
+		dialog.queue_free())
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.popup_centered(Vector2i(480,180))
+
+func confirm_tutorial():
+	var dialog=ConfirmationDialog.new()
+	dialog.title="Start a guided practice world?"
+	dialog.dialog_text="This starts a new starter civilization for the tutorial. Unsaved progress will be replaced, but your local saved game is not overwritten."
+	detail_window.add_child(dialog)
+	dialog.confirmed.connect(func():
+		sim.reset(false);start_tutorial();dialog.queue_free())
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.popup_centered(Vector2i(500,180))
+
+func tutorial_parcel()->Vector2i:
+	# Select an actual vacant, buildable parcel instead of an arbitrary coordinate.
+	for distance in range(15):
+		for y in range(sim.SIZE):
+			for x in range(sim.SIZE):
+				var p=Vector2i(x,y)
+				if absi(x-10)+absi(y-10)!=distance:continue
+				if sim.terrain(0,p)=="land" and sim.get_tile(0,p).is_empty():return p
+	return Vector2i(-1,-1)
+
+func start_tutorial():
+	set_speed(0)
+	director.running=false
+	detail_window.hide()
+	switch_region(0)
+	build_id="";choose_category("Housing");level_control.select(0);code_control.select(0)
+	tutorial_step=0
+	tutorial_start_sites=sim.stats.buildings
+	update_tutorial()
+
+func update_tutorial():
+	if not is_instance_valid(tutorial_label):return
+	tutorial_label.visible=tutorial_step>=0
+	if tutorial_step<0:return
+	var suggestion=tutorial_parcel()
+	var target_text=("Suggested parcel %02d / %02d is highlighted."%[suggestion.x+1,suggestion.y+1]) if suggestion.x>=0 else "Select any vacant land parcel."
+	var instructions=["Choose a housing project in Construction. Start with the smallest standard project.","Click a vacant land parcel to queue housing. "+target_text,"Advance at least one day using +1 day. Watch the construction period and economy.","Switch to Verdant Basin or any other region.","Open Resources to examine supplies and reserves.","Tutorial complete! Explore Trade, Ledger, Policy and Auto Test."]
+	tutorial_label.text="TUTORIAL  %d/5 • %s"%[mini(tutorial_step+1,5),instructions[mini(tutorial_step,5)]]
+
+func confirm_new(fresh:bool):
+	var dialog=ConfirmationDialog.new()
+	dialog.title="Start new civilization?"
+	dialog.dialog_text="Unsaved progress will be replaced. Save first if you wish to keep it."
+	detail_window.add_child(dialog)
+	dialog.confirmed.connect(func():
+		set_speed(0);director.running=false;tutorial_step=-1;update_tutorial();sim.reset(fresh);switch_region(0);detail_window.hide();dialog.queue_free())
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.popup_centered(Vector2i(460,160))
+
+func settings_panel():
+	subheading(detail_content,"Graphics and display","Choose a balance between landscape detail and performance.")
+	var quality_box=OptionButton.new()
+	for t in ["Low geometry / no shadows","Balanced","High foliage"]:quality_box.add_item(t)
+	quality_box.select(map.quality)
+	quality_box.item_selected.connect(func(i):map.set_quality(i);save_preferences())
+	detail_content.add_child(quality_box)
+	var full=CheckButton.new()
+	full.text="Fullscreen"
+	full.button_pressed=DisplayServer.window_get_mode()==DisplayServer.WINDOW_MODE_FULLSCREEN
+	full.toggled.connect(func(v):DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if v else DisplayServer.WINDOW_MODE_WINDOWED);save_preferences())
+	detail_content.add_child(full)
+	var motion=CheckButton.new()
+	motion.text="Animate weather, water, people and transport"
+	motion.button_pressed=map.animate
+	motion.toggled.connect(func(v):
+		map.animate=v
+		if is_instance_valid(map.water_material):map.water_material.set_shader_parameter("waves",1.0 if v else 0.0)
+		save_preferences())
+	detail_content.add_child(motion)
+	var climate=CheckButton.new()
+	climate.text="Changing daylight"
+	climate.button_pressed=map.daylight
+	climate.toggled.connect(func(v):map.daylight=v;save_preferences())
+	detail_content.add_child(climate)
+	if is_instance_valid(ambience):
+		label(detail_content,"Ambient sound",12,MUTED,true)
+		var volume=HSlider.new()
+		volume.min_value=-60;volume.max_value=-10;volume.step=1;volume.value=ambience.volume_db
+		volume.value_changed.connect(func(v):ambient_volume=v;ambience.volume_db=v;save_preferences())
+		detail_content.add_child(volume)
+	rule(detail_content)
+	label(detail_content,"Tester diagnostics",12,GOLD,true)
+	label(detail_content,"Export a local JSON technical summary. No username, IP address, save contents or machine identifiers are included.",11,MUTED).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	button(detail_content,"Export diagnostics",func():set_toast(export_diagnostics()))
+	button(detail_content,"Back to game",func():detail_window.hide())
+
+func settings_values()->Dictionary:
+	return {"quality":map.quality,"motion":map.animate,"daylight":map.daylight,"fullscreen":DisplayServer.window_get_mode()==DisplayServer.WINDOW_MODE_FULLSCREEN,"ambient_db":ambient_volume}
+
+func apply_preferences(values:Dictionary):
+	map.set_quality(clampi(int(values.get("quality",1)),0,2))
+	map.animate=bool(values.get("motion",true));map.daylight=bool(values.get("daylight",true))
+	ambient_volume=clampf(float(values.get("ambient_db",-24.0)),-60,-10)
+	if is_instance_valid(ambience):ambience.volume_db=ambient_volume
+	if is_instance_valid(map.water_material):map.water_material.set_shader_parameter("waves",1.0 if map.animate else 0.0)
+	if not test_mode:DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if bool(values.get("fullscreen",false)) else DisplayServer.WINDOW_MODE_WINDOWED)
+
+func load_preferences()->bool:
+	var f=ConfigFile.new()
+	if f.load(preference_path)!=OK:return false
+	var values={}
+	for k in ["quality","motion","daylight","fullscreen","ambient_db"]:
+		if f.has_section_key("display",k):values[k]=f.get_value("display",k)
+	for k in values.keys():
+		if k in ["quality","ambient_db"] and not (values[k] is int or values[k] is float):values.erase(k)
+		elif k in ["motion","daylight","fullscreen"] and not values[k] is bool:values.erase(k)
+	apply_preferences(values)
+	return true
+
+func save_preferences()->bool:
+	var f=ConfigFile.new()
+	var values=settings_values()
+	for k in values:f.set_value("display",k,values[k])
+	return f.save(preference_path)==OK
+
+func diagnostic_summary()->Dictionary:
+	return {"game_version":ProjectSettings.get_setting("application/config/version"),"engine_version":Engine.get_version_info()["string"],"os_family":OS.get_name(),"renderer":RenderingServer.get_current_rendering_method(),"day":sim.day,"region":region,"regions":sim.regions.size(),"visual_quality":map.quality,"visual_motion":map.animate,"daylight_cycle":map.daylight,"representative_road_actors":map.road_count,"representative_pedestrians":map.pedestrian_count,"dispatch_audit":sim.dispatch_invariant() if sim.regions[0].has("power_dispatch") and sim.utility_flow.has("power") else null,"public_ledger_balanced":sim.fixed_ledger.audit(sim.accounts,sim.cash),"auto_invariant_issue_count":director.issues.size()}
+
+func export_diagnostics()->String:
+	var f=FileAccess.open(diagnostic_path,FileAccess.WRITE)
+	if f==null:return "Could not save diagnostics."
+	f.store_string(JSON.stringify(diagnostic_summary(),"  "));f.close()
+	return "Diagnostics saved locally as beta_diagnostics.json. Share only if you choose."
+
+func start_auto(fresh:bool):
+	bulk_update=true
+	director.start(fresh,int(auto_days.value),auto_victory)
+	bulk_update=false
+	if fresh:switch_region(0)
+	tutorial_step=-1;update_tutorial()
+	detail_window.hide()
+	auto_button.text="Auto ON"
+	update_all(true)
+	set_speed(1000 if int(auto_days.value)>=3650 else 20)
+	set_toast("Autoplay running. Pause or inspect Auto Test at any time.")
+
+func confirm_auto():
+	var dialog=ConfirmationDialog.new()
+	dialog.title="Start fresh autoplay test?"
+	dialog.dialog_text="This replaces the current world with eight empty maps, pioneer residents, and starter capital/inventory. Save current game first if needed."
+	detail_window.add_child(dialog)
+	dialog.confirmed.connect(func():start_auto(true);dialog.queue_free())
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.popup_centered(Vector2i(480,180))
+
+func autoplay_panel():
+	subheading(detail_content,"Autoplay laboratory","The rule-based Director uses normal construction, imports, loans, production, repair and time. It records shortages and verifies stock and financial invariants.")
+	auto_summary=rich(detail_content)
+	auto_summary.text=director.summary()
+	var controls=row(detail_content)
+	label(controls,"Test length (days)",13,MUTED)
+	auto_days=SpinBox.new()
+	auto_days.min_value=30;auto_days.max_value=365000;auto_days.step=1;auto_days.value=365
+	controls.add_child(auto_days)
+	button(controls,"100 years",func():auto_days.value=36500;auto_victory=false)
+	button(controls,"Victory test (220y)",func():auto_days.value=80300;auto_victory=true)
+	var long_controls=row(detail_content)
+	button(long_controls,"500 years",func():auto_days.value=182500;auto_victory=false)
+	button(long_controls,"1,000 years",func():auto_days.value=365000;auto_victory=false)
+	var options=OptionButton.new()
+	for strategy in ["Balanced","Industrialist","Environmentalist","Economist","Humanitarian","Urban planner","Survivalist"]:
+		options.add_item(strategy)
+		if strategy==director.strategy:options.select(options.item_count-1)
+	options.item_selected.connect(func(i):director.strategy=options.get_item_text(i))
+	long_controls.add_child(options)
+	var start_controls=row(detail_content)
+	button(start_controls,"Fresh world",func():confirm_auto())
+	button(start_controls,"Current world",func():start_auto(false))
+	label(start_controls,"Fresh test replaces unsaved progress.",12,MUTED)
+	if sim.day>=85580 and sim.day<450580 and sim.stats.pop>=sim.TARGET:
+		button(detail_content,"Run current world to day 450580",func():auto_days.value=450580-sim.day;auto_victory=false;start_auto(false))
+	label(detail_content,"For a multi-century audited run, use CONTINUE_2000 on your computer; headless mode avoids rendering.",12,MUTED)
+	var h=row(detail_content)
+	button(h,"Pause time",func():set_speed(0))
+	button(h,"Resume",func():set_speed(1000 if director.running and director.end_day-sim.day>=3650 else 20))
+	button(h,"Fast test",func():
+		if director.running:set_speed(1000);detail_window.hide())
+	button(h,"Stop test",func():
+		director.running=false;set_speed(0);director.sample();set_toast(director.write_report());populate_detail())
+	button(h,"Save report",func():set_toast(director.write_report()))
+	button(h,"Open report folder",func():OS.shell_open(ProjectSettings.globalize_path("user://")))
+	var sc=detail_scroll()
+	label(sc,"RECENT DECISIONS",12,GOLD,true)
+	for msg in director.actions.slice(0,18):
+		var l=label(sc,msg,12,TEXT)
+		l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	rule(sc)
+	label(sc,"CONSTRAINTS / TEST FAILURES",12,GOLD,true)
+	for msg in director.issues+director.failures.slice(0,18):
+		var l=label(sc,msg,12,BAD)
+		l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	rule(sc)
+	label(sc,"WORST DAILY REGIONAL SERVICE",12,GOLD,true)
+	for region_id in director.regional_min:
+		var m=director.regional_min[region_id]
+		label(sc,"%s  |  food %.2f%%  |  water %.2f%%  |  power %.2f%%"%[sim.geography[int(region_id)].name,m.food*100,m.water*100,m.power*100],11,MUTED)
+	rule(sc)
+	label(sc,"PERIODIC METRICS",12,GOLD,true)
+	for v in director.samples.slice(maxi(0,director.samples.size()-12)):
+		var l=label(sc,"Day %d  |  %s people  |  %d sites  |  food %.1f%%  |  water %.1f%%  |  power %.1f%%"%[v.day,sim.fmt(v.population),v.sites,v.food*100,v.water*100,v.power*100],11,MUTED)
+		l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+
+func smoke_test():
+	await get_tree().process_frame
+	print("LAYOUT TEST: viewport=",root.size," map=",viewport_container.size," camera=",map_view.size)
+	print("SMOKE BOOT: regions=",sim.regions.size()," catalog=",sim.catalog.size()," map=",map.site_root.get_child_count())
+	advance(2)
+	print("SMOKE DAYS: ",sim.day," pop=",sim.stats.pop," cash=",sim.cash)
+	for i in range(8): switch_region(i)
+	open_detail("ledger")
+	detail_window.hide()
+	open_detail("trade")
+	detail_window.hide()
+	open_detail("grid")
+	assert(detail_type=="grid" and detail_content.get_child_count()>2)
+	detail_window.hide()
+	open_detail("mobility")
+	detail_window.hide()
+	open_detail("civilization")
+	detail_window.hide()
+	open_detail("ledger")
+	detail_window.hide()
+	open_detail("scenarios")
+	detail_window.hide()
+	open_detail("resources")
+	detail_window.hide()
+	open_detail("policy")
+	detail_window.hide()
+	open_detail("disasters")
+	detail_window.hide()
+	open_detail("guide")
+	detail_window.hide()
+	open_detail("menu")
+	detail_window.hide()
+	open_detail("settings")
+	detail_window.hide()
+	open_detail("autoplay")
+	detail_window.hide()
+	var chosen=Vector2i(10,10)
+	var pixel=map.camera.unproject_position(map.map_position(chosen))
+	assert(map.pick(pixel)==chosen)
+	var previous=map.zoom
+	map.change_zoom(.5)
+	assert(map.zoom<previous)
+	var magnify=InputEventMagnifyGesture.new()
+	magnify.factor=1.5
+	previous=map.zoom
+	map.input_event(magnify)
+	assert(map.zoom<previous)
+	map.fit()
+	var count_trees=0
+	for group in map.foliage_root.get_children():
+		if group.has_meta("source_instances"):count_trees+=group.get_meta("source_instances").size()
+	assert(count_trees>100)
+	preference_path="user://v012_smoke_preferences.cfg"
+	var original=settings_values()
+	apply_preferences({"quality":0,"motion":false,"daylight":false,"ambient_db":-41.0})
+	assert(save_preferences())
+	apply_preferences({"quality":2,"motion":true,"daylight":true,"ambient_db":-20.0})
+	assert(load_preferences())
+	assert(map.quality==0 and not map.animate and not map.daylight and ambient_volume==-41.0)
+	apply_preferences(original)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(preference_path))
+	diagnostic_path="user://v012_smoke_diagnostics.json"
+	assert(export_diagnostics().begins_with("Diagnostics saved"))
+	var info=JSON.parse_string(FileAccess.get_file_as_string(diagnostic_path))
+	assert(info.game_version=="0.12.0" and info.regions==8 and info.public_ledger_balanced and not info.has("user"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(diagnostic_path))
+	print("V012 settings round trip and diagnostic export OK")
+	# Complete the actual in-game onboarding workflow against a fresh starter.
+	sim.reset(false);start_tutorial()
+	assert(tutorial_step==0)
+	choose_build("res_low")
+	assert(tutorial_step==1)
+	var parcel=tutorial_parcel()
+	assert(parcel.x>=0)
+	on_parcel(parcel)
+	assert(tutorial_step==2 and sim.get_tile(0,parcel).id=="res_low")
+	advance(1)
+	assert(tutorial_step==3)
+	switch_region(1)
+	assert(tutorial_step==4)
+	open_detail("resources")
+	assert(tutorial_step==5)
+	detail_window.hide()
+	print("V012 guided tutorial: all five steps completed through real construction, one day, region switch and resource panel")
+	print("SMOKE UI OK • zoom buttons, magnify handler, parcel picking, vegetation instances=",count_trees)
+	get_tree().quit()
+
+func benchmark_smoke_test():
+	await get_tree().process_frame
+	var local_path=sim.save_path
+	sim.save_path="res://data/actual_v012_checkpoint.json" if "--v012-checkpoint-smoke-test" in OS.get_cmdline_user_args() else "res://data/actual_v011_checkpoint.json" if "--v011-checkpoint-smoke-test" in OS.get_cmdline_user_args() else "res://data/actual_v010_checkpoint.json" if "--v010-checkpoint-smoke-test" in OS.get_cmdline_user_args() else "res://data/actual_1000_checkpoint.json" if "--long-checkpoint-smoke-test" in OS.get_cmdline_user_args() else ("res://data/extended_world.json" if "--extended-smoke-test" in OS.get_cmdline_user_args() else "res://data/victory_world.json")
+	var result=sim.load_game()
+	sim.save_path=local_path
+	assert(result.begins_with("Local"))
+	assert(sim.stats.pop>=sim.TARGET and sim.longest_goal_days>=36500)
+	for i in range(8):
+		switch_region(i)
+		await get_tree().process_frame
+		assert(map.site_root.get_child_count()>0)
+		print("BENCHMARK MAP ",i," parcels=",sim.regions[i].tiles.size())
+	open_detail("mobility")
+	detail_window.hide()
+	open_detail("grid")
+	detail_window.hide()
+	open_detail("civilization")
+	detail_window.hide()
+	open_detail("ledger")
+	detail_window.hide()
+	open_detail("scenarios")
+	detail_window.hide()
+	open_detail("resources")
+	detail_window.hide()
+	var previous=map.zoom
+	map.change_zoom(.5)
+	assert(map.zoom<previous)
+	print("BENCHMARK UI OK: day=",sim.day," population=",sim.stats.pop," current streak=",sim.goal_days," historical longest=",sim.longest_goal_days)
+	get_tree().quit()
+
+func _exit_tree():
+	if is_instance_valid(ambience):
+		ambience.stop()
+		ambience.stream=null

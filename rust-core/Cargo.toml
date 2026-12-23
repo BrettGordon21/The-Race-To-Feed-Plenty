@@ -1,0 +1,17 @@
+[package]
+name = "race-feed-core"
+version = "0.3.0"
+edition = "2021"
+description = "Native aggregate simulation and accounting kernels for The Race to Feed the World"
+
+[lib]
+name = "race_feed_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "race-feed-core"
+path = "src/main.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1

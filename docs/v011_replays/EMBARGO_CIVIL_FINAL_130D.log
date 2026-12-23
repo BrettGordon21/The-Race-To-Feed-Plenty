@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STRESS embargo day=30 food=1.0 poverty=0.02014086489298 reserve=62.2625371163579 flags=[]
+STRESS embargo day=60 food=1.0 poverty=0.02008888530214 reserve=32.6571612964524 flags=[]
+STRESS embargo day=90 food=1.0 poverty=0.02003668722406 reserve=3.22426030275634 flags=[]
+STRESS embargo day=120 food=0.14465168593591 poverty=0.25675222197859 reserve=0.0 flags=[]
+STRESS FINAL mode=embargo 90-day food=1.0 local=1.0 first global shortage=94 peak poverty=0.27741863421626 flags=[]

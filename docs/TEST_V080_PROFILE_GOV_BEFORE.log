@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PROFILE microseconds 1003331 2250327 77636
+PROFILE result 358965 { "food": 1.0, "water": 1.0, "power": 1.0, "health": 1.0, "poverty": 0.02326736840048, "employment": 1.0, "sanitation": 1.0, &"waste_pressure": 0.02756114125989, "pop": 9556853899.80447, "housing": 9865397604.99387, "jobs": 5144743153.44539, "buildings": 2976, "cash": 193336201307.451 }

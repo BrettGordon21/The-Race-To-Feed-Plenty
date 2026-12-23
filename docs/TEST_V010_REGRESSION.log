@@ -1,0 +1,720 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS eight interconnected regions
+PASS 88 construction definitions
+PASS place valid road
+PASS construction reserves cash and materials
+PASS duplicate parcel rejected
+PASS water parcel rejected
+PASS rejected build is atomic
+PASS construction completes after elapsed days
+PASS regional transfer conserves material
+PASS manual waste transfer conserves stock
+PASS negative transfer rejected
+PASS import debits treasury
+PASS export succeeds
+PASS bond issue
+PASS principal repayment
+PASS mineral extraction depletes reserves
+PASS population evolves
+PASS nonnegative stock 0/grain
+PASS nonnegative stock 0/staple
+PASS nonnegative stock 0/produce
+PASS nonnegative stock 0/protein
+PASS nonnegative stock 0/oilseed
+PASS nonnegative stock 0/food_oil
+PASS nonnegative stock 0/fertilizer
+PASS nonnegative stock 0/logs
+PASS nonnegative stock 0/timber
+PASS nonnegative stock 0/iron_ore
+PASS nonnegative stock 0/coal
+PASS nonnegative stock 0/limestone
+PASS nonnegative stock 0/aggregate
+PASS nonnegative stock 0/sand
+PASS nonnegative stock 0/copper_ore
+PASS nonnegative stock 0/lithium
+PASS nonnegative stock 0/rare_earth
+PASS nonnegative stock 0/phosphate
+PASS nonnegative stock 0/gas
+PASS nonnegative stock 0/crude
+PASS nonnegative stock 0/steel
+PASS nonnegative stock 0/scrap
+PASS nonnegative stock 0/cement
+PASS nonnegative stock 0/concrete
+PASS nonnegative stock 0/glass
+PASS nonnegative stock 0/copper
+PASS nonnegative stock 0/fuel
+PASS nonnegative stock 0/polymer
+PASS nonnegative stock 0/plastic
+PASS nonnegative stock 0/asphalt
+PASS nonnegative stock 0/electronics
+PASS nonnegative stock 0/batteries
+PASS nonnegative stock 0/goods
+PASS nonnegative stock 0/medicine
+PASS nonnegative stock 0/uranium
+PASS nonnegative stock 0/solid_waste
+PASS nonnegative stock 0/biowaste
+PASS nonnegative stock 0/e_waste
+PASS nonnegative stock 0/rubble
+PASS nonnegative stock 0/water
+PASS nonnegative stock 0/residue
+PASS nonnegative stock 0/tailings
+PASS nonnegative stock 0/hazardous_waste
+PASS nonnegative deposit 0/iron_ore
+PASS nonnegative deposit 0/coal
+PASS nonnegative deposit 0/limestone
+PASS nonnegative deposit 0/sand
+PASS nonnegative deposit 0/copper_ore
+PASS nonnegative deposit 0/lithium
+PASS nonnegative deposit 0/gas
+PASS nonnegative deposit 0/crude
+PASS nonnegative deposit 0/forest
+PASS nonnegative deposit 0/fish
+PASS nonnegative deposit 0/freshwater
+PASS nonnegative stock 1/grain
+PASS nonnegative stock 1/staple
+PASS nonnegative stock 1/produce
+PASS nonnegative stock 1/protein
+PASS nonnegative stock 1/oilseed
+PASS nonnegative stock 1/food_oil
+PASS nonnegative stock 1/fertilizer
+PASS nonnegative stock 1/logs
+PASS nonnegative stock 1/timber
+PASS nonnegative stock 1/iron_ore
+PASS nonnegative stock 1/coal
+PASS nonnegative stock 1/limestone
+PASS nonnegative stock 1/aggregate
+PASS nonnegative stock 1/sand
+PASS nonnegative stock 1/copper_ore
+PASS nonnegative stock 1/lithium
+PASS nonnegative stock 1/rare_earth
+PASS nonnegative stock 1/phosphate
+PASS nonnegative stock 1/gas
+PASS nonnegative stock 1/crude
+PASS nonnegative stock 1/steel
+PASS nonnegative stock 1/scrap
+PASS nonnegative stock 1/cement
+PASS nonnegative stock 1/concrete
+PASS nonnegative stock 1/glass
+PASS nonnegative stock 1/copper
+PASS nonnegative stock 1/fuel
+PASS nonnegative stock 1/polymer
+PASS nonnegative stock 1/plastic
+PASS nonnegative stock 1/asphalt
+PASS nonnegative stock 1/electronics
+PASS nonnegative stock 1/batteries
+PASS nonnegative stock 1/goods
+PASS nonnegative stock 1/medicine
+PASS nonnegative stock 1/uranium
+PASS nonnegative stock 1/solid_waste
+PASS nonnegative stock 1/biowaste
+PASS nonnegative stock 1/e_waste
+PASS nonnegative stock 1/rubble
+PASS nonnegative stock 1/water
+PASS nonnegative stock 1/residue
+PASS nonnegative stock 1/tailings
+PASS nonnegative stock 1/hazardous_waste
+PASS nonnegative deposit 1/iron_ore
+PASS nonnegative deposit 1/coal
+PASS nonnegative deposit 1/limestone
+PASS nonnegative deposit 1/sand
+PASS nonnegative deposit 1/copper_ore
+PASS nonnegative deposit 1/lithium
+PASS nonnegative deposit 1/gas
+PASS nonnegative deposit 1/crude
+PASS nonnegative deposit 1/forest
+PASS nonnegative deposit 1/fish
+PASS nonnegative deposit 1/freshwater
+PASS nonnegative stock 2/grain
+PASS nonnegative stock 2/staple
+PASS nonnegative stock 2/produce
+PASS nonnegative stock 2/protein
+PASS nonnegative stock 2/oilseed
+PASS nonnegative stock 2/food_oil
+PASS nonnegative stock 2/fertilizer
+PASS nonnegative stock 2/logs
+PASS nonnegative stock 2/timber
+PASS nonnegative stock 2/iron_ore
+PASS nonnegative stock 2/coal
+PASS nonnegative stock 2/limestone
+PASS nonnegative stock 2/aggregate
+PASS nonnegative stock 2/sand
+PASS nonnegative stock 2/copper_ore
+PASS nonnegative stock 2/lithium
+PASS nonnegative stock 2/rare_earth
+PASS nonnegative stock 2/phosphate
+PASS nonnegative stock 2/gas
+PASS nonnegative stock 2/crude
+PASS nonnegative stock 2/steel
+PASS nonnegative stock 2/scrap
+PASS nonnegative stock 2/cement
+PASS nonnegative stock 2/concrete
+PASS nonnegative stock 2/glass
+PASS nonnegative stock 2/copper
+PASS nonnegative stock 2/fuel
+PASS nonnegative stock 2/polymer
+PASS nonnegative stock 2/plastic
+PASS nonnegative stock 2/asphalt
+PASS nonnegative stock 2/electronics
+PASS nonnegative stock 2/batteries
+PASS nonnegative stock 2/goods
+PASS nonnegative stock 2/medicine
+PASS nonnegative stock 2/uranium
+PASS nonnegative stock 2/solid_waste
+PASS nonnegative stock 2/biowaste
+PASS nonnegative stock 2/e_waste
+PASS nonnegative stock 2/rubble
+PASS nonnegative stock 2/water
+PASS nonnegative stock 2/residue
+PASS nonnegative stock 2/tailings
+PASS nonnegative stock 2/hazardous_waste
+PASS nonnegative deposit 2/iron_ore
+PASS nonnegative deposit 2/coal
+PASS nonnegative deposit 2/limestone
+PASS nonnegative deposit 2/sand
+PASS nonnegative deposit 2/copper_ore
+PASS nonnegative deposit 2/lithium
+PASS nonnegative deposit 2/gas
+PASS nonnegative deposit 2/crude
+PASS nonnegative deposit 2/forest
+PASS nonnegative deposit 2/fish
+PASS nonnegative deposit 2/freshwater
+PASS nonnegative stock 3/grain
+PASS nonnegative stock 3/staple
+PASS nonnegative stock 3/produce
+PASS nonnegative stock 3/protein
+PASS nonnegative stock 3/oilseed
+PASS nonnegative stock 3/food_oil
+PASS nonnegative stock 3/fertilizer
+PASS nonnegative stock 3/logs
+PASS nonnegative stock 3/timber
+PASS nonnegative stock 3/iron_ore
+PASS nonnegative stock 3/coal
+PASS nonnegative stock 3/limestone
+PASS nonnegative stock 3/aggregate
+PASS nonnegative stock 3/sand
+PASS nonnegative stock 3/copper_ore
+PASS nonnegative stock 3/lithium
+PASS nonnegative stock 3/rare_earth
+PASS nonnegative stock 3/phosphate
+PASS nonnegative stock 3/gas
+PASS nonnegative stock 3/crude
+PASS nonnegative stock 3/steel
+PASS nonnegative stock 3/scrap
+PASS nonnegative stock 3/cement
+PASS nonnegative stock 3/concrete
+PASS nonnegative stock 3/glass
+PASS nonnegative stock 3/copper
+PASS nonnegative stock 3/fuel
+PASS nonnegative stock 3/polymer
+PASS nonnegative stock 3/plastic
+PASS nonnegative stock 3/asphalt
+PASS nonnegative stock 3/electronics
+PASS nonnegative stock 3/batteries
+PASS nonnegative stock 3/goods
+PASS nonnegative stock 3/medicine
+PASS nonnegative stock 3/uranium
+PASS nonnegative stock 3/solid_waste
+PASS nonnegative stock 3/biowaste
+PASS nonnegative stock 3/e_waste
+PASS nonnegative stock 3/rubble
+PASS nonnegative stock 3/water
+PASS nonnegative stock 3/residue
+PASS nonnegative stock 3/tailings
+PASS nonnegative stock 3/hazardous_waste
+PASS nonnegative deposit 3/iron_ore
+PASS nonnegative deposit 3/coal
+PASS nonnegative deposit 3/limestone
+PASS nonnegative deposit 3/sand
+PASS nonnegative deposit 3/copper_ore
+PASS nonnegative deposit 3/lithium
+PASS nonnegative deposit 3/gas
+PASS nonnegative deposit 3/crude
+PASS nonnegative deposit 3/forest
+PASS nonnegative deposit 3/fish
+PASS nonnegative deposit 3/freshwater
+PASS nonnegative stock 4/grain
+PASS nonnegative stock 4/staple
+PASS nonnegative stock 4/produce
+PASS nonnegative stock 4/protein
+PASS nonnegative stock 4/oilseed
+PASS nonnegative stock 4/food_oil
+PASS nonnegative stock 4/fertilizer
+PASS nonnegative stock 4/logs
+PASS nonnegative stock 4/timber
+PASS nonnegative stock 4/iron_ore
+PASS nonnegative stock 4/coal
+PASS nonnegative stock 4/limestone
+PASS nonnegative stock 4/aggregate
+PASS nonnegative stock 4/sand
+PASS nonnegative stock 4/copper_ore
+PASS nonnegative stock 4/lithium
+PASS nonnegative stock 4/rare_earth
+PASS nonnegative stock 4/phosphate
+PASS nonnegative stock 4/gas
+PASS nonnegative stock 4/crude
+PASS nonnegative stock 4/steel
+PASS nonnegative stock 4/scrap
+PASS nonnegative stock 4/cement
+PASS nonnegative stock 4/concrete
+PASS nonnegative stock 4/glass
+PASS nonnegative stock 4/copper
+PASS nonnegative stock 4/fuel
+PASS nonnegative stock 4/polymer
+PASS nonnegative stock 4/plastic
+PASS nonnegative stock 4/asphalt
+PASS nonnegative stock 4/electronics
+PASS nonnegative stock 4/batteries
+PASS nonnegative stock 4/goods
+PASS nonnegative stock 4/medicine
+PASS nonnegative stock 4/uranium
+PASS nonnegative stock 4/solid_waste
+PASS nonnegative stock 4/biowaste
+PASS nonnegative stock 4/e_waste
+PASS nonnegative stock 4/rubble
+PASS nonnegative stock 4/water
+PASS nonnegative stock 4/residue
+PASS nonnegative stock 4/tailings
+PASS nonnegative stock 4/hazardous_waste
+PASS nonnegative deposit 4/iron_ore
+PASS nonnegative deposit 4/coal
+PASS nonnegative deposit 4/limestone
+PASS nonnegative deposit 4/sand
+PASS nonnegative deposit 4/copper_ore
+PASS nonnegative deposit 4/lithium
+PASS nonnegative deposit 4/gas
+PASS nonnegative deposit 4/crude
+PASS nonnegative deposit 4/forest
+PASS nonnegative deposit 4/fish
+PASS nonnegative deposit 4/freshwater
+PASS nonnegative stock 5/grain
+PASS nonnegative stock 5/staple
+PASS nonnegative stock 5/produce
+PASS nonnegative stock 5/protein
+PASS nonnegative stock 5/oilseed
+PASS nonnegative stock 5/food_oil
+PASS nonnegative stock 5/fertilizer
+PASS nonnegative stock 5/logs
+PASS nonnegative stock 5/timber
+PASS nonnegative stock 5/iron_ore
+PASS nonnegative stock 5/coal
+PASS nonnegative stock 5/limestone
+PASS nonnegative stock 5/aggregate
+PASS nonnegative stock 5/sand
+PASS nonnegative stock 5/copper_ore
+PASS nonnegative stock 5/lithium
+PASS nonnegative stock 5/rare_earth
+PASS nonnegative stock 5/phosphate
+PASS nonnegative stock 5/gas
+PASS nonnegative stock 5/crude
+PASS nonnegative stock 5/steel
+PASS nonnegative stock 5/scrap
+PASS nonnegative stock 5/cement
+PASS nonnegative stock 5/concrete
+PASS nonnegative stock 5/glass
+PASS nonnegative stock 5/copper
+PASS nonnegative stock 5/fuel
+PASS nonnegative stock 5/polymer
+PASS nonnegative stock 5/plastic
+PASS nonnegative stock 5/asphalt
+PASS nonnegative stock 5/electronics
+PASS nonnegative stock 5/batteries
+PASS nonnegative stock 5/goods
+PASS nonnegative stock 5/medicine
+PASS nonnegative stock 5/uranium
+PASS nonnegative stock 5/solid_waste
+PASS nonnegative stock 5/biowaste
+PASS nonnegative stock 5/e_waste
+PASS nonnegative stock 5/rubble
+PASS nonnegative stock 5/water
+PASS nonnegative stock 5/residue
+PASS nonnegative stock 5/tailings
+PASS nonnegative stock 5/hazardous_waste
+PASS nonnegative deposit 5/iron_ore
+PASS nonnegative deposit 5/coal
+PASS nonnegative deposit 5/limestone
+PASS nonnegative deposit 5/sand
+PASS nonnegative deposit 5/copper_ore
+PASS nonnegative deposit 5/lithium
+PASS nonnegative deposit 5/gas
+PASS nonnegative deposit 5/crude
+PASS nonnegative deposit 5/forest
+PASS nonnegative deposit 5/fish
+PASS nonnegative deposit 5/freshwater
+PASS nonnegative stock 6/grain
+PASS nonnegative stock 6/staple
+PASS nonnegative stock 6/produce
+PASS nonnegative stock 6/protein
+PASS nonnegative stock 6/oilseed
+PASS nonnegative stock 6/food_oil
+PASS nonnegative stock 6/fertilizer
+PASS nonnegative stock 6/logs
+PASS nonnegative stock 6/timber
+PASS nonnegative stock 6/iron_ore
+PASS nonnegative stock 6/coal
+PASS nonnegative stock 6/limestone
+PASS nonnegative stock 6/aggregate
+PASS nonnegative stock 6/sand
+PASS nonnegative stock 6/copper_ore
+PASS nonnegative stock 6/lithium
+PASS nonnegative stock 6/rare_earth
+PASS nonnegative stock 6/phosphate
+PASS nonnegative stock 6/gas
+PASS nonnegative stock 6/crude
+PASS nonnegative stock 6/steel
+PASS nonnegative stock 6/scrap
+PASS nonnegative stock 6/cement
+PASS nonnegative stock 6/concrete
+PASS nonnegative stock 6/glass
+PASS nonnegative stock 6/copper
+PASS nonnegative stock 6/fuel
+PASS nonnegative stock 6/polymer
+PASS nonnegative stock 6/plastic
+PASS nonnegative stock 6/asphalt
+PASS nonnegative stock 6/electronics
+PASS nonnegative stock 6/batteries
+PASS nonnegative stock 6/goods
+PASS nonnegative stock 6/medicine
+PASS nonnegative stock 6/uranium
+PASS nonnegative stock 6/solid_waste
+PASS nonnegative stock 6/biowaste
+PASS nonnegative stock 6/e_waste
+PASS nonnegative stock 6/rubble
+PASS nonnegative stock 6/water
+PASS nonnegative stock 6/residue
+PASS nonnegative stock 6/tailings
+PASS nonnegative stock 6/hazardous_waste
+PASS nonnegative deposit 6/iron_ore
+PASS nonnegative deposit 6/coal
+PASS nonnegative deposit 6/limestone
+PASS nonnegative deposit 6/sand
+PASS nonnegative deposit 6/copper_ore
+PASS nonnegative deposit 6/lithium
+PASS nonnegative deposit 6/gas
+PASS nonnegative deposit 6/crude
+PASS nonnegative deposit 6/forest
+PASS nonnegative deposit 6/fish
+PASS nonnegative deposit 6/freshwater
+PASS nonnegative stock 7/grain
+PASS nonnegative stock 7/staple
+PASS nonnegative stock 7/produce
+PASS nonnegative stock 7/protein
+PASS nonnegative stock 7/oilseed
+PASS nonnegative stock 7/food_oil
+PASS nonnegative stock 7/fertilizer
+PASS nonnegative stock 7/logs
+PASS nonnegative stock 7/timber
+PASS nonnegative stock 7/iron_ore
+PASS nonnegative stock 7/coal
+PASS nonnegative stock 7/limestone
+PASS nonnegative stock 7/aggregate
+PASS nonnegative stock 7/sand
+PASS nonnegative stock 7/copper_ore
+PASS nonnegative stock 7/lithium
+PASS nonnegative stock 7/rare_earth
+PASS nonnegative stock 7/phosphate
+PASS nonnegative stock 7/gas
+PASS nonnegative stock 7/crude
+PASS nonnegative stock 7/steel
+PASS nonnegative stock 7/scrap
+PASS nonnegative stock 7/cement
+PASS nonnegative stock 7/concrete
+PASS nonnegative stock 7/glass
+PASS nonnegative stock 7/copper
+PASS nonnegative stock 7/fuel
+PASS nonnegative stock 7/polymer
+PASS nonnegative stock 7/plastic
+PASS nonnegative stock 7/asphalt
+PASS nonnegative stock 7/electronics
+PASS nonnegative stock 7/batteries
+PASS nonnegative stock 7/goods
+PASS nonnegative stock 7/medicine
+PASS nonnegative stock 7/uranium
+PASS nonnegative stock 7/solid_waste
+PASS nonnegative stock 7/biowaste
+PASS nonnegative stock 7/e_waste
+PASS nonnegative stock 7/rubble
+PASS nonnegative stock 7/water
+PASS nonnegative stock 7/residue
+PASS nonnegative stock 7/tailings
+PASS nonnegative stock 7/hazardous_waste
+PASS nonnegative deposit 7/iron_ore
+PASS nonnegative deposit 7/coal
+PASS nonnegative deposit 7/limestone
+PASS nonnegative deposit 7/sand
+PASS nonnegative deposit 7/copper_ore
+PASS nonnegative deposit 7/lithium
+PASS nonnegative deposit 7/gas
+PASS nonnegative deposit 7/crude
+PASS nonnegative deposit 7/forest
+PASS nonnegative deposit 7/fish
+PASS nonnegative deposit 7/freshwater
+PASS double-entry trial balance
+PASS cash account reconciles
+PASS disaster alters region
+PASS save successful
+PASS load successful
+PASS save restores simulation state
+PASS save restores built tiles
+PASS empty region handles zero capacity
+PASS disconnected road components
+PASS connected road throughput bonus
+SIMULATION TEST RESULT: 0 failure(s)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS multi-hop route across regions
+PASS route has finite throughput and transit losses
+PASS network conserves source water plus delivery and leakage
+PASS unmet need is not generated magically
+PASS missing interconnector prevents delivery
+PASS reserve fill reuses residual capacity rather than inventing new throughput
+PASS alternate path bypasses exhausted transit node
+PASS daily external supply quota enforced
+PASS same-day quota cannot be reused
+PASS finite external deposit enforced
+PASS exhausted mineral reserve does not become negative
+PASS water cannot be silently imported by freight
+PASS large utility complexes do not increase tower height limits
+PASS oversized housing construction rejected
+PASS normal funded in-place expansion starts
+PASS old capacity stays operational during expansion
+PASS freight continues during expansion
+PASS expanded capacity activates on completion
+UTILITY TEST RESULT: 0 failure(s)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS 12 scenario campaigns
+PASS advanced fuel cycle locked initially
+PASS central reserve deposit balances
+PASS reserve withdrawal
+PASS university access constrains research throughput
+PASS paid research unlocks technology
+PASS research costs money
+PASS individual sample trip conservation
+PASS benchmark scenario loads
+PASS scenario clock
+PASS scenario triggers network outage
+PASS campaign launch: flood
+PASS campaign advances: flood
+PASS campaign launch: famine
+PASS campaign advances: famine
+PASS campaign launch: blackout
+PASS campaign advances: blackout
+PASS campaign launch: landfill
+PASS campaign advances: landfill
+PASS campaign launch: trade
+PASS campaign advances: trade
+PASS campaign launch: green
+PASS campaign advances: green
+PASS campaign launch: depression
+PASS campaign advances: depression
+PASS campaign launch: housing
+PASS campaign advances: housing
+PASS campaign launch: pandemic
+PASS campaign advances: pandemic
+PASS campaign launch: oil
+PASS campaign advances: oil
+PASS campaign launch: quake
+PASS campaign advances: quake
+PASS campaign launch: centuries
+PASS campaign advances: centuries
+PASS campaign launch: aquifer_crisis
+PASS campaign advances: aquifer_crisis
+PASS campaign launch: credit_crisis
+PASS campaign advances: credit_crisis
+PASS campaign launch: soil_crisis
+PASS campaign advances: soil_crisis
+PASS campaign launch: millennium
+PASS campaign advances: millennium
+PASS scenario state survives save/load
+PASS old saves migrate new inventory
+V050 TEST: 0 failure(s)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS 88 site definitions
+PASS new technologies initially locked
+PASS mature treasury test fixture loads
+PASS paid mineral research unlocks after time
+PASS paid energy transition research
+PASS paid closed-cycle to deep geothermal refit starts
+PASS old plant remains active during refit
+PASS new refit consumes materials and cash
+PASS beneficiation conserves modeled tailings mass
+PASS replacements use no fresh uranium
+PASS containment expansion is finite and larger
+PASS repository refit preserves accumulated waste
+PASS new material accounting persists
+PASS new world resets policy and research
+PASS v0.5 save migration supplies new commodity and technology
+PASS actual 365-day legacy world simulation: intact accounts/inventory/population
+V060 TEST: 0 failure(s)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS legacy world migrates
+PASS groundwater and surface stocks split
+PASS freshwater cannot exceed combined stocks
+PASS strategic aquifer reserve protected outside emergencies
+PASS geothermal cannot generate beyond heat stock
+PASS rain and aquifer recharge
+PASS bank lending, default and accounting identity
+PASS paid replacement queued
+PASS old stock recovered only at project completion
+PASS component replacement completes and recovers mass
+PASS completed replacement mass reconciles
+PASS unsupported imported food degrades soil
+PASS funded contracts restore soil
+PASS modal traffic arrivals and blocked count reconcile
+PASS private and renewal state persists
+V070 TEST: 0 failure(s)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS fresh cohort counts match pioneer population immediately
+PASS fresh household deposits match actual pioneer population
+PASS recipe and operating water counted once
+PASS potable and industrial water stock reconcile
+PASS actual sewage returns reconcile
+PASS recipe production correct
+PASS utility forecast includes explicit recipe water
+PASS medicine-starved hospital cannot provide full health coverage
+PASS supplied hospital delivers medical coverage
+PASS a regional shortage suppresses reserve purchases
+PASS reserve uses residual freight and market quota
+PASS reserve is paid and deducted from market stock
+PASS flexible load shifts preserve total energy
+PASS bounded paid peak shift respects grid capacity
+PASS disabled demand response leaves the original load profile
+PASS bounded household support affects only a modeled fraction
+PASS public household transfer is paid to private deposits
+PASS household transfer preserves bank balance identity
+PASS aging, migration, births and deaths reconcile across cohorts
+PASS age-specific mortality reflects higher senior risk
+PASS shared service risk increases mortality
+PASS no external admission above the target
+PASS admission fills only the newly available target headroom
+PASS retirement-age policy changes age transition
+PASS funded pension and preventive care reach eligible residents
+PASS paid social programs reconcile public and private finances
+PASS pension, university and healthcare transfers preserve bank balance
+PASS university affiliates provide funded places and graduations
+PASS disabled policies do not debit the treasury
+PASS legal parcel cache reconciles with terrain
+PASS last service interruption persists
+PASS demographic and policy settings persist
+V080 TEST: 0 failure(s)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS shared bus and car road capacity
+PASS passengers cannot exceed requested trips
+PASS interregional departures, arrivals and rail intermediate capacities reconcile
+PASS regional passenger capacity 0
+PASS regional passenger capacity 1
+PASS regional passenger capacity 2
+PASS regional passenger capacity 3
+PASS regional passenger capacity 4
+PASS regional passenger capacity 5
+PASS regional passenger capacity 6
+PASS regional passenger capacity 7
+PASS interregional network moves passengers
+PASS fuel-starved aircraft and motor coaches cannot carry passengers
+PASS failed native command uses functional Godot passenger fallback
+PASS mismatched arrival count is detected
+PASS sector deposits and loans reconcile to banking aggregate
+PASS company-tax ledger and sum of independent sector payments reconcile
+PASS paid profits tax enters public cash
+PASS company-to-company paid procurement conserves funds
+PASS zero company tax stops company tax receipts
+PASS 50 percent retirement budget pays half the benefit and changes coverage
+PASS public revenue, spending, financing and cash reconcile
+PASS drivers cannot travel through unrelated buildings
+PASS sidewalk paths can connect adjacent developments
+PASS road-connected drivers can reach destination
+PASS train sample walks to stops, rides real rail and walks to destination
+PASS new snapshot reloads
+PASS company tax policy and receipts persist
+PASS business accounts and passenger network persist
+V090 TEST: 0 failure(s)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS exact v090 save can migrate
+PASS constrained relocation moves actual residents
+PASS people and deposits conserved
+PASS regional relocation invariant
+PASS unpaid trade invoice remains matched payable/receivable
+PASS trade paid using conserved bank reserves
+PASS trade ledger invariant
+PASS arrears settled with subsequent available capital
+PASS regional borrowing creates equal central receivable
+PASS regional tax finances debt repayment and services
+PASS price competition and temporary failure influence market shares
+PASS market shares conserve demand
+PASS invalid native executable preserves the 48 deterministic sector allocations
+PASS lost regional mandate changes party and local tax policy
+PASS scheduled seats cannot exceed terminal capacity
+PASS regional government and firms persist
+V010 TEST 0 failure(s)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS prior checkpoint initializes empty preserved stocks
+PASS food depot requires real construction cash and materials
+PASS existing cold storage remains during refit
+PASS preserved food is bought from finite market and invoiced
+PASS closed external market prevents reserve purchase
+PASS reserve mass persists
+PASS decommissioning last depot releases actual food into ordinary stock
+PASS food mass reconciles after unloading
+RESERVE TEST 0 failure(s)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS representative car waits at red and moves on green
+PASS bounded nighttime street lighting and emissive lamp material
+PASS storm rain is bounded and disabled in low detail
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+INDEXED TERRAIN: 25921 vertices, 51200 triangles; clockwise surface winding checked
+LOW TERRAIN: 9409 vertices
+INCREMENTAL REFRESH: 1 changed parcel, 8 ms; other parcels retained
+GRAPHICS PROFILE mature region: balanced 25987 MeshInstance3D nodes / 923 ms initial build; low 6771 nodes / 265 ms refresh; mesh reduction 73.9446646400123% (headless construction, not GPU FPS)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS paid construction aquifer_station
+PASS paid construction regenerative_farm
+PASS paid construction bank_branch
+PASS paid construction renewal_works
+PASS completed construction aquifer_station
+PASS completed construction regenerative_farm
+PASS completed construction bank_branch
+PASS completed construction renewal_works
+PASS regional industrial water deducted 11245.4361294124
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS aquifer_crisis value=1.0 day=450581
+PASS credit_crisis value=0.05 day=450581
+PASS soil_crisis value=0.55998917652682 day=450581
+PASS millennium value=1.0 day=450581
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LAYOUT TEST: viewport=(1440.0, 900.0) map=(746.0, 535.0) camera=(746, 535)
+SMOKE BOOT: regions=8 catalog=88 map=17
+SMOKE DAYS: 2 pop=1145835.47982673 cash=42397.8001371829
+SMOKE UI OK • zoom buttons, magnify handler, parcel picking, vegetation instances=6182
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+YEAR 1 pop=4831855.1891775 food=1.0 water=1.0 power=0.98823311831634 sites=232 cash=157995.453493816
+AUTOPLAY 365 DAYS: initial sites 0, built=232 blocked=82 pop=4831855.1891775 food=1.0 water=1.0 power=0.98823311831634 cash=157995.453493816 ledger/stock errors=0 elapsed ms=1114
+Autoplay report is a stress scenario, not proof of victory.

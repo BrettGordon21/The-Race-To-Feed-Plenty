@@ -1,0 +1,3074 @@
+{
+  "mode": "embargo",
+  "start": 1240805,
+  "end": 1240935,
+  "days": 130,
+  "initial_reserve_days": [
+    100.0,
+    99.99999999999999,
+    93.99999999999999,
+    93.99999999999997,
+    91.99999999999999,
+    92.0,
+    92.0,
+    99.99999999999999
+  ],
+  "final_reserve_days": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "minimum_food_first_90": 1.0,
+  "minimum_regional_food_first_90": 1.0,
+  "first_global_shortage": 94,
+  "minimum_food": 0.11058111595539477,
+  "minimum_water": 1.0,
+  "minimum_power": 0.9999999999999998,
+  "peak_poverty": 0.2774186342162553,
+  "poverty_failure_days": 37,
+  "maximum_waste": 0.02995286256370698,
+  "minimum_credit": 0.9657632515858242,
+  "minimum_hiring": 0.9907487359518083,
+  "bank_loss_m": 0.0,
+  "end_food": 0.11058111595539477,
+  "end_poverty": 0.2774186342162553,
+  "end_population": 9340752520.395765,
+  "threshold_failure_days": 37,
+  "invariant_issues": [],
+  "fixed_postings": 8114203,
+  "public_exact_residual": [
+    0,
+    0
+  ],
+  "macro": [
+    {
+      "demand": 0.9423834920198109,
+      "hiring": 0.9907487359518083,
+      "cycle": -0.039720565499461874,
+      "phase": "Recession",
+      "recession_months": 415.0,
+      "recession_entries": 11.0,
+      "recoveries": 10.0,
+      "benefits": 195420.24167424795,
+      "bank_support": 0.0,
+      "last_benefit": 708.6561355066406,
+      "last_support": 0.0,
+      "last_growth": -0.6192848093104614,
+      "real_sales": 55973.264148728515,
+      "prior_real_sales": 147021.35748077615,
+      "history": [
+        {
+          "day": 1239870.0,
+          "phase": "Expansion",
+          "demand": 1.020572684994372,
+          "hiring": 0.9999999999184344,
+          "real_sales": 156606.25327644887,
+          "growth": 1.1055932103154475e-06,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239900.0,
+          "phase": "Expansion",
+          "demand": 1.0204779282593068,
+          "hiring": 0.9999999999445356,
+          "real_sales": 156593.79238178753,
+          "growth": -7.956830842092977e-05,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239930.0,
+          "phase": "Expansion",
+          "demand": 1.020268087882974,
+          "hiring": 0.9999999999622842,
+          "real_sales": 156564.14461092628,
+          "growth": -0.00018932915801006,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239960.0,
+          "phase": "Expansion",
+          "demand": 1.0199146649291762,
+          "hiring": 0.9999999999743532,
+          "real_sales": 156512.9815249056,
+          "growth": -0.00032678673746033,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239990.0,
+          "phase": "Expansion",
+          "demand": 1.0193914030516382,
+          "hiring": 0.9999999999825602,
+          "real_sales": 156436.48794701777,
+          "growth": -0.00048873631530466,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240020.0,
+          "phase": "Expansion",
+          "demand": 1.0186750062935386,
+          "hiring": 0.9999999999881408,
+          "real_sales": 156331.07439610577,
+          "growth": -0.00067384247943313,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240050.0,
+          "phase": "Expansion",
+          "demand": 1.0177457918485886,
+          "hiring": 0.9999999999919358,
+          "real_sales": 156193.74741085587,
+          "growth": -0.0008784369056527,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240080.0,
+          "phase": "Expansion",
+          "demand": 1.0165882623700342,
+          "hiring": 0.9999999999945164,
+          "real_sales": 156022.15323643858,
+          "growth": -0.00109859822983771,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240110.0,
+          "phase": "Expansion",
+          "demand": 1.0151915842574797,
+          "hiring": 0.9999999999962712,
+          "real_sales": 155814.6303732946,
+          "growth": -0.00133008588100613,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240140.0,
+          "phase": "Expansion",
+          "demand": 1.0135499605085976,
+          "hiring": 0.9999999999974644,
+          "real_sales": 155570.26682563443,
+          "growth": -0.00156829655260704,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240170.0,
+          "phase": "Expansion",
+          "demand": 1.0116628891441914,
+          "hiring": 0.9999999999982756,
+          "real_sales": 155288.93996258496,
+          "growth": -0.00180835881296514,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240200.0,
+          "phase": "Expansion",
+          "demand": 1.0095353008447774,
+          "hiring": 0.9999999999988276,
+          "real_sales": 154971.0631971679,
+          "growth": -0.0020470019661003,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240230.0,
+          "phase": "Expansion",
+          "demand": 1.0071775722144278,
+          "hiring": 0.9999999999992027,
+          "real_sales": 154618.34914754762,
+          "growth": -0.00227599941784961,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240260.0,
+          "phase": "Expansion",
+          "demand": 1.0046054139490697,
+          "hiring": 0.999999999999458,
+          "real_sales": 154233.56980095123,
+          "growth": -0.00248857492476006,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240290.0,
+          "phase": "Expansion",
+          "demand": 1.0018396360659587,
+          "hiring": 0.9999999999996314,
+          "real_sales": 153819.16134760043,
+          "growth": -0.00268688881341216,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240320.0,
+          "phase": "Expansion",
+          "demand": 0.9989057951821868,
+          "hiring": 0.9999299708914092,
+          "real_sales": 153377.87545430462,
+          "growth": -0.00286886165175859,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240350.0,
+          "phase": "Expansion",
+          "demand": 0.9958337315478534,
+          "hiring": 0.999685739025221,
+          "real_sales": 152905.20480676735,
+          "growth": -0.00308173943691159,
+          "benefit": 24.11869660134384,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240380.0,
+          "phase": "Expansion",
+          "demand": 0.9926570060811636,
+          "hiring": 0.9993163509263449,
+          "real_sales": 152398.0033297917,
+          "growth": -0.00331709752860698,
+          "benefit": 52.46952230707287,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240410.0,
+          "phase": "Expansion",
+          "demand": 0.9894122499598232,
+          "hiring": 0.9988575026273432,
+          "real_sales": 151887.69022144988,
+          "growth": -0.00334855508072173,
+          "benefit": 87.68788404383999,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240440.0,
+          "phase": "Expansion",
+          "demand": 0.9861384413423594,
+          "hiring": 0.9983359620325044,
+          "real_sales": 151378.19647366428,
+          "growth": -0.00335441105887357,
+          "benefit": 127.71976164859024,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240470.0,
+          "phase": "Recession",
+          "demand": 0.9828761254781652,
+          "hiring": 0.9977725262127056,
+          "real_sales": 150874.24133227626,
+          "growth": -0.00332911312941752,
+          "benefit": 170.9692356219255,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240500.0,
+          "phase": "Recession",
+          "demand": 0.9796665957769768,
+          "hiring": 0.9971839799543664,
+          "real_sales": 150381.04759231798,
+          "growth": -0.00326890618042674,
+          "benefit": 216.1481933034197,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240530.0,
+          "phase": "Recession",
+          "demand": 0.9765510543172718,
+          "hiring": 0.9965843738452744,
+          "real_sales": 149999.61749056153,
+          "growth": -0.00253642402326192,
+          "benefit": 262.17827279879555,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240560.0,
+          "phase": "Recession",
+          "demand": 0.9735697707574188,
+          "hiring": 0.9959858395432616,
+          "real_sales": 149529.86381350705,
+          "growth": -0.0031316991663931,
+          "benefit": 308.12830562936193,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240590.0,
+          "phase": "Recession",
+          "demand": 0.9707612586624172,
+          "hiring": 0.9953990914438126,
+          "real_sales": 149090.00329864648,
+          "growth": -0.00294162318912538,
+          "benefit": 353.1758254263922,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240620.0,
+          "phase": "Recession",
+          "demand": 0.9681614878713648,
+          "hiring": 0.99483371740556,
+          "real_sales": 148684.66810279034,
+          "growth": -0.00271872819698182,
+          "benefit": 396.5847638113357,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240650.0,
+          "phase": "Recession",
+          "demand": 0.9658031507154128,
+          "hiring": 0.9942983294815672,
+          "real_sales": 148318.26974131836,
+          "growth": -0.00246426458186443,
+          "benefit": 437.6938897878408,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240680.0,
+          "phase": "Recession",
+          "demand": 0.9637149986714892,
+          "hiring": 0.993800623962441,
+          "real_sales": 147994.79705126767,
+          "growth": -0.0021809362434908,
+          "benefit": 475.912207627543,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240710.0,
+          "phase": "Recession",
+          "demand": 0.9619212644318,
+          "hiring": 0.9933473852180952,
+          "real_sales": 147717.60715853004,
+          "growth": -0.00187297052504897,
+          "benefit": 510.71836443486194,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240740.0,
+          "phase": "Recession",
+          "demand": 0.9604411824198328,
+          "hiring": 0.992944457623174,
+          "real_sales": 147489.46281242758,
+          "growth": -0.00154446277929221,
+          "benefit": 541.6636521367717,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240770.0,
+          "phase": "Recession",
+          "demand": 0.9592886185351842,
+          "hiring": 0.99259670277001,
+          "real_sales": 147274.62195341662,
+          "growth": -0.00145665225782387,
+          "benefit": 568.229071203954,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240800.0,
+          "phase": "Recession",
+          "demand": 0.9584718174136924,
+          "hiring": 0.9923079541980832,
+          "real_sales": 147149.79122189136,
+          "growth": -0.00084760517371929,
+          "benefit": 590.4057811170948,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240830,
+          "phase": "Recession",
+          "demand": 0.9579932728035065,
+          "hiring": 0.992080978314121,
+          "real_sales": 147077.3899974299,
+          "growth": -0.0004920239699984785,
+          "benefit": 607.8420529737431,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240860,
+          "phase": "Recession",
+          "demand": 0.9578497238436303,
+          "hiring": 0.9919174475795947,
+          "real_sales": 147015.88122350644,
+          "growth": -0.00041820686323401635,
+          "benefit": 620.2364055533484,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240890,
+          "phase": "Recession",
+          "demand": 0.9580322771538582,
+          "hiring": 0.9918179300919713,
+          "real_sales": 147021.35748077615,
+          "growth": 3.7249426552588005e-05,
+          "benefit": 627.7841009136326,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240920,
+          "phase": "Recession",
+          "demand": 0.9423834920198109,
+          "hiring": 0.9907487359518083,
+          "real_sales": 55973.264148728515,
+          "growth": -0.6192848093104614,
+          "benefit": 708.6561355066406,
+          "bank_support": 0.0
+        }
+      ]
+    },
+    {
+      "demand": 0.9569303479918477,
+      "hiring": 0.9926470466392009,
+      "cycle": -0.018269609907262032,
+      "phase": "Recession",
+      "recession_months": 409.0,
+      "recession_entries": 11.0,
+      "recoveries": 10.0,
+      "benefits": 312463.2589641692,
+      "bank_support": 0.0,
+      "last_benefit": 870.2857183319804,
+      "last_support": 0.0,
+      "last_growth": -0.6131279652397628,
+      "real_sales": 89007.60985955871,
+      "prior_real_sales": 230069.89873207276,
+      "history": [
+        {
+          "day": 1239870.0,
+          "phase": "Expansion",
+          "demand": 1.0063178805288298,
+          "hiring": 0.9999999999986277,
+          "real_sales": 238866.42627745992,
+          "growth": -0.00123796384178664,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239900.0,
+          "phase": "Expansion",
+          "demand": 1.0048336220488538,
+          "hiring": 0.9999999999990667,
+          "real_sales": 238521.95400458327,
+          "growth": -0.00144211255740278,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239930.0,
+          "phase": "Expansion",
+          "demand": 1.0031362075011694,
+          "hiring": 0.9999999999993654,
+          "real_sales": 238128.341853803,
+          "growth": -0.00165021350937244,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239960.0,
+          "phase": "Expansion",
+          "demand": 1.001226733004593,
+          "hiring": 0.9999999999995683,
+          "real_sales": 237685.21418435767,
+          "growth": -0.00186087748310692,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239990.0,
+          "phase": "Expansion",
+          "demand": 0.9991116379460389,
+          "hiring": 0.9999431448282532,
+          "real_sales": 237192.3126996177,
+          "growth": -0.002073757454503,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240020.0,
+          "phase": "Expansion",
+          "demand": 0.9968026802363904,
+          "hiring": 0.9997567100183412,
+          "real_sales": 236649.61732026297,
+          "growth": -0.00228799733506557,
+          "benefit": 28.87228047498559,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240050.0,
+          "phase": "Expansion",
+          "demand": 0.9943167871787923,
+          "hiring": 0.9994708371919148,
+          "real_sales": 236062.43105876332,
+          "growth": -0.00248124745836786,
+          "benefit": 62.79924824348271,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240080.0,
+          "phase": "Expansion",
+          "demand": 0.9916757849829868,
+          "hiring": 0.9991074195294132,
+          "real_sales": 235436.79591831268,
+          "growth": -0.00265029525301674,
+          "benefit": 105.93044210286769,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240110.0,
+          "phase": "Expansion",
+          "demand": 0.9889060127613796,
+          "hiring": 0.9986830300967292,
+          "real_sales": 234779.64612413663,
+          "growth": -0.0027911940935692,
+          "benefit": 156.29947791829687,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240140.0,
+          "phase": "Expansion",
+          "demand": 0.9860378295112908,
+          "hiring": 0.9982108815544984,
+          "real_sales": 234098.6350491034,
+          "growth": -0.00290063932830508,
+          "benefit": 212.33864622916937,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240170.0,
+          "phase": "Recession",
+          "demand": 0.9831050250622686,
+          "hiring": 0.9977021210610442,
+          "real_sales": 233402.1136934441,
+          "growth": -0.00297533283572226,
+          "benefit": 272.7252636013501,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240200.0,
+          "phase": "Recession",
+          "demand": 0.9801441481900556,
+          "hiring": 0.9971666678056736,
+          "real_sales": 232699.0031254235,
+          "growth": -0.00301244301902081,
+          "benefit": 336.28229039127865,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240230.0,
+          "phase": "Recession",
+          "demand": 0.977193767018776,
+          "hiring": 0.9966137351970596,
+          "real_sales": 231998.61027064713,
+          "growth": -0.00300986615915543,
+          "benefit": 401.9163678532948,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240260.0,
+          "phase": "Recession",
+          "demand": 0.9742936784058118,
+          "hiring": 0.9960521353519723,
+          "real_sales": 231310.42068912316,
+          "growth": -0.00296635217220109,
+          "benefit": 468.5816838360563,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240290.0,
+          "phase": "Recession",
+          "demand": 0.9714840841934922,
+          "hiring": 0.9954904334277248,
+          "real_sales": 230644.03098568125,
+          "growth": -0.00288093247790821,
+          "benefit": 535.2616577981032,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240320.0,
+          "phase": "Recession",
+          "demand": 0.9688047529905306,
+          "hiring": 0.9949369989222469,
+          "real_sales": 230008.90582885625,
+          "growth": -0.00275370298598554,
+          "benefit": 600.9628562415434,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240350.0,
+          "phase": "Recession",
+          "demand": 0.9662941864963196,
+          "hiring": 0.9943999872028924,
+          "real_sales": 229315.09716325617,
+          "growth": -0.00301644261599298,
+          "benefit": 664.430694003871,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240380.0,
+          "phase": "Recession",
+          "demand": 0.9639888092944464,
+          "hiring": 0.9938872750928114,
+          "real_sales": 228769.29574780713,
+          "growth": -0.00238013729667552,
+          "benefit": 725.2760751785721,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240410.0,
+          "phase": "Recession",
+          "demand": 0.9619222005201754,
+          "hiring": 0.9934063678964028,
+          "real_sales": 228280.8848821341,
+          "growth": -0.00213494937804703,
+          "benefit": 782.351011237003,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240440.0,
+          "phase": "Recession",
+          "demand": 0.9601243848620186,
+          "hiring": 0.9929642908007232,
+          "real_sales": 227855.8807116711,
+          "growth": -0.00186175978195646,
+          "benefit": 834.8179443801341,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240470.0,
+          "phase": "Recession",
+          "demand": 0.958621199011657,
+          "hiring": 0.9925674744812376,
+          "real_sales": 227498.86117805156,
+          "growth": -0.00156686556653462,
+          "benefit": 881.9075600587869,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240500.0,
+          "phase": "Recession",
+          "demand": 0.95743374796022,
+          "hiring": 0.9922216425166958,
+          "real_sales": 227219.72696669595,
+          "growth": -0.00122696970837643,
+          "benefit": 922.959189693926,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240530.0,
+          "phase": "Recession",
+          "demand": 0.9565779634918066,
+          "hiring": 0.9919317065748288,
+          "real_sales": 227019.68662266005,
+          "growth": -0.00088038282021707,
+          "benefit": 957.380430664293,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240560.0,
+          "phase": "Recession",
+          "demand": 0.9560642748941302,
+          "hiring": 0.991701674064108,
+          "real_sales": 226901.0334110044,
+          "growth": -0.00052265604547718,
+          "benefit": 984.6947515460848,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240590.0,
+          "phase": "Recession",
+          "demand": 0.9558973993449652,
+          "hiring": 0.9915345719216712,
+          "real_sales": 226864.900601391,
+          "growth": -0.00015924479968287,
+          "benefit": 1004.5425381390196,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240620.0,
+          "phase": "Recession",
+          "demand": 0.9560762567005032,
+          "hiring": 0.9914323893355688,
+          "real_sales": 226910.96561388092,
+          "growth": 0.00020305041620716,
+          "benefit": 1016.687315016217,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240650.0,
+          "phase": "Recession",
+          "demand": 0.9565940105706744,
+          "hiring": 0.9913960414247098,
+          "real_sales": 226728.8767290016,
+          "growth": -0.00080246842362463,
+          "benefit": 1019.6319964743772,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240680.0,
+          "phase": "Recession",
+          "demand": 0.9574382346822916,
+          "hiring": 0.9914253551884692,
+          "real_sales": 226989.3077065929,
+          "growth": 0.0011486449425786,
+          "benefit": 1016.4305352951648,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240710.0,
+          "phase": "Recession",
+          "demand": 0.9585912006698398,
+          "hiring": 0.9915190783710288,
+          "real_sales": 227285.6979893816,
+          "growth": 0.00130574556917806,
+          "benefit": 1005.4247134117816,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240740.0,
+          "phase": "Recession",
+          "demand": 0.9600302806617026,
+          "hiring": 0.9916749112546486,
+          "real_sales": 227630.665625615,
+          "growth": 0.00151777097848682,
+          "benefit": 986.968110368132,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240770.0,
+          "phase": "Recession",
+          "demand": 0.9617284554102998,
+          "hiring": 0.9918895607994204,
+          "real_sales": 228037.2254891657,
+          "growth": 0.00178605049734081,
+          "benefit": 961.5380153487508,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240800.0,
+          "phase": "Recession",
+          "demand": 0.9636549163082944,
+          "hiring": 0.9921588159873366,
+          "real_sales": 228498.30722789315,
+          "growth": 0.00202195820326456,
+          "benefit": 929.633997677455,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240830,
+          "phase": "Recession",
+          "demand": 0.9657757474949226,
+          "hiring": 0.9924776427110639,
+          "real_sales": 229005.57056650426,
+          "growth": 0.002219987293407888,
+          "benefit": 891.8515642481597,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240860,
+          "phase": "Recession",
+          "demand": 0.9680546724359917,
+          "hiring": 0.9928402960794269,
+          "real_sales": 229534.68699133449,
+          "growth": 0.0023104958692548028,
+          "benefit": 848.8134046740086,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240890,
+          "phase": "Recession",
+          "demand": 0.9704538478997158,
+          "hiring": 0.9932404475995921,
+          "real_sales": 230069.89873207276,
+          "growth": 0.002331724881122099,
+          "benefit": 801.2567091505995,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240920,
+          "phase": "Recession",
+          "demand": 0.9569303479918477,
+          "hiring": 0.9926470466392009,
+          "real_sales": 89007.60985955871,
+          "growth": -0.6131279652397628,
+          "benefit": 870.2857183319804,
+          "bank_support": 0.0
+        }
+      ]
+    },
+    {
+      "demand": 0.9789244385335445,
+      "hiring": 0.9974261933282277,
+      "cycle": 0.007131921748416704,
+      "phase": "Recession",
+      "recession_months": 432.0,
+      "recession_entries": 12.0,
+      "recoveries": 11.0,
+      "benefits": 340721.8719402041,
+      "bank_support": 0.0,
+      "last_benefit": 327.18982118626906,
+      "last_support": 0.0,
+      "last_growth": -0.7651464289105604,
+      "real_sales": 59813.6907878873,
+      "prior_real_sales": 254685.0384706664,
+      "history": [
+        {
+          "day": 1239870.0,
+          "phase": "Recession",
+          "demand": 0.9830261662941456,
+          "hiring": 0.997467941423822,
+          "real_sales": 251423.07808869157,
+          "growth": -0.00236976977867231,
+          "benefit": 323.78634413729634,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239900.0,
+          "phase": "Recession",
+          "demand": 0.9805825373963734,
+          "hiring": 0.9970354825615668,
+          "real_sales": 250801.95153394627,
+          "growth": -0.00247044368188897,
+          "benefit": 379.0960759606973,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239930.0,
+          "phase": "Recession",
+          "demand": 0.9780750864809956,
+          "hiring": 0.9965809336766492,
+          "real_sales": 250164.82375485232,
+          "growth": -0.00254036212715713,
+          "benefit": 437.23337464424213,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239960.0,
+          "phase": "Recession",
+          "demand": 0.9755372627379698,
+          "hiring": 0.9961094197153516,
+          "real_sales": 249520.14094942837,
+          "growth": -0.00257703219720328,
+          "benefit": 497.54304644512615,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239990.0,
+          "phase": "Recession",
+          "demand": 0.9730049764875746,
+          "hiring": 0.9956267239016438,
+          "real_sales": 248859.582450814,
+          "growth": -0.00264731534737405,
+          "benefit": 559.2475133445076,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240020.0,
+          "phase": "Recession",
+          "demand": 0.9705158464481668,
+          "hiring": 0.9951391864258003,
+          "real_sales": 248225.1040164398,
+          "growth": -0.00254954391599382,
+          "benefit": 621.6017515992928,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240050.0,
+          "phase": "Recession",
+          "demand": 0.968108401622765,
+          "hiring": 0.9946535844734012,
+          "real_sales": 247613.88448512688,
+          "growth": -0.00246235985572362,
+          "benefit": 683.7161694099769,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240080.0,
+          "phase": "Recession",
+          "demand": 0.9658212559578416,
+          "hiring": 0.9941769978232148,
+          "real_sales": 247033.91461564135,
+          "growth": -0.0023422348495985,
+          "benefit": 744.6815170553107,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240110.0,
+          "phase": "Recession",
+          "demand": 0.9636922745753372,
+          "hiring": 0.9937166640926076,
+          "real_sales": 246494.5430265808,
+          "growth": -0.00218339085100827,
+          "benefit": 803.5712668136265,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240140.0,
+          "phase": "Recession",
+          "demand": 0.9617577505941765,
+          "hiring": 0.9932798276210004,
+          "real_sales": 246004.8321025945,
+          "growth": -0.00198670087367203,
+          "benefit": 859.4587445970096,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240170.0,
+          "phase": "Recession",
+          "demand": 0.9600516113356904,
+          "hiring": 0.9928735859077644,
+          "real_sales": 245572.70488131713,
+          "growth": -0.0017565802166729,
+          "benefit": 911.4323657840552,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240200.0,
+          "phase": "Recession",
+          "demand": 0.9586046720531398,
+          "hiring": 0.9925047374286808,
+          "real_sales": 245207.908084882,
+          "growth": -0.00148549406829001,
+          "benefit": 958.6291029151088,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240230.0,
+          "phase": "Recession",
+          "demand": 0.95744395425413,
+          "hiring": 0.9921796345237672,
+          "real_sales": 244916.50369125037,
+          "growth": -0.0011883972091583,
+          "benefit": 1000.2332874090812,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240260.0,
+          "phase": "Recession",
+          "demand": 0.9565920842206256,
+          "hiring": 0.9919040448662818,
+          "real_sales": 244704.17668409905,
+          "growth": -0.00086693629849865,
+          "benefit": 1035.5065402252608,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240290.0,
+          "phase": "Recession",
+          "demand": 0.9560667855081872,
+          "hiring": 0.9916830247815956,
+          "real_sales": 244575.47279774447,
+          "growth": -0.000525957047806,
+          "benefit": 1063.801652873642,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240320.0,
+          "phase": "Recession",
+          "demand": 0.95588047706585,
+          "hiring": 0.9915208073836994,
+          "real_sales": 244533.560272978,
+          "growth": -0.00017136847079168,
+          "benefit": 1084.576659719609,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240350.0,
+          "phase": "Recession",
+          "demand": 0.9560399862099432,
+          "hiring": 0.991420708138352,
+          "real_sales": 244579.83164946397,
+          "growth": 0.00018922301067525,
+          "benefit": 1097.4069225608312,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240380.0,
+          "phase": "Recession",
+          "demand": 0.9565463830645022,
+          "hiring": 0.9913850500502076,
+          "real_sales": 244714.916579298,
+          "growth": 0.00055231426452051,
+          "benefit": 1101.9942626134434,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240410.0,
+          "phase": "Recession",
+          "demand": 0.957394940307971,
+          "hiring": 0.9914151102138512,
+          "real_sales": 244937.82111752708,
+          "growth": 0.00091087434041603,
+          "benefit": 1098.1752289938872,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240440.0,
+          "phase": "Recession",
+          "demand": 0.958575219204487,
+          "hiring": 0.991511088974506,
+          "real_sales": 245245.03488184317,
+          "growth": 0.00125425205023232,
+          "benefit": 1085.9197154145934,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240470.0,
+          "phase": "Recession",
+          "demand": 0.960071280013866,
+          "hiring": 0.9916721024235516,
+          "real_sales": 245633.81629404397,
+          "growth": 0.00158527740383451,
+          "benefit": 1065.348171575662,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240500.0,
+          "phase": "Recession",
+          "demand": 0.9618620120339574,
+          "hiring": 0.9918961984181884,
+          "real_sales": 246098.1739499451,
+          "growth": 0.00189044677523253,
+          "benefit": 1036.7057015128871,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240530.0,
+          "phase": "Recession",
+          "demand": 0.9639215757974596,
+          "hiring": 0.9921803957754056,
+          "real_sales": 246631.1886946427,
+          "growth": 0.00216586224977866,
+          "benefit": 1000.372997130677,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240560.0,
+          "phase": "Recession",
+          "demand": 0.9662199473855858,
+          "hiring": 0.9925207457599532,
+          "real_sales": 247225.39676066805,
+          "growth": 0.00240929814744972,
+          "benefit": 956.85467691672,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240590.0,
+          "phase": "Recession",
+          "demand": 0.9687235524918568,
+          "hiring": 0.992912414476247,
+          "real_sales": 247872.19280563688,
+          "growth": 0.00261622007060613,
+          "benefit": 906.7686566406252,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240620.0,
+          "phase": "Recession",
+          "demand": 0.9713959758244366,
+          "hiring": 0.993349784296612,
+          "real_sales": 248562.26591716887,
+          "growth": 0.0027839876015181,
+          "benefit": 850.8331831723991,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240650.0,
+          "phase": "Recession",
+          "demand": 0.974198729721739,
+          "hiring": 0.9938265720238874,
+          "real_sales": 249285.75306462345,
+          "growth": 0.00291068776986302,
+          "benefit": 789.8517283458335,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240680.0,
+          "phase": "Recession",
+          "demand": 0.9770920645130424,
+          "hiring": 0.9943359611050782,
+          "real_sales": 250032.22491640365,
+          "growth": 0.00299444249261493,
+          "benefit": 724.6960829304547,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240710.0,
+          "phase": "Recession",
+          "demand": 0.9800358022142434,
+          "hiring": 0.9948707448931648,
+          "real_sales": 250531.797386148,
+          "growth": 0.00199803233327777,
+          "benefit": 655.6077918380613,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240740.0,
+          "phase": "Recession",
+          "demand": 0.982990174630419,
+          "hiring": 0.9954234777036988,
+          "real_sales": 251221.83335264775,
+          "growth": 0.00275428497978724,
+          "benefit": 584.8067512790964,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240770.0,
+          "phase": "Recovery",
+          "demand": 0.9859166468533412,
+          "hiring": 0.9959866302371292,
+          "real_sales": 251975.7310907379,
+          "growth": 0.00300092443411115,
+          "benefit": 512.8566331469167,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240800.0,
+          "phase": "Recovery",
+          "demand": 0.9887787074954344,
+          "hiring": 0.9965527458409555,
+          "real_sales": 252713.45717912473,
+          "growth": 0.00292776643684433,
+          "benefit": 440.525040010489,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240830,
+          "phase": "Recovery",
+          "demand": 0.9915426077835425,
+          "hiring": 0.9971145940699965,
+          "real_sales": 253426.16138495848,
+          "growth": 0.0028202067819782517,
+          "benefit": 368.73529908695616,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240860,
+          "phase": "Recovery",
+          "demand": 0.9941780328285089,
+          "hiring": 0.9976653180686221,
+          "real_sales": 254086.94538433859,
+          "growth": 0.002607402470877318,
+          "benefit": 298.34127298474084,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240890,
+          "phase": "Recovery",
+          "demand": 0.9966586899620854,
+          "hiring": 0.9981985724442365,
+          "real_sales": 254685.0384706664,
+          "growth": 0.002353891442250733,
+          "benefit": 230.1658793294353,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240920,
+          "phase": "Recession",
+          "demand": 0.9789244385335445,
+          "hiring": 0.9974261933282277,
+          "real_sales": 59813.6907878873,
+          "growth": -0.7651464289105604,
+          "benefit": 327.18982118626906,
+          "bank_support": 0.0
+        }
+      ]
+    },
+    {
+      "demand": 0.9937841177150315,
+      "hiring": 0.9995795646887983,
+      "cycle": 0.021781261780778334,
+      "phase": "Expansion",
+      "recession_months": 419.0,
+      "recession_entries": 11.0,
+      "recoveries": 11.0,
+      "benefits": 236624.9477173388,
+      "bank_support": 0.0,
+      "last_benefit": 36.906882941961356,
+      "last_support": 0.0,
+      "last_growth": -0.9653380159062854,
+      "real_sales": 6255.931257877025,
+      "prior_real_sales": 180483.93424228276,
+      "history": [
+        {
+          "day": 1239870.0,
+          "phase": "Recession",
+          "demand": 0.9631689906496176,
+          "hiring": 0.9934140289393878,
+          "real_sales": 170701.64016764282,
+          "growth": -0.00173650118553225,
+          "benefit": 583.6136651696237,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239900.0,
+          "phase": "Recession",
+          "demand": 0.9616544433374596,
+          "hiring": 0.9930674240523812,
+          "real_sales": 170436.08560219928,
+          "growth": -0.0015556649905809,
+          "benefit": 614.3390366504347,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239930.0,
+          "phase": "Recession",
+          "demand": 0.9603497615820378,
+          "hiring": 0.9927482330968695,
+          "real_sales": 170207.61887442262,
+          "growth": -0.00134048330768343,
+          "benefit": 642.6347672638366,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239960.0,
+          "phase": "Recession",
+          "demand": 0.9592861380804352,
+          "hiring": 0.9924631113430192,
+          "real_sales": 170021.93927655276,
+          "growth": -0.00109090062535244,
+          "benefit": 667.9126606113365,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239990.0,
+          "phase": "Recession",
+          "demand": 0.9584914266382096,
+          "hiring": 0.9922183670180984,
+          "real_sales": 169884.06927445903,
+          "growth": -0.0008108953625654,
+          "benefit": 689.614081881504,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240020.0,
+          "phase": "Recession",
+          "demand": 0.9579894897319614,
+          "hiring": 0.9920198169151524,
+          "real_sales": 169778.40844969483,
+          "growth": -0.00062195840501966,
+          "benefit": 707.1399982820003,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240050.0,
+          "phase": "Recession",
+          "demand": 0.9577996307333552,
+          "hiring": 0.9918726518692385,
+          "real_sales": 169747.70266873032,
+          "growth": -0.00018085798568201,
+          "benefit": 720.1927927871166,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240080.0,
+          "phase": "Recession",
+          "demand": 0.9579361239286504,
+          "hiring": 0.9917813152025156,
+          "real_sales": 169774.83772985722,
+          "growth": 0.00015985524811412,
+          "benefit": 728.2996028499289,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240110.0,
+          "phase": "Recession",
+          "demand": 0.9584078532395416,
+          "hiring": 0.9917493969450412,
+          "real_sales": 169861.4572064529,
+          "growth": 0.00051020208738794,
+          "benefit": 731.140690790704,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240140.0,
+          "phase": "Recession",
+          "demand": 0.9592180680715264,
+          "hiring": 0.9917795462792056,
+          "real_sales": 170007.85565421183,
+          "growth": 0.00086186972705037,
+          "benefit": 728.4810210701534,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240170.0,
+          "phase": "Recession",
+          "demand": 0.9603642620420088,
+          "hiring": 0.9918734042405484,
+          "real_sales": 170214.15957448733,
+          "growth": 0.00121349639686707,
+          "benefit": 720.1764551284556,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240200.0,
+          "phase": "Recession",
+          "demand": 0.961838177533473,
+          "hiring": 0.9920315582457152,
+          "real_sales": 170478.49232895928,
+          "growth": 0.00155294221780821,
+          "benefit": 706.1736770524935,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240230.0,
+          "phase": "Recession",
+          "demand": 0.9636259361418632,
+          "hiring": 0.9922535195201656,
+          "real_sales": 170798.50212682356,
+          "growth": 0.00187712709968579,
+          "benefit": 686.5156062540714,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240260.0,
+          "phase": "Recession",
+          "demand": 0.9657082922129376,
+          "hiring": 0.9925377239753406,
+          "real_sales": 171170.63911597602,
+          "growth": 0.00217880710028794,
+          "benefit": 661.3405496930911,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240290.0,
+          "phase": "Recession",
+          "demand": 0.9680610038459212,
+          "hiring": 0.9928815565493704,
+          "real_sales": 171590.8107547038,
+          "growth": 0.0024546945720234,
+          "benefit": 630.8799691975127,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240320.0,
+          "phase": "Recession",
+          "demand": 0.9706553130591554,
+          "hiring": 0.9932813984893578,
+          "real_sales": 172054.12205681633,
+          "growth": 0.002700093904066,
+          "benefit": 595.454309405706,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240350.0,
+          "phase": "Recession",
+          "demand": 0.9734585243181664,
+          "hiring": 0.993732696529126,
+          "real_sales": 172554.11660752492,
+          "growth": 0.00290603064158778,
+          "benefit": 555.4668576575807,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240380.0,
+          "phase": "Recession",
+          "demand": 0.9764346683802108,
+          "hiring": 0.9942300524161392,
+          "real_sales": 173084.79734043294,
+          "growth": 0.00307544521881819,
+          "benefit": 511.3957007781456,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240410.0,
+          "phase": "Recession",
+          "demand": 0.9795452364623918,
+          "hiring": 0.9947673307765676,
+          "real_sales": 173639.14508963638,
+          "growth": 0.00320275239490341,
+          "benefit": 463.78458485673167,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240440.0,
+          "phase": "Recession",
+          "demand": 0.9827499681378856,
+          "hiring": 0.9953377828888906,
+          "real_sales": 174210.31215438628,
+          "growth": 0.00328939113616955,
+          "benefit": 413.2311891754973,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240470.0,
+          "phase": "Recovery",
+          "demand": 0.9860076751431908,
+          "hiring": 0.99593418357361,
+          "real_sales": 174790.97312808275,
+          "growth": 0.00333310334225167,
+          "benefit": 360.37629222645745,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240500.0,
+          "phase": "Recovery",
+          "demand": 0.9892770824670694,
+          "hiring": 0.9965489781079472,
+          "real_sales": 175373.87977006307,
+          "growth": 0.00333487840675372,
+          "benefit": 305.8891039106448,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240530.0,
+          "phase": "Recovery",
+          "demand": 0.992517667707262,
+          "hiring": 0.9971744358466688,
+          "real_sales": 175951.67709894854,
+          "growth": 0.00329466012637125,
+          "benefit": 250.45477377817016,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240560.0,
+          "phase": "Recovery",
+          "demand": 0.995690479733306,
+          "hiring": 0.9978028070786664,
+          "real_sales": 176517.53447201705,
+          "growth": 0.00321598169678294,
+          "benefit": 194.76018668680277,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240590.0,
+          "phase": "Recovery",
+          "demand": 0.9987589181813052,
+          "hiring": 0.9984264795770968,
+          "real_sales": 177064.89183496233,
+          "growth": 0.00310086680387033,
+          "benefit": 139.4800923039589,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240620.0,
+          "phase": "Expansion",
+          "demand": 1.0016894562182703,
+          "hiring": 0.9989300061124258,
+          "real_sales": 177584.90430187847,
+          "growth": 0.00293684683353734,
+          "benefit": 94.84817755345112,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240650.0,
+          "phase": "Expansion",
+          "demand": 1.00445229032844,
+          "hiring": 0.9992724041564496,
+          "real_sales": 177911.71124949126,
+          "growth": 0.00184028563068205,
+          "benefit": 64.4401394189152,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240680.0,
+          "phase": "Expansion",
+          "demand": 1.007021902561745,
+          "hiring": 0.9995052348263858,
+          "real_sales": 178298.18139398753,
+          "growth": 0.00217225803620269,
+          "benefit": 43.80443580984962,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240710.0,
+          "phase": "Expansion",
+          "demand": 1.0093775227061237,
+          "hiring": 0.9996635596819424,
+          "real_sales": 178777.26717221335,
+          "growth": 0.00268699195067601,
+          "benefit": 29.79883742298314,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240740.0,
+          "phase": "Expansion",
+          "demand": 1.011503480154396,
+          "hiring": 0.9997712205837208,
+          "real_sales": 179205.09190256294,
+          "growth": 0.00239306001885286,
+          "benefit": 20.271664881375496,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240770.0,
+          "phase": "Expansion",
+          "demand": 1.013389437779558,
+          "hiring": 0.99984442999693,
+          "real_sales": 179565.4498699981,
+          "growth": 0.00201086901945335,
+          "benefit": 13.78802799481032,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240800.0,
+          "phase": "Expansion",
+          "demand": 1.015030502851135,
+          "hiring": 0.9998942123979124,
+          "real_sales": 179848.09462756896,
+          "growth": 0.00157404867013943,
+          "benefit": 9.376021716495124,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240830,
+          "phase": "Expansion",
+          "demand": 1.016427212856982,
+          "hiring": 0.9999280644305805,
+          "real_sales": 180091.91242335565,
+          "growth": 0.0013556873999225338,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240860,
+          "phase": "Expansion",
+          "demand": 1.0175853969745339,
+          "hiring": 0.9999510838127947,
+          "real_sales": 180279.74286345296,
+          "growth": 0.0010429698789347075,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240890,
+          "phase": "Expansion",
+          "demand": 1.0185159167965514,
+          "hiring": 0.9999667369927004,
+          "real_sales": 180483.93424228276,
+          "growth": 0.0011326362883956609,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240920,
+          "phase": "Expansion",
+          "demand": 0.9937841177150315,
+          "hiring": 0.9995795646887983,
+          "real_sales": 6255.931257877025,
+          "growth": -0.9653380159062854,
+          "benefit": 36.906882941961356,
+          "bank_support": 0.0
+        }
+      ]
+    },
+    {
+      "demand": 1.001335492265122,
+      "hiring": 0.9999995612007316,
+      "cycle": 0.024285975505741318,
+      "phase": "Expansion",
+      "recession_months": 407.0,
+      "recession_entries": 11.0,
+      "recoveries": 11.0,
+      "benefits": 322623.8327299935,
+      "bank_support": 0.0,
+      "last_benefit": 0.0,
+      "last_support": 0.0,
+      "last_growth": -0.9404844827891053,
+      "real_sales": 14909.628333071025,
+      "prior_real_sales": 250516.655685582,
+      "history": [
+        {
+          "day": 1239870.0,
+          "phase": "Recession",
+          "demand": 0.9628542475602788,
+          "hiring": 0.9925036721754686,
+          "real_sales": 235396.99128699937,
+          "growth": 0.0007907989733451,
+          "benefit": 916.3503831238708,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239900.0,
+          "phase": "Recession",
+          "demand": 0.9639171018980748,
+          "hiring": 0.9925931916007956,
+          "real_sales": 235661.5750369451,
+          "growth": 0.00112398951447612,
+          "benefit": 905.4250574890974,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239930.0,
+          "phase": "Recession",
+          "demand": 0.9653008535876936,
+          "hiring": 0.9927426249181532,
+          "real_sales": 236004.92411899753,
+          "growth": 0.00145695827586056,
+          "benefit": 887.1751620407946,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239960.0,
+          "phase": "Recession",
+          "demand": 0.9669996734007892,
+          "hiring": 0.9929529640419948,
+          "real_sales": 236318.97585354393,
+          "growth": 0.00133069992382051,
+          "benefit": 861.0928593284157,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239990.0,
+          "phase": "Recession",
+          "demand": 0.9690020701684942,
+          "hiring": 0.99322414803934,
+          "real_sales": 236812.72618404552,
+          "growth": 0.00208933848294767,
+          "benefit": 827.9717037032647,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240020.0,
+          "phase": "Recession",
+          "demand": 0.9712910644442856,
+          "hiring": 0.9935550487911856,
+          "real_sales": 237376.77035084172,
+          "growth": 0.00238181526763825,
+          "benefit": 787.5526645305501,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240050.0,
+          "phase": "Recession",
+          "demand": 0.973844483597468,
+          "hiring": 0.993943480128244,
+          "real_sales": 238005.55703679417,
+          "growth": 0.00264889729952555,
+          "benefit": 740.1018869880027,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240080.0,
+          "phase": "Recession",
+          "demand": 0.9766353718580008,
+          "hiring": 0.994386230286118,
+          "real_sales": 238692.4639114316,
+          "growth": 0.00288609595166411,
+          "benefit": 686.0114255228336,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240110.0,
+          "phase": "Recession",
+          "demand": 0.9796325062016474,
+          "hiring": 0.9948791169914656,
+          "real_sales": 239429.84474848304,
+          "growth": 0.00308925059873299,
+          "benefit": 625.7919870390011,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240140.0,
+          "phase": "Recession",
+          "demand": 0.9828010065415776,
+          "hiring": 0.9954170639728576,
+          "real_sales": 240209.17687781953,
+          "growth": 0.00325494981695029,
+          "benefit": 560.0635839188192,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240170.0,
+          "phase": "Recovery",
+          "demand": 0.986103026533948,
+          "hiring": 0.995994197199716,
+          "real_sales": 241020.94729154484,
+          "growth": 0.00337943131181117,
+          "benefit": 489.5437369653095,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240200.0,
+          "phase": "Recovery",
+          "demand": 0.9894985094606188,
+          "hiring": 0.9966039587012864,
+          "real_sales": 241761.19968058335,
+          "growth": 0.00307131972285845,
+          "benefit": 414.9354746700155,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240230.0,
+          "phase": "Recovery",
+          "demand": 0.9929459921642824,
+          "hiring": 0.9972392354153888,
+          "real_sales": 242585.48536476784,
+          "growth": 0.00340950361461445,
+          "benefit": 337.32215451138825,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240260.0,
+          "phase": "Recovery",
+          "demand": 0.9964034389141962,
+          "hiring": 0.9978925001729728,
+          "real_sales": 243422.46243172552,
+          "growth": 0.00345023555592849,
+          "benefit": 257.5084289906844,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240290.0,
+          "phase": "Recovery",
+          "demand": 0.9998290863995486,
+          "hiring": 0.9985559616471928,
+          "real_sales": 244258.8349958901,
+          "growth": 0.00343588901290958,
+          "benefit": 176.44568949858177,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240320.0,
+          "phase": "Expansion",
+          "demand": 1.0031822807980997,
+          "hiring": 0.999018053920091,
+          "real_sales": 245053.51519825528,
+          "growth": 0.0032534348343165,
+          "benefit": 119.97489100566052,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240350.0,
+          "phase": "Expansion",
+          "demand": 1.006424288055595,
+          "hiring": 0.999332276665662,
+          "real_sales": 245998.5770285612,
+          "growth": 0.00385655284128993,
+          "benefit": 81.58447619426359,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240380.0,
+          "phase": "Expansion",
+          "demand": 1.0095190591324406,
+          "hiring": 0.99954594813265,
+          "real_sales": 246724.4683628953,
+          "growth": 0.00295079485053229,
+          "benefit": 55.47851921827936,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240410.0,
+          "phase": "Expansion",
+          "demand": 1.0124339330137182,
+          "hiring": 0.999691244730202,
+          "real_sales": 247268.7963150968,
+          "growth": 0.00220621795565434,
+          "benefit": 37.70445855896416,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240440.0,
+          "phase": "Expansion",
+          "demand": 1.015140261713144,
+          "hiring": 0.9997900464165376,
+          "real_sales": 247908.66146863624,
+          "growth": 0.00258773109698839,
+          "benefit": 25.63951821238511,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240470.0,
+          "phase": "Expansion",
+          "demand": 1.0176139432976554,
+          "hiring": 0.9998572315632456,
+          "real_sales": 248495.33438789067,
+          "growth": 0.0023664881887503998,
+          "benefit": 17.43515992028426,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240500.0,
+          "phase": "Expansion",
+          "demand": 1.0198358510759136,
+          "hiring": 0.999902917463007,
+          "real_sales": 249025.26814808007,
+          "growth": 0.00213257026130797,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240530.0,
+          "phase": "Expansion",
+          "demand": 1.0217921494821234,
+          "hiring": 0.9999339838748448,
+          "real_sales": 249494.28469534687,
+          "growth": 0.00188340946585352,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240560.0,
+          "phase": "Expansion",
+          "demand": 1.023474489791501,
+          "hiring": 0.9999551090348944,
+          "real_sales": 249899.845503191,
+          "growth": 0.00162553145591837,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240590.0,
+          "phase": "Expansion",
+          "demand": 1.0248800815651993,
+          "hiring": 0.9999694741437284,
+          "real_sales": 250240.4182384529,
+          "growth": 0.00136283691803074,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240620.0,
+          "phase": "Expansion",
+          "demand": 1.0260116385772169,
+          "hiring": 0.9999792424177352,
+          "real_sales": 250518.30750966756,
+          "growth": 0.00111048915747047,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240650.0,
+          "phase": "Expansion",
+          "demand": 1.0268772008578402,
+          "hiring": 0.99998588484406,
+          "real_sales": 250733.8853048336,
+          "growth": 0.00086052711001061,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240680.0,
+          "phase": "Expansion",
+          "demand": 1.027489837331423,
+          "hiring": 0.9999904016939608,
+          "real_sales": 250880.01284280265,
+          "growth": 0.00058279932044857,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240710.0,
+          "phase": "Expansion",
+          "demand": 1.0278672362650334,
+          "hiring": 0.9999934731518934,
+          "real_sales": 250803.62590353607,
+          "growth": -0.00030447598595451,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240740.0,
+          "phase": "Expansion",
+          "demand": 1.0280311933159716,
+          "hiring": 0.9999955617432876,
+          "real_sales": 250853.5608257515,
+          "growth": 0.00019909968221365,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240770.0,
+          "phase": "Expansion",
+          "demand": 1.0280070093110028,
+          "hiring": 0.9999969819854356,
+          "real_sales": 250859.55776229565,
+          "growth": 2.390612484992616e-05,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240800.0,
+          "phase": "Expansion",
+          "demand": 1.027822811954512,
+          "hiring": 0.9999979477500962,
+          "real_sales": 250827.662168347,
+          "growth": -0.00012714522114742,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240830,
+          "phase": "Expansion",
+          "demand": 1.0275088173991538,
+          "hiring": 0.9999986044700654,
+          "real_sales": 250764.59997637017,
+          "growth": -0.00025141641648152024,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240860,
+          "phase": "Expansion",
+          "demand": 1.027096548980988,
+          "hiring": 0.9999990510396445,
+          "real_sales": 250660.43999011556,
+          "growth": -0.00041536957873811176,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240890,
+          "phase": "Expansion",
+          "demand": 1.0266180313901647,
+          "hiring": 0.9999993547069582,
+          "real_sales": 250516.655685582,
+          "growth": -0.0005736218469066801,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240920,
+          "phase": "Expansion",
+          "demand": 1.001335492265122,
+          "hiring": 0.9999995612007316,
+          "real_sales": 14909.628333071025,
+          "growth": -0.9404844827891053,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        }
+      ]
+    },
+    {
+      "demand": 0.9973255915722357,
+      "hiring": 0.9998288293228748,
+      "cycle": 0.020920201601295735,
+      "phase": "Expansion",
+      "recession_months": 418.0,
+      "recession_entries": 11.0,
+      "recoveries": 11.0,
+      "benefits": 339978.60280099156,
+      "bank_support": 0.0,
+      "last_benefit": 22.45900714097751,
+      "last_support": 0.0,
+      "last_growth": -0.9723804876400762,
+      "real_sales": 7500.635914592691,
+      "prior_real_sales": 271570.1789679753,
+      "history": [
+        {
+          "day": 1239870.0,
+          "phase": "Recovery",
+          "demand": 0.9868096602313624,
+          "hiring": 0.9962725952565944,
+          "real_sales": 261732.49531355264,
+          "growth": 0.00313554519295755,
+          "benefit": 494.31018728029846,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239900.0,
+          "phase": "Recovery",
+          "demand": 0.9900437134454664,
+          "hiring": 0.996828162434994,
+          "real_sales": 262593.44677241886,
+          "growth": 0.00328943281511451,
+          "benefit": 420.639524795247,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239930.0,
+          "phase": "Recovery",
+          "demand": 0.9934066481928158,
+          "hiring": 0.997421175940136,
+          "real_sales": 263488.1894343983,
+          "growth": 0.00340733050644215,
+          "benefit": 341.9997326008777,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239960.0,
+          "phase": "Recovery",
+          "demand": 0.9968593633809868,
+          "hiring": 0.9980453988956758,
+          "real_sales": 264408.1185566357,
+          "growth": 0.00349134860356392,
+          "benefit": 259.2204511320544,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239990.0,
+          "phase": "Expansion",
+          "demand": 1.0003608948218496,
+          "hiring": 0.9986708712490596,
+          "real_sales": 265339.8046572803,
+          "growth": 0.00352366676836779,
+          "benefit": 176.27232593918535,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240020.0,
+          "phase": "Expansion",
+          "demand": 1.0038692316275888,
+          "hiring": 0.9990961924493604,
+          "real_sales": 266265.8155142344,
+          "growth": 0.00348990555016848,
+          "benefit": 119.86706591209276,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240050.0,
+          "phase": "Expansion",
+          "demand": 1.0073421564536815,
+          "hiring": 0.9993854108655652,
+          "real_sales": 267177.2448605332,
+          "growth": 0.0034230054824671,
+          "benefit": 81.51095763576296,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240080.0,
+          "phase": "Expansion",
+          "demand": 1.0107380906595995,
+          "hiring": 0.9995820793885842,
+          "real_sales": 268064.9547888991,
+          "growth": 0.00332255064921138,
+          "benefit": 55.42834290872183,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240110.0,
+          "phase": "Expansion",
+          "demand": 1.014016925344143,
+          "hiring": 0.9997158139842371,
+          "real_sales": 268920.5938977806,
+          "growth": 0.00319190962337945,
+          "benefit": 37.69189496127691,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240140.0,
+          "phase": "Expansion",
+          "demand": 1.0171408195357774,
+          "hiring": 0.9998067535092814,
+          "real_sales": 269735.08507484203,
+          "growth": 0.00302874229621497,
+          "benefit": 25.63084748361727,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240170.0,
+          "phase": "Expansion",
+          "demand": 1.02007494757126,
+          "hiring": 0.9998685923863112,
+          "real_sales": 270500.70604464115,
+          "growth": 0.00283841818199759,
+          "benefit": 17.429255054403008,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240200.0,
+          "phase": "Expansion",
+          "demand": 1.0227881788612458,
+          "hiring": 0.9999106428226916,
+          "real_sales": 271210.07484338677,
+          "growth": 0.0026224286402734,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240230.0,
+          "phase": "Expansion",
+          "demand": 1.0252536747924448,
+          "hiring": 0.9999392371194304,
+          "real_sales": 271856.1939790922,
+          "growth": 0.00238235668818176,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240260.0,
+          "phase": "Expansion",
+          "demand": 1.0274493894166463,
+          "hiring": 0.9999586812412128,
+          "real_sales": 272433.4534182284,
+          "growth": 0.00212339998838007,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240290.0,
+          "phase": "Expansion",
+          "demand": 1.029358462783703,
+          "hiring": 0.9999719032440246,
+          "real_sales": 272937.41321444773,
+          "growth": 0.00184984549399547,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240320.0,
+          "phase": "Expansion",
+          "demand": 1.0309694982377562,
+          "hiring": 0.9999808942059368,
+          "real_sales": 273365.4834881107,
+          "growth": 0.0015683825409698,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240350.0,
+          "phase": "Expansion",
+          "demand": 1.032276717656721,
+          "hiring": 0.9999870080600368,
+          "real_sales": 273715.81235241826,
+          "growth": 0.00128154022899096,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240380.0,
+          "phase": "Expansion",
+          "demand": 1.0332799914132564,
+          "hiring": 0.9999911654808252,
+          "real_sales": 273988.2706277694,
+          "growth": 0.00099540568376199,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240410.0,
+          "phase": "Expansion",
+          "demand": 1.0339847427066484,
+          "hiring": 0.9999939925269612,
+          "real_sales": 274184.106413119,
+          "growth": 0.0007147597409951,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240440.0,
+          "phase": "Expansion",
+          "demand": 1.0344017287932208,
+          "hiring": 0.9999959149183336,
+          "real_sales": 274306.17583666986,
+          "growth": 0.00044520969923378,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240470.0,
+          "phase": "Expansion",
+          "demand": 1.0345467044617984,
+          "hiring": 0.9999972221444668,
+          "real_sales": 274358.0645703942,
+          "growth": 0.00018916356354758,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240500.0,
+          "phase": "Expansion",
+          "demand": 1.0344399757954914,
+          "hiring": 0.9999981110582372,
+          "real_sales": 274344.901213575,
+          "growth": -4.797874937578772e-05,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240530.0,
+          "phase": "Expansion",
+          "demand": 1.0341058547697335,
+          "hiring": 0.9999987155196014,
+          "real_sales": 274273.2286912843,
+          "growth": -0.00026124969690932,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240560.0,
+          "phase": "Expansion",
+          "demand": 1.0335720275013438,
+          "hiring": 0.9999991265533288,
+          "real_sales": 274149.47005657887,
+          "growth": -0.00045122389558749,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240590.0,
+          "phase": "Expansion",
+          "demand": 1.0328688509322592,
+          "hiring": 0.9999994060562636,
+          "real_sales": 273981.2026711376,
+          "growth": -0.00061377972172105,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240620.0,
+          "phase": "Expansion",
+          "demand": 1.0320285943593126,
+          "hiring": 0.9999995961182592,
+          "real_sales": 273776.6015633934,
+          "growth": -0.00074677060232408,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240650.0,
+          "phase": "Expansion",
+          "demand": 1.031084643470514,
+          "hiring": 0.9999997253604164,
+          "real_sales": 273544.26367672556,
+          "growth": -0.00084864040732868,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240680.0,
+          "phase": "Expansion",
+          "demand": 1.0300706853901238,
+          "hiring": 0.999999813245083,
+          "real_sales": 273292.8630771116,
+          "growth": -0.00091904906443607,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240710.0,
+          "phase": "Expansion",
+          "demand": 1.0290198936499797,
+          "hiring": 0.9999998730066564,
+          "real_sales": 273031.00795078016,
+          "growth": -0.00095814842503794,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240740.0,
+          "phase": "Expansion",
+          "demand": 1.0279641319836383,
+          "hiring": 0.9999999136445265,
+          "real_sales": 272739.57171635545,
+          "growth": -0.00106741075532801,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240770.0,
+          "phase": "Expansion",
+          "demand": 1.0269331953834508,
+          "hiring": 0.999999941278278,
+          "real_sales": 272480.0675742293,
+          "growth": -0.00095147227992276,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240800.0,
+          "phase": "Expansion",
+          "demand": 1.0259541059792634,
+          "hiring": 0.999999960069229,
+          "real_sales": 272233.75814801606,
+          "growth": -0.00090395392369813,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240830,
+          "phase": "Expansion",
+          "demand": 1.025050480011475,
+          "hiring": 0.9999999728470758,
+          "real_sales": 272006.36720535567,
+          "growth": -0.0008352782704368344,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240860,
+          "phase": "Expansion",
+          "demand": 1.0242419805102614,
+          "hiring": 0.9999999815360116,
+          "real_sales": 271787.11410992354,
+          "growth": -0.0008060586878343434,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240890,
+          "phase": "Expansion",
+          "demand": 1.0235438682953346,
+          "hiring": 0.9999999874444878,
+          "real_sales": 271570.1789679753,
+          "growth": -0.0007981803797382225,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240920,
+          "phase": "Expansion",
+          "demand": 0.9973255915722357,
+          "hiring": 0.9998288293228748,
+          "real_sales": 7500.635914592691,
+          "growth": -0.9723804876400762,
+          "benefit": 22.45900714097751,
+          "bank_support": 0.0
+        }
+      ]
+    },
+    {
+      "demand": 0.9915747899728423,
+      "hiring": 0.9994607864075082,
+      "cycle": 0.014279528943528765,
+      "phase": "Expansion",
+      "recession_months": 390.0,
+      "recession_entries": 11.0,
+      "recoveries": 11.0,
+      "benefits": 189697.10886369576,
+      "bank_support": 0.0,
+      "last_benefit": 41.06675354618071,
+      "last_support": 0.0,
+      "last_growth": -0.8966129075798761,
+      "real_sales": 16100.318985379707,
+      "prior_real_sales": 155728.5209255565,
+      "history": [
+        {
+          "day": 1239870.0,
+          "phase": "Expansion",
+          "demand": 1.0210159542036314,
+          "hiring": 0.9998902370011176,
+          "real_sales": 156433.95816432274,
+          "growth": 0.00307895507912592,
+          "benefit": 8.411720952697141,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239900.0,
+          "phase": "Expansion",
+          "demand": 1.0240374471690543,
+          "hiring": 0.99992536116076,
+          "real_sales": 156890.7912971285,
+          "growth": 0.00292029389377135,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239930.0,
+          "phase": "Expansion",
+          "demand": 1.0268631640379726,
+          "hiring": 0.9999492455893167,
+          "real_sales": 157318.8476156154,
+          "growth": 0.00272837121253477,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239960.0,
+          "phase": "Expansion",
+          "demand": 1.0294601489055386,
+          "hiring": 0.9999654870007354,
+          "real_sales": 157713.6351618245,
+          "growth": 0.00250947392631362,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239990.0,
+          "phase": "Expansion",
+          "demand": 1.0317994295431594,
+          "hiring": 0.9999765311605,
+          "real_sales": 158070.404143296,
+          "growth": 0.00226213149614773,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240020.0,
+          "phase": "Expansion",
+          "demand": 1.033856583050606,
+          "hiring": 0.99998404118914,
+          "real_sales": 158385.45013067118,
+          "growth": 0.00199307383999336,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240050.0,
+          "phase": "Expansion",
+          "demand": 1.035612201311798,
+          "hiring": 0.9999891480086152,
+          "real_sales": 158655.57068050967,
+          "growth": 0.00170546315722597,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240080.0,
+          "phase": "Expansion",
+          "demand": 1.0370522458555564,
+          "hiring": 0.9999926206458584,
+          "real_sales": 158878.9088990478,
+          "growth": 0.0014076922580164,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240110.0,
+          "phase": "Expansion",
+          "demand": 1.0381682842531437,
+          "hiring": 0.9999949820391836,
+          "real_sales": 159054.07613964545,
+          "growth": 0.00110252041514802,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240140.0,
+          "phase": "Expansion",
+          "demand": 1.0389576028951493,
+          "hiring": 0.9999965877866448,
+          "real_sales": 159180.7832280567,
+          "growth": 0.00079662899239396,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240170.0,
+          "phase": "Expansion",
+          "demand": 1.039423193818791,
+          "hiring": 0.9999976796949184,
+          "real_sales": 159259.42404055424,
+          "growth": 0.00049403458698193,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240200.0,
+          "phase": "Expansion",
+          "demand": 1.0395736161379865,
+          "hiring": 0.9999984221925444,
+          "real_sales": 159290.83566284724,
+          "growth": 0.00019723556381201,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240230.0,
+          "phase": "Expansion",
+          "demand": 1.0394227354962864,
+          "hiring": 0.9999989270909304,
+          "real_sales": 159277.20420618964,
+          "growth": -8.557590021351924e-05,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240260.0,
+          "phase": "Expansion",
+          "demand": 1.0389893477509984,
+          "hiring": 0.9999992704218326,
+          "real_sales": 159221.20832972036,
+          "growth": -0.00035156240184119,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240290.0,
+          "phase": "Expansion",
+          "demand": 1.0382966957413993,
+          "hiring": 0.999999503886846,
+          "real_sales": 159126.29591320088,
+          "growth": -0.00059610410896349,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240320.0,
+          "phase": "Expansion",
+          "demand": 1.0373718904340845,
+          "hiring": 0.9999996626430554,
+          "real_sales": 158996.28808509634,
+          "growth": -0.00081701033357461,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240350.0,
+          "phase": "Expansion",
+          "demand": 1.0362452499180173,
+          "hiring": 0.9999997705972776,
+          "real_sales": 158835.68458597548,
+          "growth": -0.00101010848149429,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240380.0,
+          "phase": "Expansion",
+          "demand": 1.034949571590696,
+          "hiring": 0.9999998440061488,
+          "real_sales": 158649.2604847203,
+          "growth": -0.00117369155263269,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240410.0,
+          "phase": "Expansion",
+          "demand": 1.0335193543920411,
+          "hiring": 0.9999998939241812,
+          "real_sales": 158442.39074894163,
+          "growth": -0.00130394390208066,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240440.0,
+          "phase": "Expansion",
+          "demand": 1.031989989069321,
+          "hiring": 0.9999999278684432,
+          "real_sales": 158219.80831761262,
+          "growth": -0.0014048161623722,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240470.0,
+          "phase": "Expansion",
+          "demand": 1.0303969351688498,
+          "hiring": 0.9999999509505414,
+          "real_sales": 157987.1382994537,
+          "growth": -0.00147054923547784,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240500.0,
+          "phase": "Expansion",
+          "demand": 1.0287749037318803,
+          "hiring": 0.999999966646368,
+          "real_sales": 157749.62690151625,
+          "growth": -0.00150335907399801,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240530.0,
+          "phase": "Expansion",
+          "demand": 1.027157064516814,
+          "hiring": 0.9999999773195304,
+          "real_sales": 157511.8349522598,
+          "growth": -0.00150740102482072,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240560.0,
+          "phase": "Expansion",
+          "demand": 1.025574295981077,
+          "hiring": 0.9999999845772808,
+          "real_sales": 157278.57087361102,
+          "growth": -0.00148093048829944,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240590.0,
+          "phase": "Expansion",
+          "demand": 1.0240544952475057,
+          "hiring": 0.9999999895125508,
+          "real_sales": 157054.01921269478,
+          "growth": -0.00142773207862301,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240620.0,
+          "phase": "Expansion",
+          "demand": 1.022621963875062,
+          "hiring": 0.9999999928685346,
+          "real_sales": 156842.06587294574,
+          "growth": -0.00134955692832028,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240650.0,
+          "phase": "Expansion",
+          "demand": 1.0212968834846876,
+          "hiring": 0.9999999951506036,
+          "real_sales": 156645.78405625734,
+          "growth": -0.00125146156164124,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240680.0,
+          "phase": "Expansion",
+          "demand": 1.0200948931987954,
+          "hiring": 0.9999999967024104,
+          "real_sales": 156467.47399352535,
+          "growth": -0.00113830106444456,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240710.0,
+          "phase": "Expansion",
+          "demand": 1.0190267784856628,
+          "hiring": 0.9999999977576391,
+          "real_sales": 156308.56995387934,
+          "growth": -0.00101557234606197,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240740.0,
+          "phase": "Expansion",
+          "demand": 1.0180982784123394,
+          "hiring": 0.9999999984751946,
+          "real_sales": 156170.09520303528,
+          "growth": -0.00088590632544927,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240770.0,
+          "phase": "Expansion",
+          "demand": 1.017310015561291,
+          "hiring": 0.9999999989631324,
+          "real_sales": 156052.4104438771,
+          "growth": -0.00075356782619084,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240800.0,
+          "phase": "Expansion",
+          "demand": 1.0166575500202384,
+          "hiring": 0.99999999929493,
+          "real_sales": 155954.81959347666,
+          "growth": -0.00062537227155201,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240830,
+          "phase": "Expansion",
+          "demand": 1.0161315559771085,
+          "hiring": 0.9999999995205524,
+          "real_sales": 155876.0135100674,
+          "growth": -0.0005053135492361083,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240860,
+          "phase": "Expansion",
+          "demand": 1.015718116609004,
+          "hiring": 0.9999999996739757,
+          "real_sales": 155801.9105491156,
+          "growth": -0.000475396818812146,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240890,
+          "phase": "Expansion",
+          "demand": 1.015399130211163,
+          "hiring": 0.9999999997783034,
+          "real_sales": 155728.5209255565,
+          "growth": -0.0004710444390599866,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240920,
+          "phase": "Expansion",
+          "demand": 0.9915747899728423,
+          "hiring": 0.9994607864075082,
+          "real_sales": 16100.318985379707,
+          "growth": -0.8966129075798761,
+          "benefit": 41.06675354618071,
+          "bank_support": 0.0
+        }
+      ]
+    },
+    {
+      "demand": 0.9873048187092632,
+      "hiring": 0.9991875083953222,
+      "cycle": 0.0009503749552504711,
+      "phase": "Expansion",
+      "recession_months": 393.0,
+      "recession_entries": 10.0,
+      "recoveries": 10.0,
+      "benefits": 265073.1340593632,
+      "bank_support": 0.0,
+      "last_benefit": 87.99090449570772,
+      "last_support": 0.0,
+      "last_growth": -0.6071500447298077,
+      "real_sales": 85564.43515845215,
+      "prior_real_sales": 217804.36528140394,
+      "history": [
+        {
+          "day": 1239870.0,
+          "phase": "Expansion",
+          "demand": 1.0421945266757742,
+          "hiring": 0.9999984923430384,
+          "real_sales": 225896.3006234903,
+          "growth": 0.00086015345664214,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239900.0,
+          "phase": "Expansion",
+          "demand": 1.042705821752788,
+          "hiring": 0.9999989747932662,
+          "real_sales": 226018.47163978673,
+          "growth": 0.00054082787526499,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239930.0,
+          "phase": "Expansion",
+          "demand": 1.0428766929950002,
+          "hiring": 0.999999302859421,
+          "real_sales": 226068.2641742514,
+          "growth": 0.00022030294295616,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239960.0,
+          "phase": "Expansion",
+          "demand": 1.0427135728417458,
+          "hiring": 0.9999995259444062,
+          "real_sales": 226046.65131204625,
+          "growth": -9.560325631774448e-05,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1239990.0,
+          "phase": "Expansion",
+          "demand": 1.042228433883325,
+          "hiring": 0.9999996776421962,
+          "real_sales": 225957.37686869767,
+          "growth": -0.00039493813701907,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240020.0,
+          "phase": "Expansion",
+          "demand": 1.0414384861310242,
+          "hiring": 0.9999997807966934,
+          "real_sales": 225803.36796709796,
+          "growth": -0.00068158386211569,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240050.0,
+          "phase": "Expansion",
+          "demand": 1.0403657608563246,
+          "hiring": 0.9999998509417516,
+          "real_sales": 225589.06784336703,
+          "growth": -0.00094905636554598,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240080.0,
+          "phase": "Expansion",
+          "demand": 1.0390365906473475,
+          "hiring": 0.999999898640391,
+          "real_sales": 225319.79684105536,
+          "growth": -0.00119363497923874,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240110.0,
+          "phase": "Expansion",
+          "demand": 1.0374809976965518,
+          "hiring": 0.9999999310754658,
+          "real_sales": 225001.75411937988,
+          "growth": -0.00141151699111385,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240140.0,
+          "phase": "Expansion",
+          "demand": 1.035732004422783,
+          "hiring": 0.9999999531313168,
+          "real_sales": 224641.85086437836,
+          "growth": -0.00159955755194052,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240170.0,
+          "phase": "Expansion",
+          "demand": 1.0338248822951699,
+          "hiring": 0.9999999681292954,
+          "real_sales": 224247.40155972843,
+          "growth": -0.00175590302132999,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240200.0,
+          "phase": "Expansion",
+          "demand": 1.0317963561253418,
+          "hiring": 0.9999999783279208,
+          "real_sales": 223825.21490364496,
+          "growth": -0.00188268248883582,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240230.0,
+          "phase": "Expansion",
+          "demand": 1.0296837820959572,
+          "hiring": 0.9999999852629862,
+          "real_sales": 223385.31397002263,
+          "growth": -0.00196537701890153,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240260.0,
+          "phase": "Expansion",
+          "demand": 1.027524318374585,
+          "hiring": 0.9999999899788306,
+          "real_sales": 222933.28935652535,
+          "growth": -0.00202351983424464,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240290.0,
+          "phase": "Expansion",
+          "demand": 1.0253541073092762,
+          "hiring": 0.9999999931856048,
+          "real_sales": 222478.68492875385,
+          "growth": -0.00203919490482407,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240320.0,
+          "phase": "Expansion",
+          "demand": 1.0232074879123405,
+          "hiring": 0.9999999953662112,
+          "real_sales": 222028.30165555028,
+          "growth": -0.00202438841881769,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240350.0,
+          "phase": "Expansion",
+          "demand": 1.0211162566187395,
+          "hiring": 0.9999999968490236,
+          "real_sales": 221577.0350957959,
+          "growth": -0.00203247314143972,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240380.0,
+          "phase": "Expansion",
+          "demand": 1.0191089931716766,
+          "hiring": 0.999999997857336,
+          "real_sales": 221152.05443925457,
+          "growth": -0.00191798151084399,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240410.0,
+          "phase": "Expansion",
+          "demand": 1.0172104669667068,
+          "hiring": 0.9999999985429884,
+          "real_sales": 220751.6753051704,
+          "growth": -0.00181042466505365,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240440.0,
+          "phase": "Expansion",
+          "demand": 1.0154411373119434,
+          "hiring": 0.9999999990092322,
+          "real_sales": 220377.92180978516,
+          "growth": -0.00169309471771195,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240470.0,
+          "phase": "Expansion",
+          "demand": 1.0138167588791074,
+          "hiring": 0.999999999326278,
+          "real_sales": 220034.2798224271,
+          "growth": -0.00155933037454925,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240500.0,
+          "phase": "Expansion",
+          "demand": 1.0123481011784086,
+          "hiring": 0.999999999541869,
+          "real_sales": 219722.9958356084,
+          "growth": -0.00141470677691646,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240530.0,
+          "phase": "Expansion",
+          "demand": 1.011040788246012,
+          "hiring": 0.999999999688471,
+          "real_sales": 219445.4027768662,
+          "growth": -0.00126337736151149,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240560.0,
+          "phase": "Expansion",
+          "demand": 1.0098952619468808,
+          "hiring": 0.9999999997881602,
+          "real_sales": 219201.59788678476,
+          "growth": -0.00111100477383585,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240590.0,
+          "phase": "Expansion",
+          "demand": 1.00890686943254,
+          "hiring": 0.999999999855949,
+          "real_sales": 218976.81775560149,
+          "growth": -0.00102544932769776,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240620.0,
+          "phase": "Expansion",
+          "demand": 1.0080660724185435,
+          "hiring": 0.9999999999020454,
+          "real_sales": 218792.4428336297,
+          "growth": -0.00084198374906319,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240650.0,
+          "phase": "Expansion",
+          "demand": 1.0073587731265936,
+          "hiring": 0.9999999999333908,
+          "real_sales": 218640.3063839794,
+          "growth": -0.0006953459986092,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240680.0,
+          "phase": "Expansion",
+          "demand": 1.006766749036108,
+          "hiring": 0.9999999999547058,
+          "real_sales": 218512.1817374275,
+          "growth": -0.000586006526751,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240710.0,
+          "phase": "Expansion",
+          "demand": 1.0062681860720288,
+          "hiring": 0.9999999999692,
+          "real_sales": 218404.19813585764,
+          "growth": -0.00049417657501427,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240740.0,
+          "phase": "Expansion",
+          "demand": 1.0058382975776483,
+          "hiring": 0.999999999979056,
+          "real_sales": 218309.44773522907,
+          "growth": -0.00043383049152578,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240770.0,
+          "phase": "Expansion",
+          "demand": 1.0054500144357552,
+          "hiring": 0.999999999985758,
+          "real_sales": 218224.5606224175,
+          "growth": -0.00038883847534854,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240800.0,
+          "phase": "Expansion",
+          "demand": 1.0050747300542382,
+          "hiring": 0.9999999999903156,
+          "real_sales": 218143.12516060108,
+          "growth": -0.0003731727610502,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240830,
+          "phase": "Expansion",
+          "demand": 1.004683082661379,
+          "hiring": 0.9999999999934146,
+          "real_sales": 218058.42345654377,
+          "growth": -0.0003882850032287388,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240860,
+          "phase": "Expansion",
+          "demand": 1.0042457564906588,
+          "hiring": 0.9999999999955219,
+          "real_sales": 217949.88073708757,
+          "growth": -0.0004977689819802844,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240890,
+          "phase": "Expansion",
+          "demand": 1.0037342829950173,
+          "hiring": 0.9999999999969549,
+          "real_sales": 217804.36528140394,
+          "growth": -0.0006676555875667622,
+          "benefit": 0.0,
+          "bank_support": 0.0
+        },
+        {
+          "day": 1240920,
+          "phase": "Expansion",
+          "demand": 0.9873048187092632,
+          "hiring": 0.9991875083953222,
+          "real_sales": 85564.43515845215,
+          "growth": -0.6071500447298077,
+          "benefit": 87.99090449570772,
+          "bank_support": 0.0
+        }
+      ]
+    }
+  ]
+}

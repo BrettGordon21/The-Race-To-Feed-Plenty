@@ -1,0 +1,61 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1msavepack[22m | Started Packing (102 steps)[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/ambient_wind.wav-c474be665a193d02da984d7bf4d007f7.sample[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://assets/ambient_wind.wav.import[39m[0m
+[   4% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/icon.svg-56083ea2a1f1a4f1e49773bdc6d7826c.ctex[39m[0m
+[   4% ] [90m[1msavepack[22m | Storing File: res://assets/icon.svg.import[39m[0m
+[   8% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Inter_400Regular.ttf-1e0f840bb974649d62601e243e8f24d9.fontdata[39m[0m
+[   8% ] [90m[1msavepack[22m | Storing File: res://assets/Inter_400Regular.ttf.import[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Inter_700Bold.ttf-44a28cb156b9f6f2d1e158f4b5d4901f.fontdata[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://assets/Inter_700Bold.ttf.import[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://data/actual_1000_checkpoint.json[39m[0m
+[  20% ] [90m[1msavepack[22m | Storing File: res://data/actual_v010_checkpoint.json[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://data/actual_v090_checkpoint.json[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://data/buildings.json[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://data/extended_world.json[39m[0m
+[  34% ] [90m[1msavepack[22m | Storing File: res://data/external_market.json[39m[0m
+[  38% ] [90m[1msavepack[22m | Storing File: res://data/regions.json[39m[0m
+[  42% ] [90m[1msavepack[22m | Storing File: res://data/scenarios.json[39m[0m
+[  46% ] [90m[1msavepack[22m | Storing File: res://data/victory_world.json[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://scripts/assets.gdc[39m[0m
+[  53% ] [90m[1msavepack[22m | Storing File: res://scripts/autoplay.gdc[39m[0m
+[  57% ] [90m[1msavepack[22m | Storing File: res://scripts/budget_chart.gdc[39m[0m
+[  61% ] [90m[1msavepack[22m | Storing File: res://scripts/firm_economy.gdc[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://scripts/main.gdc[39m[0m
+[  68% ] [90m[1msavepack[22m | Storing File: res://scripts/map_view.gdc[39m[0m
+[  72% ] [90m[1msavepack[22m | Storing File: res://scripts/mobility.gdc[39m[0m
+[  75% ] [90m[1msavepack[22m | Storing File: res://scripts/regional_systems.gdc[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://scripts/simulation.gdc[39m[0m
+[  83% ] [90m[1msavepack[22m | Storing File: res://scripts/traffic_lab.gdc[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://scripts/transport_network.gdc[39m[0m
+[  91% ] [90m[1msavepack[22m | Storing File: res://scripts/utility_network.gdc[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-3070c538c03ee49b7677ff960a3f5195-main.scn[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/assets.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/autoplay.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/budget_chart.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/firm_economy.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/main.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/map_view.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/mobility.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/regional_systems.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/simulation.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/traffic_lab.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/transport_network.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/utility_network.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://main.tscn.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://.godot/global_script_class_cache.cfg[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://assets/icon.svg[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://.godot/uid_cache.bin[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://project.binary[39m[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m

@@ -1,0 +1,570 @@
+Version 0.3.0 QA — Godot 4.8 Linux
+
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS eight interconnected regions
+PASS 69 construction definitions
+PASS place valid road
+PASS construction reserves cash and materials
+PASS duplicate parcel rejected
+PASS water parcel rejected
+PASS rejected build is atomic
+PASS construction completes after elapsed days
+PASS regional transfer conserves material
+PASS import debits treasury
+PASS export succeeds
+PASS bond issue
+PASS principal repayment
+PASS mineral extraction depletes reserves
+PASS population evolves
+PASS nonnegative stock 0/grain
+PASS nonnegative stock 0/staple
+PASS nonnegative stock 0/produce
+PASS nonnegative stock 0/protein
+PASS nonnegative stock 0/oilseed
+PASS nonnegative stock 0/food_oil
+PASS nonnegative stock 0/fertilizer
+PASS nonnegative stock 0/logs
+PASS nonnegative stock 0/timber
+PASS nonnegative stock 0/iron_ore
+PASS nonnegative stock 0/coal
+PASS nonnegative stock 0/limestone
+PASS nonnegative stock 0/aggregate
+PASS nonnegative stock 0/sand
+PASS nonnegative stock 0/copper_ore
+PASS nonnegative stock 0/lithium
+PASS nonnegative stock 0/rare_earth
+PASS nonnegative stock 0/phosphate
+PASS nonnegative stock 0/gas
+PASS nonnegative stock 0/crude
+PASS nonnegative stock 0/steel
+PASS nonnegative stock 0/scrap
+PASS nonnegative stock 0/cement
+PASS nonnegative stock 0/concrete
+PASS nonnegative stock 0/glass
+PASS nonnegative stock 0/copper
+PASS nonnegative stock 0/fuel
+PASS nonnegative stock 0/polymer
+PASS nonnegative stock 0/plastic
+PASS nonnegative stock 0/asphalt
+PASS nonnegative stock 0/electronics
+PASS nonnegative stock 0/batteries
+PASS nonnegative stock 0/goods
+PASS nonnegative stock 0/medicine
+PASS nonnegative stock 0/uranium
+PASS nonnegative stock 0/solid_waste
+PASS nonnegative stock 0/biowaste
+PASS nonnegative stock 0/e_waste
+PASS nonnegative stock 0/rubble
+PASS nonnegative stock 0/water
+PASS nonnegative deposit 0/iron_ore
+PASS nonnegative deposit 0/coal
+PASS nonnegative deposit 0/limestone
+PASS nonnegative deposit 0/sand
+PASS nonnegative deposit 0/copper_ore
+PASS nonnegative deposit 0/lithium
+PASS nonnegative deposit 0/gas
+PASS nonnegative deposit 0/crude
+PASS nonnegative deposit 0/forest
+PASS nonnegative deposit 0/fish
+PASS nonnegative deposit 0/freshwater
+PASS nonnegative stock 1/grain
+PASS nonnegative stock 1/staple
+PASS nonnegative stock 1/produce
+PASS nonnegative stock 1/protein
+PASS nonnegative stock 1/oilseed
+PASS nonnegative stock 1/food_oil
+PASS nonnegative stock 1/fertilizer
+PASS nonnegative stock 1/logs
+PASS nonnegative stock 1/timber
+PASS nonnegative stock 1/iron_ore
+PASS nonnegative stock 1/coal
+PASS nonnegative stock 1/limestone
+PASS nonnegative stock 1/aggregate
+PASS nonnegative stock 1/sand
+PASS nonnegative stock 1/copper_ore
+PASS nonnegative stock 1/lithium
+PASS nonnegative stock 1/rare_earth
+PASS nonnegative stock 1/phosphate
+PASS nonnegative stock 1/gas
+PASS nonnegative stock 1/crude
+PASS nonnegative stock 1/steel
+PASS nonnegative stock 1/scrap
+PASS nonnegative stock 1/cement
+PASS nonnegative stock 1/concrete
+PASS nonnegative stock 1/glass
+PASS nonnegative stock 1/copper
+PASS nonnegative stock 1/fuel
+PASS nonnegative stock 1/polymer
+PASS nonnegative stock 1/plastic
+PASS nonnegative stock 1/asphalt
+PASS nonnegative stock 1/electronics
+PASS nonnegative stock 1/batteries
+PASS nonnegative stock 1/goods
+PASS nonnegative stock 1/medicine
+PASS nonnegative stock 1/uranium
+PASS nonnegative stock 1/solid_waste
+PASS nonnegative stock 1/biowaste
+PASS nonnegative stock 1/e_waste
+PASS nonnegative stock 1/rubble
+PASS nonnegative stock 1/water
+PASS nonnegative deposit 1/iron_ore
+PASS nonnegative deposit 1/coal
+PASS nonnegative deposit 1/limestone
+PASS nonnegative deposit 1/sand
+PASS nonnegative deposit 1/copper_ore
+PASS nonnegative deposit 1/lithium
+PASS nonnegative deposit 1/gas
+PASS nonnegative deposit 1/crude
+PASS nonnegative deposit 1/forest
+PASS nonnegative deposit 1/fish
+PASS nonnegative deposit 1/freshwater
+PASS nonnegative stock 2/grain
+PASS nonnegative stock 2/staple
+PASS nonnegative stock 2/produce
+PASS nonnegative stock 2/protein
+PASS nonnegative stock 2/oilseed
+PASS nonnegative stock 2/food_oil
+PASS nonnegative stock 2/fertilizer
+PASS nonnegative stock 2/logs
+PASS nonnegative stock 2/timber
+PASS nonnegative stock 2/iron_ore
+PASS nonnegative stock 2/coal
+PASS nonnegative stock 2/limestone
+PASS nonnegative stock 2/aggregate
+PASS nonnegative stock 2/sand
+PASS nonnegative stock 2/copper_ore
+PASS nonnegative stock 2/lithium
+PASS nonnegative stock 2/rare_earth
+PASS nonnegative stock 2/phosphate
+PASS nonnegative stock 2/gas
+PASS nonnegative stock 2/crude
+PASS nonnegative stock 2/steel
+PASS nonnegative stock 2/scrap
+PASS nonnegative stock 2/cement
+PASS nonnegative stock 2/concrete
+PASS nonnegative stock 2/glass
+PASS nonnegative stock 2/copper
+PASS nonnegative stock 2/fuel
+PASS nonnegative stock 2/polymer
+PASS nonnegative stock 2/plastic
+PASS nonnegative stock 2/asphalt
+PASS nonnegative stock 2/electronics
+PASS nonnegative stock 2/batteries
+PASS nonnegative stock 2/goods
+PASS nonnegative stock 2/medicine
+PASS nonnegative stock 2/uranium
+PASS nonnegative stock 2/solid_waste
+PASS nonnegative stock 2/biowaste
+PASS nonnegative stock 2/e_waste
+PASS nonnegative stock 2/rubble
+PASS nonnegative stock 2/water
+PASS nonnegative deposit 2/iron_ore
+PASS nonnegative deposit 2/coal
+PASS nonnegative deposit 2/limestone
+PASS nonnegative deposit 2/sand
+PASS nonnegative deposit 2/copper_ore
+PASS nonnegative deposit 2/lithium
+PASS nonnegative deposit 2/gas
+PASS nonnegative deposit 2/crude
+PASS nonnegative deposit 2/forest
+PASS nonnegative deposit 2/fish
+PASS nonnegative deposit 2/freshwater
+PASS nonnegative stock 3/grain
+PASS nonnegative stock 3/staple
+PASS nonnegative stock 3/produce
+PASS nonnegative stock 3/protein
+PASS nonnegative stock 3/oilseed
+PASS nonnegative stock 3/food_oil
+PASS nonnegative stock 3/fertilizer
+PASS nonnegative stock 3/logs
+PASS nonnegative stock 3/timber
+PASS nonnegative stock 3/iron_ore
+PASS nonnegative stock 3/coal
+PASS nonnegative stock 3/limestone
+PASS nonnegative stock 3/aggregate
+PASS nonnegative stock 3/sand
+PASS nonnegative stock 3/copper_ore
+PASS nonnegative stock 3/lithium
+PASS nonnegative stock 3/rare_earth
+PASS nonnegative stock 3/phosphate
+PASS nonnegative stock 3/gas
+PASS nonnegative stock 3/crude
+PASS nonnegative stock 3/steel
+PASS nonnegative stock 3/scrap
+PASS nonnegative stock 3/cement
+PASS nonnegative stock 3/concrete
+PASS nonnegative stock 3/glass
+PASS nonnegative stock 3/copper
+PASS nonnegative stock 3/fuel
+PASS nonnegative stock 3/polymer
+PASS nonnegative stock 3/plastic
+PASS nonnegative stock 3/asphalt
+PASS nonnegative stock 3/electronics
+PASS nonnegative stock 3/batteries
+PASS nonnegative stock 3/goods
+PASS nonnegative stock 3/medicine
+PASS nonnegative stock 3/uranium
+PASS nonnegative stock 3/solid_waste
+PASS nonnegative stock 3/biowaste
+PASS nonnegative stock 3/e_waste
+PASS nonnegative stock 3/rubble
+PASS nonnegative stock 3/water
+PASS nonnegative deposit 3/iron_ore
+PASS nonnegative deposit 3/coal
+PASS nonnegative deposit 3/limestone
+PASS nonnegative deposit 3/sand
+PASS nonnegative deposit 3/copper_ore
+PASS nonnegative deposit 3/lithium
+PASS nonnegative deposit 3/gas
+PASS nonnegative deposit 3/crude
+PASS nonnegative deposit 3/forest
+PASS nonnegative deposit 3/fish
+PASS nonnegative deposit 3/freshwater
+PASS nonnegative stock 4/grain
+PASS nonnegative stock 4/staple
+PASS nonnegative stock 4/produce
+PASS nonnegative stock 4/protein
+PASS nonnegative stock 4/oilseed
+PASS nonnegative stock 4/food_oil
+PASS nonnegative stock 4/fertilizer
+PASS nonnegative stock 4/logs
+PASS nonnegative stock 4/timber
+PASS nonnegative stock 4/iron_ore
+PASS nonnegative stock 4/coal
+PASS nonnegative stock 4/limestone
+PASS nonnegative stock 4/aggregate
+PASS nonnegative stock 4/sand
+PASS nonnegative stock 4/copper_ore
+PASS nonnegative stock 4/lithium
+PASS nonnegative stock 4/rare_earth
+PASS nonnegative stock 4/phosphate
+PASS nonnegative stock 4/gas
+PASS nonnegative stock 4/crude
+PASS nonnegative stock 4/steel
+PASS nonnegative stock 4/scrap
+PASS nonnegative stock 4/cement
+PASS nonnegative stock 4/concrete
+PASS nonnegative stock 4/glass
+PASS nonnegative stock 4/copper
+PASS nonnegative stock 4/fuel
+PASS nonnegative stock 4/polymer
+PASS nonnegative stock 4/plastic
+PASS nonnegative stock 4/asphalt
+PASS nonnegative stock 4/electronics
+PASS nonnegative stock 4/batteries
+PASS nonnegative stock 4/goods
+PASS nonnegative stock 4/medicine
+PASS nonnegative stock 4/uranium
+PASS nonnegative stock 4/solid_waste
+PASS nonnegative stock 4/biowaste
+PASS nonnegative stock 4/e_waste
+PASS nonnegative stock 4/rubble
+PASS nonnegative stock 4/water
+PASS nonnegative deposit 4/iron_ore
+PASS nonnegative deposit 4/coal
+PASS nonnegative deposit 4/limestone
+PASS nonnegative deposit 4/sand
+PASS nonnegative deposit 4/copper_ore
+PASS nonnegative deposit 4/lithium
+PASS nonnegative deposit 4/gas
+PASS nonnegative deposit 4/crude
+PASS nonnegative deposit 4/forest
+PASS nonnegative deposit 4/fish
+PASS nonnegative deposit 4/freshwater
+PASS nonnegative stock 5/grain
+PASS nonnegative stock 5/staple
+PASS nonnegative stock 5/produce
+PASS nonnegative stock 5/protein
+PASS nonnegative stock 5/oilseed
+PASS nonnegative stock 5/food_oil
+PASS nonnegative stock 5/fertilizer
+PASS nonnegative stock 5/logs
+PASS nonnegative stock 5/timber
+PASS nonnegative stock 5/iron_ore
+PASS nonnegative stock 5/coal
+PASS nonnegative stock 5/limestone
+PASS nonnegative stock 5/aggregate
+PASS nonnegative stock 5/sand
+PASS nonnegative stock 5/copper_ore
+PASS nonnegative stock 5/lithium
+PASS nonnegative stock 5/rare_earth
+PASS nonnegative stock 5/phosphate
+PASS nonnegative stock 5/gas
+PASS nonnegative stock 5/crude
+PASS nonnegative stock 5/steel
+PASS nonnegative stock 5/scrap
+PASS nonnegative stock 5/cement
+PASS nonnegative stock 5/concrete
+PASS nonnegative stock 5/glass
+PASS nonnegative stock 5/copper
+PASS nonnegative stock 5/fuel
+PASS nonnegative stock 5/polymer
+PASS nonnegative stock 5/plastic
+PASS nonnegative stock 5/asphalt
+PASS nonnegative stock 5/electronics
+PASS nonnegative stock 5/batteries
+PASS nonnegative stock 5/goods
+PASS nonnegative stock 5/medicine
+PASS nonnegative stock 5/uranium
+PASS nonnegative stock 5/solid_waste
+PASS nonnegative stock 5/biowaste
+PASS nonnegative stock 5/e_waste
+PASS nonnegative stock 5/rubble
+PASS nonnegative stock 5/water
+PASS nonnegative deposit 5/iron_ore
+PASS nonnegative deposit 5/coal
+PASS nonnegative deposit 5/limestone
+PASS nonnegative deposit 5/sand
+PASS nonnegative deposit 5/copper_ore
+PASS nonnegative deposit 5/lithium
+PASS nonnegative deposit 5/gas
+PASS nonnegative deposit 5/crude
+PASS nonnegative deposit 5/forest
+PASS nonnegative deposit 5/fish
+PASS nonnegative deposit 5/freshwater
+PASS nonnegative stock 6/grain
+PASS nonnegative stock 6/staple
+PASS nonnegative stock 6/produce
+PASS nonnegative stock 6/protein
+PASS nonnegative stock 6/oilseed
+PASS nonnegative stock 6/food_oil
+PASS nonnegative stock 6/fertilizer
+PASS nonnegative stock 6/logs
+PASS nonnegative stock 6/timber
+PASS nonnegative stock 6/iron_ore
+PASS nonnegative stock 6/coal
+PASS nonnegative stock 6/limestone
+PASS nonnegative stock 6/aggregate
+PASS nonnegative stock 6/sand
+PASS nonnegative stock 6/copper_ore
+PASS nonnegative stock 6/lithium
+PASS nonnegative stock 6/rare_earth
+PASS nonnegative stock 6/phosphate
+PASS nonnegative stock 6/gas
+PASS nonnegative stock 6/crude
+PASS nonnegative stock 6/steel
+PASS nonnegative stock 6/scrap
+PASS nonnegative stock 6/cement
+PASS nonnegative stock 6/concrete
+PASS nonnegative stock 6/glass
+PASS nonnegative stock 6/copper
+PASS nonnegative stock 6/fuel
+PASS nonnegative stock 6/polymer
+PASS nonnegative stock 6/plastic
+PASS nonnegative stock 6/asphalt
+PASS nonnegative stock 6/electronics
+PASS nonnegative stock 6/batteries
+PASS nonnegative stock 6/goods
+PASS nonnegative stock 6/medicine
+PASS nonnegative stock 6/uranium
+PASS nonnegative stock 6/solid_waste
+PASS nonnegative stock 6/biowaste
+PASS nonnegative stock 6/e_waste
+PASS nonnegative stock 6/rubble
+PASS nonnegative stock 6/water
+PASS nonnegative deposit 6/iron_ore
+PASS nonnegative deposit 6/coal
+PASS nonnegative deposit 6/limestone
+PASS nonnegative deposit 6/sand
+PASS nonnegative deposit 6/copper_ore
+PASS nonnegative deposit 6/lithium
+PASS nonnegative deposit 6/gas
+PASS nonnegative deposit 6/crude
+PASS nonnegative deposit 6/forest
+PASS nonnegative deposit 6/fish
+PASS nonnegative deposit 6/freshwater
+PASS nonnegative stock 7/grain
+PASS nonnegative stock 7/staple
+PASS nonnegative stock 7/produce
+PASS nonnegative stock 7/protein
+PASS nonnegative stock 7/oilseed
+PASS nonnegative stock 7/food_oil
+PASS nonnegative stock 7/fertilizer
+PASS nonnegative stock 7/logs
+PASS nonnegative stock 7/timber
+PASS nonnegative stock 7/iron_ore
+PASS nonnegative stock 7/coal
+PASS nonnegative stock 7/limestone
+PASS nonnegative stock 7/aggregate
+PASS nonnegative stock 7/sand
+PASS nonnegative stock 7/copper_ore
+PASS nonnegative stock 7/lithium
+PASS nonnegative stock 7/rare_earth
+PASS nonnegative stock 7/phosphate
+PASS nonnegative stock 7/gas
+PASS nonnegative stock 7/crude
+PASS nonnegative stock 7/steel
+PASS nonnegative stock 7/scrap
+PASS nonnegative stock 7/cement
+PASS nonnegative stock 7/concrete
+PASS nonnegative stock 7/glass
+PASS nonnegative stock 7/copper
+PASS nonnegative stock 7/fuel
+PASS nonnegative stock 7/polymer
+PASS nonnegative stock 7/plastic
+PASS nonnegative stock 7/asphalt
+PASS nonnegative stock 7/electronics
+PASS nonnegative stock 7/batteries
+PASS nonnegative stock 7/goods
+PASS nonnegative stock 7/medicine
+PASS nonnegative stock 7/uranium
+PASS nonnegative stock 7/solid_waste
+PASS nonnegative stock 7/biowaste
+PASS nonnegative stock 7/e_waste
+PASS nonnegative stock 7/rubble
+PASS nonnegative stock 7/water
+PASS nonnegative deposit 7/iron_ore
+PASS nonnegative deposit 7/coal
+PASS nonnegative deposit 7/limestone
+PASS nonnegative deposit 7/sand
+PASS nonnegative deposit 7/copper_ore
+PASS nonnegative deposit 7/lithium
+PASS nonnegative deposit 7/gas
+PASS nonnegative deposit 7/crude
+PASS nonnegative deposit 7/forest
+PASS nonnegative deposit 7/fish
+PASS nonnegative deposit 7/freshwater
+PASS double-entry trial balance
+PASS cash account reconciles
+PASS disaster alters region
+PASS save successful
+PASS load successful
+PASS save restores simulation state
+PASS save restores built tiles
+PASS empty region handles zero capacity
+PASS disconnected road components
+PASS connected road throughput bonus
+SIMULATION TEST RESULT: 0 failure(s)
+
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS multi-hop route across regions
+PASS route has finite throughput and transit losses
+PASS network conserves source water plus delivery and leakage
+PASS unmet need is not generated magically
+PASS missing interconnector prevents delivery
+PASS daily external supply quota enforced
+PASS same-day quota cannot be reused
+PASS finite external deposit enforced
+PASS exhausted mineral reserve does not become negative
+PASS water cannot be silently imported by freight
+PASS large utility complexes do not increase tower height limits
+PASS oversized housing construction rejected
+PASS normal funded in-place expansion starts
+PASS old capacity stays operational during expansion
+PASS freight continues during expansion
+PASS expanded capacity activates on completion
+UTILITY TEST RESULT: 0 failure(s)
+
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LAYOUT TEST: viewport=(1440.0, 900.0) map=(819.0, 535.0) camera=(819, 535)
+SMOKE BOOT: regions=8 catalog=69 map=17
+SMOKE DAYS: 2 pop=1145861.57372339 cash=42401.8903971606
+SMOKE UI OK • zoom buttons, magnify handler, parcel picking, vegetation instances=3846
+
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+YEAR 1 pop=4816592.56698196 food=1.0 water=1.0 power=1.0 sites=229 cash=160222.813172335
+YEAR 2 pop=14145528.0819342 food=1.0 water=1.0 power=1.0 sites=243 cash=519252.26891913
+YEAR 3 pop=29278511.2312276 food=1.0 water=1.0 power=1.0 sites=264 cash=1016845.70753169
+YEAR 4 pop=52282213.1763362 food=1.0 water=1.0 power=1.0 sites=287 cash=2008015.93250001
+YEAR 5 pop=92949495.9761752 food=1.0 water=1.0 power=1.0 sites=334 cash=3949840.28417762
+YEAR 6 pop=142749911.111161 food=1.0 water=1.0 power=1.0 sites=358 cash=6865708.14101192
+YEAR 7 pop=222162931.838535 food=1.0 water=1.0 power=1.0 sites=380 cash=12558550.6274136
+YEAR 8 pop=322381716.308552 food=1.0 water=1.0 power=1.0 sites=407 cash=19689959.7586337
+YEAR 9 pop=457212815.981655 food=1.0 water=1.0 power=1.0 sites=434 cash=29383082.6978198
+YEAR 10 pop=616788919.490457 food=1.0 water=1.0 power=1.0 sites=467 cash=42887940.7743862
+YEAR 11 pop=825435495.430183 food=1.0 water=1.0 power=1.0 sites=511 cash=60290604.0433331
+YEAR 12 pop=1072344994.68422 food=1.0 water=1.0 power=1.0 sites=600 cash=83572679.3232489
+YEAR 13 pop=1331468193.65807 food=1.0 water=1.0 power=1.0 sites=689 cash=112325543.596486
+YEAR 14 pop=1688435943.46497 food=1.0 water=1.0 power=1.0 sites=773 cash=148474906.391567
+YEAR 15 pop=2085694536.23655 food=1.0 water=1.0 power=1.0 sites=868 cash=193627358.656916
+YEAR 16 pop=2499216833.13367 food=1.0 water=1.0 power=1.0 sites=964 cash=248375429.14396
+YEAR 17 pop=2963852954.0763 food=1.0 water=1.0 power=1.0 sites=1070 cash=314210721.434844
+YEAR 18 pop=3486714891.15875 food=1.0 water=1.0 power=1.0 sites=1173 cash=391708172.285517
+YEAR 19 pop=4049983424.84161 food=1.0 water=1.0 power=1.0 sites=1288 cash=482363450.662563
+YEAR 20 pop=4643348165.9818 food=1.0 water=1.0 power=1.0 sites=1395 cash=586885819.245304
+YEAR 21 pop=5221780955.56577 food=1.0 water=1.0 power=1.0 sites=1514 cash=704458588.934605
+YEAR 22 pop=5835369833.50136 food=1.0 water=1.0 power=1.0 sites=1638 cash=836493109.762807
+YEAR 23 pop=6474599889.53636 food=1.0 water=1.0 power=1.0 sites=1770 cash=982655937.519135
+YEAR 24 pop=7127174642.32434 food=1.0 water=1.0 power=1.0 sites=1913 cash=1143370138.68042
+YEAR 25 pop=7804640643.77441 food=1.0 water=1.0 power=1.0 sites=2059 cash=1319942591.29822
+YEAR 26 pop=8002421729.06942 food=1.0 water=1.0 power=1.0 sites=2097 cash=1512037495.87664
+YEAR 27 pop=8005733832.97095 food=1.0 water=1.0 power=1.0 sites=2102 cash=1705865923.44055
+YEAR 28 pop=8008109123.20796 food=1.0 water=1.0 power=1.0 sites=2105 cash=1899488081.0577
+YEAR 29 pop=8009919878.38724 food=1.0 water=1.0 power=1.0 sites=2108 cash=2093924636.13782
+YEAR 30 pop=8011762671.51638 food=1.0 water=1.0 power=1.0 sites=2112 cash=2288425436.69643
+YEAR 31 pop=8015044525.39222 food=1.0 water=1.0 power=1.0 sites=2112 cash=2483141295.26465
+YEAR 32 pop=8018274780.83959 food=1.0 water=1.0 power=1.0 sites=2116 cash=2677055472.05259
+YEAR 33 pop=8021672795.30214 food=1.0 water=1.0 power=1.0 sites=2116 cash=2872307995.79854
+YEAR 34 pop=8025031095.34433 food=1.0 water=1.0 power=1.0 sites=2116 cash=3066822144.8484
+YEAR 35 pop=8028326710.43189 food=1.0 water=1.0 power=1.0 sites=2116 cash=3261708998.33013
+YEAR 36 pop=8030985722.85877 food=1.0 water=1.0 power=1.0 sites=2119 cash=3455651162.63427
+YEAR 37 pop=8033256112.69217 food=1.0 water=1.0 power=1.0 sites=2121 cash=3650616149.05966
+YEAR 38 pop=8036291478.3223 food=1.0 water=1.0 power=1.0 sites=2121 cash=3846101540.18102
+YEAR 39 pop=8039641448.18929 food=1.0 water=1.0 power=1.0 sites=2121 cash=4042036794.28388
+YEAR 40 pop=8042714133.51926 food=1.0 water=1.0 power=1.0 sites=2122 cash=4237097995.23288
+YEAR 41 pop=8045980604.89501 food=1.0 water=1.0 power=1.0 sites=2122 cash=4432267063.32677
+YEAR 42 pop=8047147727.94974 food=1.0 water=1.0 power=1.0 sites=2122 cash=4628863659.61743
+YEAR 43 pop=8050319816.82642 food=1.0 water=1.0 power=1.0 sites=2123 cash=4824444795.91743
+YEAR 44 pop=8052761657.71113 food=1.0 water=1.0 power=1.0 sites=2123 cash=5019850187.32861
+YEAR 45 pop=8055925022.11992 food=1.0 water=1.0 power=1.0 sites=2123 cash=5216364848.53449
+YEAR 46 pop=8059147412.85841 food=1.0 water=1.0 power=1.0 sites=2124 cash=5412250194.10021
+YEAR 47 pop=8062519497.17081 food=1.0 water=1.0 power=1.0 sites=2125 cash=5609491330.40586
+YEAR 48 pop=8063344678.93618 food=1.0 water=1.0 power=1.0 sites=2126 cash=5804551243.40567
+YEAR 49 pop=8066706608.30752 food=1.0 water=1.0 power=1.0 sites=2126 cash=6001179839.63429
+YEAR 50 pop=8063741220.56203 food=1.0 water=1.0 power=1.0 sites=2128 cash=6197208472.38826
+YEAR 51 pop=8066938509.20803 food=1.0 water=1.0 power=1.0 sites=2128 cash=6393784245.56241
+YEAR 52 pop=8068356093.49154 food=1.0 water=1.0 power=1.0 sites=2130 cash=6589526800.06708
+YEAR 53 pop=8071686677.90135 food=1.0 water=1.0 power=1.0 sites=2130 cash=6784962257.52406
+YEAR 54 pop=8074883208.95721 food=1.0 water=1.0 power=1.0 sites=2130 cash=6981810651.71811
+YEAR 55 pop=8077134599.38122 food=1.0 water=1.0 power=1.0 sites=2132 cash=7177088920.50985
+YEAR 56 pop=8080501003.92244 food=1.0 water=1.0 power=1.0 sites=2132 cash=7373668161.8008
+YEAR 57 pop=8083817703.95098 food=1.0 water=1.0 power=1.0 sites=2132 cash=7570348720.31622
+YEAR 58 pop=8085821963.33736 food=1.0 water=1.0 power=1.0 sites=2132 cash=7765995631.17972
+YEAR 59 pop=8088794682.80472 food=1.0 water=1.0 power=1.0 sites=2132 cash=7962974676.64102
+YEAR 60 pop=8092101883.74812 food=1.0 water=1.0 power=1.0 sites=2132 cash=8160180034.84828
+YEAR 61 pop=8095272777.49125 food=1.0 water=1.0 power=1.0 sites=2132 cash=8355648632.15085
+YEAR 62 pop=8098700543.9616 food=1.0 water=1.0 power=1.0 sites=2132 cash=8553117071.09996
+YEAR 63 pop=8095050621.98077 food=1.0 water=1.0 power=1.0 sites=2133 cash=8748934787.57593
+YEAR 64 pop=8098454106.83357 food=1.0 water=1.0 power=1.0 sites=2133 cash=8945640523.20932
+YEAR 65 pop=8101508954.43248 food=1.0 water=1.0 power=1.0 sites=2134 cash=9141104046.18236
+YEAR 66 pop=8104849315.53621 food=1.0 water=1.0 power=1.0 sites=2134 cash=9339102494.58297
+YEAR 67 pop=8108282071.23468 food=1.0 water=0.99396440379992 power=1.0 sites=2134 cash=9535999332.82487
+YEAR 68 pop=8109699387.35382 food=1.0 water=1.0 power=1.0 sites=2135 cash=9732149721.66455
+YEAR 69 pop=8113125005.11872 food=1.0 water=1.0 power=1.0 sites=2135 cash=9929534069.74188
+YEAR 70 pop=8116416035.7726 food=1.0 water=1.0 power=1.0 sites=2135 cash=10126647394.8692
+YEAR 71 pop=8119603788.01672 food=1.0 water=1.0 power=1.0 sites=2135 cash=10323480611.9043
+YEAR 72 pop=8122984057.31017 food=1.0 water=1.0 power=1.0 sites=2135 cash=10520352333.9839
+YEAR 73 pop=8126423502.54535 food=1.0 water=1.0 power=1.0 sites=2135 cash=10716832471.1034
+YEAR 74 pop=8129865504.13774 food=1.0 water=1.0 power=1.0 sites=2136 cash=10913533154.6625
+YEAR 75 pop=8131777162.13599 food=1.0 water=1.0 power=1.0 sites=2136 cash=11109879782.0411
+YEAR 76 pop=8135088444.00288 food=1.0 water=1.0 power=1.0 sites=2136 cash=11307779297.578
+YEAR 77 pop=8137194428.36475 food=1.0 water=1.0 power=1.0 sites=2136 cash=11505239949.5234
+YEAR 78 pop=8140644559.08596 food=1.0 water=1.0 power=1.0 sites=2136 cash=11703153628.0334
+YEAR 79 pop=8143840331.36528 food=1.0 water=1.0 power=1.0 sites=2136 cash=11899656711.3322
+YEAR 80 pop=8147059894.85615 food=1.0 water=1.0 power=1.0 sites=2136 cash=12096271351.7875
+YEAR 81 pop=8150513573.86727 food=1.0 water=1.0 power=1.0 sites=2137 cash=12293550421.024
+YEAR 82 pop=8153925062.21591 food=1.0 water=1.0 power=1.0 sites=2137 cash=12491013139.1745
+YEAR 83 pop=8155646198.1363 food=1.0 water=1.0 power=1.0 sites=2139 cash=12687659207.327
+YEAR 84 pop=8158983123.59981 food=1.0 water=1.0 power=1.0 sites=2140 cash=12885213250.1341
+YEAR 85 pop=8160696967.28107 food=1.0 water=1.0 power=1.0 sites=2140 cash=13082951784.9412
+YEAR 86 pop=8162125496.7236 food=1.0 water=1.0 power=1.0 sites=2141 cash=13280115665.6121
+YEAR 87 pop=8165496761.47732 food=1.0 water=1.0 power=1.0 sites=2141 cash=13476974099.8905
+YEAR 88 pop=8165150792.46893 food=1.0 water=1.0 power=1.0 sites=2141 cash=13674321192.2605
+YEAR 89 pop=8168304176.40536 food=1.0 water=1.0 power=1.0 sites=2141 cash=13872818915.5335
+YEAR 90 pop=8166872827.18744 food=1.0 water=1.0 power=1.0 sites=2142 cash=14070346640.079
+YEAR 91 pop=8167026608.27281 food=1.0 water=1.0 power=1.0 sites=2142 cash=14267297647.1557
+YEAR 92 pop=8170084405.31199 food=1.0 water=1.0 power=1.0 sites=2142 cash=14465509033.3715
+YEAR 93 pop=8172605065.86875 food=1.0 water=1.0 power=1.0 sites=2142 cash=14662860334.5652
+YEAR 94 pop=8176070488.48942 food=1.0 water=1.0 power=1.0 sites=2142 cash=14862169314.1475
+YEAR 95 pop=8179196120.72647 food=1.0 water=1.0 power=1.0 sites=2142 cash=15060427017.3179
+YEAR 96 pop=8182203672.96745 food=1.0 water=1.0 power=1.0 sites=2142 cash=15258610936.3408
+YEAR 97 pop=8183424810.766 food=1.0 water=1.0 power=1.0 sites=2142 cash=15456817839.357
+YEAR 98 pop=8180874056.18254 food=1.0 water=1.0 power=1.0 sites=2142 cash=15655458364.2945
+YEAR 99 pop=8182352805.8234 food=1.0 water=1.0 power=1.0 sites=2142 cash=15852803594.1316
+YEAR 100 pop=8184156468.83864 food=1.0 water=1.0 power=1.0 sites=2142 cash=16050996353.4586
+AUTOPLAY 36500 DAYS: initial sites 0, built=2142 blocked=16653 pop=8184156468.83864 food=1.0 water=1.0 power=1.0 cash=16050996353.4586 ledger/stock errors=0 elapsed ms=273412
+Autoplay report is a stress scenario, not proof of victory.

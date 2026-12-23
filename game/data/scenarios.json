@@ -1,0 +1,214 @@
+[
+  {
+    "id": "flood",
+    "name": "The Great Flood",
+    "description": "Recurring coastal floods and hurricanes. Protect coastal utilities and keep people supplied.",
+    "days": 3650,
+    "start": "benchmark",
+    "hazards": [
+      "Flood",
+      "Hurricane",
+      "Tsunami"
+    ],
+    "regions": [
+      0,
+      6
+    ],
+    "interval": 90,
+    "goal": "water",
+    "threshold": 0.995
+  },
+  {
+    "id": "famine",
+    "name": "The Global Famine",
+    "description": "Food import quantities fall by 35%; drought repeatedly hits agricultural districts.",
+    "days": 1825,
+    "start": "benchmark",
+    "hazards": [
+      "Drought"
+    ],
+    "regions": [
+      1,
+      2
+    ],
+    "interval": 120,
+    "market": "food",
+    "multiplier": 0.65,
+    "goal": "food",
+    "threshold": 0.97
+  },
+  {
+    "id": "blackout",
+    "name": "The Great Blackout",
+    "description": "Repeated regional blackouts test energy storage and redundant grid capacity.",
+    "days": 730,
+    "start": "benchmark",
+    "hazards": [
+      "Blackout"
+    ],
+    "regions": [
+      0,
+      4,
+      5,
+      6
+    ],
+    "interval": 45,
+    "goal": "power",
+    "threshold": 0.995
+  },
+  {
+    "id": "landfill",
+    "name": "The Last Landfill",
+    "description": "Inherited waste backlogs and saturated disposal sites. Research and retrofit material recovery.",
+    "days": 3650,
+    "start": "benchmark",
+    "goal": "waste",
+    "threshold": 0.1
+  },
+  {
+    "id": "trade",
+    "name": "The Supply Chain Crisis",
+    "description": "Imported materials and consumer goods are rationed by 40%. Rebuild local industry.",
+    "days": 1825,
+    "start": "benchmark",
+    "market": "all",
+    "multiplier": 0.6,
+    "goal": "food",
+    "threshold": 0.97
+  },
+  {
+    "id": "green",
+    "name": "The Green Civilization",
+    "description": "Electrify heating and reduce pollution and waste while preserving the essential services.",
+    "days": 7300,
+    "start": "benchmark",
+    "goal": "green",
+    "threshold": 0.15
+  },
+  {
+    "id": "depression",
+    "name": "The Great Depression",
+    "description": "A synthetic high-interest economic shock. Restore public solvency and employment.",
+    "days": 3650,
+    "start": "starter",
+    "rate": 0.12,
+    "goal": "employment",
+    "threshold": 0.9
+  },
+  {
+    "id": "housing",
+    "name": "The Housing Crisis",
+    "description": "Build affordable housing and services for a new settlement with constrained public capital.",
+    "days": 3650,
+    "start": "starter",
+    "goal": "housing",
+    "threshold": 1.1
+  },
+  {
+    "id": "pandemic",
+    "name": "Regional Health Emergency",
+    "description": "Recurring epidemic events require hospitals, sanitation and reliable utilities.",
+    "days": 1825,
+    "start": "benchmark",
+    "hazards": [
+      "Epidemic"
+    ],
+    "regions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interval": 60,
+    "goal": "health",
+    "threshold": 0.95
+  },
+  {
+    "id": "oil",
+    "name": "The Last Oil Reserve",
+    "description": "Oil and gas imports are cut to 20% of previous availability. Electrify and diversify power.",
+    "days": 3650,
+    "start": "benchmark",
+    "market": "fuel",
+    "multiplier": 0.2,
+    "goal": "power",
+    "threshold": 0.995
+  },
+  {
+    "id": "quake",
+    "name": "Rebuild After the Earthquake",
+    "description": "Earthquake damage across the seismic mineral region and a neighboring manufacturing region.",
+    "days": 1095,
+    "start": "benchmark",
+    "hazards": [
+      "Earthquake"
+    ],
+    "regions": [
+      3,
+      4
+    ],
+    "interval": 180,
+    "goal": "water",
+    "threshold": 0.99
+  },
+  {
+    "id": "centuries",
+    "name": "The 500-Year Civilization",
+    "description": "Preserve eight billion people, essential services and low waste pressure for a further five centuries.",
+    "days": 182500,
+    "start": "benchmark",
+    "goal": "extended",
+    "threshold": 182500
+  },
+  {
+    "id": "aquifer_crisis",
+    "name": "The Dry Aquifers",
+    "description": "Depleted groundwater reserves and repeated drought. Keep essential water supplies operating using reuse and desalination.",
+    "days": 3650,
+    "start": "mature",
+    "hazards": [
+      "Drought"
+    ],
+    "regions": [
+      0,
+      3,
+      5,
+      6
+    ],
+    "interval": 120,
+    "goal": "water",
+    "threshold": 0.995
+  },
+  {
+    "id": "credit_crisis",
+    "name": "The Banking Panic",
+    "description": "A loss on commercial-bank liquid holdings cuts capital. Restore bank capital while keeping credit services and employment operating.",
+    "days": 1825,
+    "start": "mature",
+    "rate": 0.09,
+    "goal": "bank_capital",
+    "threshold": 0.125
+  },
+  {
+    "id": "soil_crisis",
+    "name": "The Exhausted Harvest",
+    "description": "Imported food comes from degraded soils. Fund recovery contracts while securing the food distribution system.",
+    "days": 3650,
+    "start": "mature",
+    "goal": "soil_recovery",
+    "threshold": 0.9
+  },
+  {
+    "id": "millennium",
+    "name": "A Thousand-Year Civilization",
+    "description": "Keep eight billion people, essential services, low poverty and low waste for 365,000 consecutive game days.",
+    "days": 365000,
+    "start": "mature",
+    "goal": "extended",
+    "threshold": 365000
+  }
+]
