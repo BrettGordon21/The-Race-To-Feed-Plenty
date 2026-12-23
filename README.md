@@ -1,4 +1,4 @@
-# The Race to Feed the World — v0.13.0-dev
+# The Race to Feed the World — v0.13.0
 **Eight billion people. Finite resources. One future.**  
 Infinite Space Technologies
 
@@ -12,13 +12,16 @@ Original playable 3D civilization-management game with eight interconnected fict
 
 ![Agricultural, emergency depot and circular manufacturing models](assets/Resilience_Facilities_Preview.png)
 
-## Development preview
+## Play v0.13.0
 
-See the [controls and Mac playtest guide](docs/CONTROLS_V013.md). The new camera, construction tools, regional advisor, imported models and audio layers are under development. The historical results below describe v0.12. The new endurance run starts from its archived day 1,910,580 and targets day 2,275,580.
+Install standard Godot 4.8 in Applications. From the repository root on Mac, run `bash PLAY_MAC.command --preview-profile` for a separate save slot. See the [controls guide](docs/CONTROLS_V013.md) for camera gestures, construction and trade.
+
+Choose **Explore v0.13 • day 2,275,580** to play the [additional 1,000-year simulation](docs/TEST_RESULTS_V013.md). The older results below describe v0.12.
 
 Use Godot 4.8 and set GODOT_BIN if needed. Run these separately from the checkout root.
 
 ```bash
+python3 scripts/audit_v012.py --v013 --require-complete
 bash scripts/test_game.sh
 bash scripts/package_preview.sh
 bash scripts/endurance_v013.sh

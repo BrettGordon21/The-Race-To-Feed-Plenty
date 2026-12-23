@@ -2,7 +2,7 @@
 
 ## Play on macOS
 
-Install the standard Godot 4.8 editor in Applications. Extract the entire preview ZIP into a new folder. Keep PLAY_MAC.command next to FeedWorld-v0.13.0-dev.pck. Run the launcher, or open Terminal in that folder and run the following command.
+Install the standard Godot 4.8 editor in Applications. Extract the entire preview ZIP into a new folder. Keep PLAY_MAC.command next to FeedWorld-v0.13.0.pck. Run the launcher, or open Terminal in that folder and run the following command.
 
 ```bash
 bash PLAY_MAC.command

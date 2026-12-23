@@ -110,7 +110,7 @@ func _ready():
 	set_toast("Welcome, Director. Select a parcel or choose a construction type. Time is paused.")
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		call_deferred("smoke_test")
-	elif "--benchmark-smoke-test" in OS.get_cmdline_user_args() or "--extended-smoke-test" in OS.get_cmdline_user_args() or "--long-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v010-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v011-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v012-checkpoint-smoke-test" in OS.get_cmdline_user_args():
+	elif "--benchmark-smoke-test" in OS.get_cmdline_user_args() or "--extended-smoke-test" in OS.get_cmdline_user_args() or "--long-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v010-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v011-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v013-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v012-checkpoint-smoke-test" in OS.get_cmdline_user_args():
 		call_deferred("benchmark_smoke_test")
 	else: call_deferred("open_detail","menu")
 
@@ -233,7 +233,7 @@ func create_ui():
 	var titlebar=row(layout,12)
 	var names=column(titlebar,1)
 	label(names,"THE RACE TO FEED THE WORLD",24,TEXT,true)
-	label(names,"INFINITE SPACE TECHNOLOGIES   /   v0.13.0-dev",10,ACCENT,true)
+	label(names,"INFINITE SPACE TECHNOLOGIES   /   v0.13.0",10,ACCENT,true)
 	spacer(titlebar)
 	time_label=label(titlebar,"DAY 001",15,GOLD,true)
 	for kv in [[0,"Pause"],[1,"1×"],[4,"4×"],[20,"20×"]]:
@@ -1562,7 +1562,7 @@ WASD / arrows or swipe to pan • Pinch or wheel to zoom • Q/E rotate • Shif
 		set_toast("New mission started."))
 
 func menu_panel():
-	subheading(detail_content,"THE RACE TO FEED THE WORLD","Eight billion people. Finite resources. One future.  •  v0.13.0-dev")
+	subheading(detail_content,"THE RACE TO FEED THE WORLD","Eight billion people. Finite resources. One future.  •  v0.13.0")
 	label(detail_content,"CHOOSE YOUR MISSION",12,GOLD,true)
 	var menu_items=detail_scroll()
 	button(menu_items,"Continue current world",func():detail_window.hide())
@@ -1580,6 +1580,8 @@ func menu_panel():
 		button(menu_items,"Explore v0.5 extended test world",func():confirm_benchmark("res://data/extended_world.json"))
 	if FileAccess.file_exists("res://data/actual_v010_checkpoint.json"):
 		button(menu_items,"Explore v0.10 endurance checkpoint",func():confirm_benchmark("res://data/actual_v010_checkpoint.json"))
+	if FileAccess.file_exists("res://data/actual_v013_checkpoint.json"):
+		button(menu_items,"Explore v0.13 • day 2,275,580",func():confirm_benchmark("res://data/actual_v013_checkpoint.json"))
 	if FileAccess.file_exists("res://data/actual_v012_checkpoint.json"):
 		button(menu_items,"Explore v0.12 living-world checkpoint",func():confirm_benchmark("res://data/actual_v012_checkpoint.json"))
 	if FileAccess.file_exists("res://data/actual_v011_checkpoint.json"):
@@ -1911,7 +1913,7 @@ func smoke_test():
 	diagnostic_path="user://v012_smoke_diagnostics.json"
 	assert(export_diagnostics().begins_with("Diagnostics saved"))
 	var info=JSON.parse_string(FileAccess.get_file_as_string(diagnostic_path))
-	assert(info.game_version=="0.13.0-dev" and info.regions==8 and info.public_ledger_balanced and not info.has("user"))
+	assert(info.game_version=="0.13.0" and info.regions==8 and info.public_ledger_balanced and not info.has("user"))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(diagnostic_path))
 	print("V013 settings round trip and diagnostic export OK")
 	# Complete the actual in-game onboarding workflow against a fresh starter.
@@ -1937,10 +1939,17 @@ func smoke_test():
 func benchmark_smoke_test():
 	await get_tree().process_frame
 	var local_path=sim.save_path
-	sim.save_path="res://data/actual_v012_checkpoint.json" if "--v012-checkpoint-smoke-test" in OS.get_cmdline_user_args() else "res://data/actual_v011_checkpoint.json" if "--v011-checkpoint-smoke-test" in OS.get_cmdline_user_args() else "res://data/actual_v010_checkpoint.json" if "--v010-checkpoint-smoke-test" in OS.get_cmdline_user_args() else "res://data/actual_1000_checkpoint.json" if "--long-checkpoint-smoke-test" in OS.get_cmdline_user_args() else ("res://data/extended_world.json" if "--extended-smoke-test" in OS.get_cmdline_user_args() else "res://data/victory_world.json")
+	var args=OS.get_cmdline_user_args()
+	sim.save_path="res://data/extended_world.json" if "--extended-smoke-test" in args else "res://data/victory_world.json"
+	for version in ["long","v010","v011","v012","v013"]:
+		if ("--%s-checkpoint-smoke-test"%version) in args:
+			sim.save_path="res://data/actual_%s_checkpoint.json"%("1000" if version=="long" else version)
+			break
 	var result=sim.load_game()
 	sim.save_path=local_path
 	assert(result.begins_with("Local"))
+	if "--v013-checkpoint-smoke-test" in args:
+		assert(sim.day==2275580 and sim.regions.size()==8)
 	assert(sim.stats.pop>=sim.TARGET and sim.longest_goal_days>=36500)
 	for i in range(8):
 		switch_region(i)
@@ -2019,7 +2028,7 @@ func goals_panel():
 	rule(c)
 	var outlook=sim.outlook
 	if outlook.tier>0:
-		label(c,"Earned • "+outlook.TITLES[outlook.tier-1]+"  ·  "+str(outlook.tier)+" district liveries",15,Color(outlook.COLORS[outlook.tier-1]),true)
+		label(c,"Earned • "+outlook.TITLES[outlook.tier-1]+"  ·  "+str(outlook.tier)+(" district livery" if outlook.tier==1 else " district liveries"),15,Color(outlook.COLORS[outlook.tier-1]),true)
 	for n in outlook.LEVELS:
 		if st.pop<n*1000000:
 			resource_line(c,"Next population milestone",sim.fmt(n*1000000))
