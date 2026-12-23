@@ -1,4 +1,4 @@
-# The Race to Feed the World — v0.13.0
+# The Race to Feed the World — v0.14.0
 **Eight billion people. Finite resources. One future.**  
 Infinite Space Technologies
 
@@ -12,9 +12,17 @@ Original playable 3D civilization-management game with eight interconnected fict
 
 ![Agricultural, emergency depot and circular manufacturing models](assets/Resilience_Facilities_Preview.png)
 
-## Play v0.13.0
+## Play v0.14.0
 
-Install standard Godot 4.8 in Applications. From the repository root on Mac, run `bash PLAY_MAC.command --preview-profile` for a separate save slot. See the [controls guide](docs/CONTROLS_V013.md) for camera gestures, construction and trade.
+From the repository root run `bash PLAY_MAC.command --preview-profile` with standard Godot 4.8 installed. The new preview profile keeps v0.13 saves separate. Open **Menu → Living civilization** or press **F8**. See the [v0.14 controls](docs/CONTROLS_V014.md).
+
+The new version adds district reinforcement and land preparation, measured nutrition, scheduled freight in transit, public grants and reserves, research branches, a regional atlas, history charts, election pledges, blueprints, and ten campaigns. The founding world and standard starter support selectable difficulty.
+
+Run `python3 scripts/matrix_v014.py dist/my_run` to test ten independent worlds. Set GODOT_BIN to a Godot 4.8 executable and use a new directory for each run. The full matrix takes hours. The active test data is separate from the archived v0.13 evidence below.
+
+## v0.13 historical baseline
+
+Install standard Godot 4.8 in Applications. The previous release used a separate preview profile. See the [controls guide](docs/CONTROLS_V013.md) for camera gestures, construction and trade.
 
 Choose **Explore v0.13 • day 2,275,580** to play the [additional 1,000-year simulation](docs/TEST_RESULTS_V013.md). The older results below describe v0.12.
 
@@ -27,7 +35,7 @@ bash scripts/package_preview.sh
 bash scripts/endurance_v013.sh
 ```
 
-The packaging script writes a Mac launcher and portable pack under dist/preview-v013. Endurance is a long, optional daily simulation. Its matched checkpoints in dist/endurance_v013 allow the same command to resume. Keep that directory across sessions. The earlier audit only verifies the historical baseline.
+The packaging script writes a Mac launcher and portable pack under dist/preview-v014. Endurance is a long, optional daily simulation. Its matched checkpoints in dist/endurance_v013 allow the same command to resume. Keep that directory across sessions. The earlier audit only verifies the historical baseline.
 
 ## Play on Mac or Windows
 1. Extract the ZIP to a new folder; keep earlier releases and back up your local save.

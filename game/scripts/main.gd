@@ -500,7 +500,7 @@ func refresh_build_detail():
 	var d=sim.catalog[build_id]
 	var level=mini(level_control.get_selected_id(),sim.maximum_scale(build_id))
 	level_control.select(level-1)
-	var facts="[b]%s[/b]  •  [color=#e7c379]$%.0fM[/color]\n%s\n%d days · %s jobs"%[d.name,sim.construction_cost(region,build_id,level,code_factor()),d.desc,int(d.days*sqrt(level)),sim.fmt(d.jobs*level)]
+	var facts="[b]%s[/b]  •  [color=#e7c379]$%.0fM[/color]\n%s\n%d days · %s jobs"%[d.name,sim.construction_cost(region,build_id,level,code_factor()),d.desc,maxi(1,int(d.days*sqrt(level)*(1-.05*sim.outlook.civic.level(9)))),sim.fmt(d.jobs*level)]
 	var materials=[]
 	for g in d.materials: materials.append("%s %st"%[g,sim.fmt(d.materials[g]*level*code_factor())])
 	facts+="\nPower %.1f  ·  Water %.1f  ·  Base demand"%[d.power*level,d.water*level]
@@ -630,6 +630,7 @@ func set_speed(value:int):
 	for i in speed_buttons: speed_buttons[i].set_pressed_no_signal(i==value)
 
 func switch_region(index:int):
+	drag_origin=Vector2i(-1,-1)
 	projects.moving=Vector2i(-1,-1)
 	map.controls.views[region]=map.controls.snapshot(map)
 	map.controls.stop()
@@ -1692,10 +1693,17 @@ func update_tutorial():
 func confirm_new(fresh:bool):
 	var dialog=ConfirmationDialog.new()
 	dialog.title="Start new civilization?"
-	dialog.dialog_text="Unsaved progress will be replaced. Save first if you wish to keep it."
+	var select_mode=OptionButton.new()
+	for mode in ["Standard","Easy","Hard","Expert","Realistic","Sandbox"]:select_mode.add_item(mode)
+	var box=VBoxContainer.new()
+	dialog.add_child(box)
+	var hint=label(box,"Standard • normal markets and hazards.",13,MUTED)
+	select_mode.item_selected.connect(func(i):hint.text=["Standard • normal markets and hazards.","Easy • $1,000M monthly aid.","Hard • extra disasters twice yearly.","Expert • quarterly hazards and 75% market capacity.","Realistic • quarterly hazards and 50% market capacity.","Sandbox • public subsidies, unranked. Material costs apply."][i])
+	box.add_child(select_mode)
+	label(box,"Unsaved progress will be replaced. Save first to keep it.",12,GOLD)
 	detail_window.add_child(dialog)
 	dialog.confirmed.connect(func():
-		set_speed(0);director.running=false;tutorial_step=-1;update_tutorial();sim.reset(fresh);switch_region(0);detail_window.hide();dialog.queue_free())
+		set_speed(0);director.running=false;tutorial_step=-1;update_tutorial();sim.reset(fresh);sim.outlook.civic.state.difficulty=select_mode.get_item_text(select_mode.selected);switch_region(0);detail_window.hide();dialog.queue_free())
 	dialog.canceled.connect(dialog.queue_free)
 	dialog.popup_centered(Vector2i(460,160))
 
@@ -1954,12 +1962,17 @@ func smoke_test():
 	var info=JSON.parse_string(FileAccess.get_file_as_string(diagnostic_path))
 	assert(info.game_version=="0.14.0" and info.regions==8 and info.public_ledger_balanced and not info.has("user"))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(diagnostic_path))
-	for page in ["District","Research","Council","History","Planning"]:
+	for page in ["District","Atlas","Research","Council","History","Planning"]:
 		living_tab=page
 		open_detail("living")
 		await get_tree().process_frame
 		assert(detail_content.get_child_count()>=3)
 		detail_window.hide()
+	var sample_plan=road_plan(Vector2i(1,1),Vector2i(2,1),1.0,true)
+	assert(sample_plan.points.size()==2)
+	assert(batch_quote([[Vector2i.ZERO,"road",1,0],[Vector2i.ZERO,"road",1,0]],Vector2i(1,1),1.0).error!="")
+	for overlay in ["Traffic","Housing","Food","Education","Healthcare","Employment","Flood risk","Soil","Terrain"]:map.update_overlay(overlay)
+	assert(maintenance_quote(false).items.size()<=10)
 	print("V014 living panels OK")
 	print("V013 settings round trip and diagnostic export OK")
 	# Complete the actual in-game onboarding workflow against a fresh starter.
@@ -2254,12 +2267,38 @@ func living_panel():
 	var st=office.state
 	var r=sim.regions[region]
 	subheading(detail_content,"Living civilization",sim.geography[region].name+"   •   Day "+str(sim.day))
-	var nav=row(detail_content)
-	for tab in ["District","Research","Council","History","Planning"]:
+	var nav=row(detail_content,3)
+	button(nav,"↻",populate_detail)
+	for tab in ["District","Atlas","Research","Council","History","Planning"]:
 		button(nav,tab,func():living_tab=tab;populate_detail())
 	var c=detail_scroll()
 	match living_tab:
+		"Atlas":
+			var atlas=preload("res://scripts/region_atlas.gd").new()
+			atlas.world=sim
+			atlas.selected_region=region
+			atlas.chosen.connect(func(i):switch_region(i);populate_detail())
+			var line=row(c)
+			for mode in ["Food","Power","Water","Quality of life"]:
+				var index=["Food","Power","Water","Quality of life"].find(mode)
+				button(line,mode,func():atlas.mode=index;atlas.queue_redraw())
+			c.add_child(atlas)
+			label(c,"Select a region • circles show percentages • arrows show scheduled freight • amber indicates short shipments.",12,MUTED).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+			for area in sim.regions:
+				resource_line(c,sim.geography[area.id].name,sim.fmt(area.pop)+" residents","Net moves "+sim.fmt(area.get("relocation",{}).get("last_in",0)-area.get("relocation",{}).get("last_out",0)))
 		"District":
+			resource_line(c,"Rules",st.difficulty)
+			if r.stats.has("calories"):
+				resource_line(c,"Daily diet • modeled per resident","%.0f kcal  /  %.1f g protein"%[r.stats.calories,r.stats.protein_g])
+				metric(c,"Least supplied food group",r.stats.diet_balance)
+			resource_line(c,"Global food imports • since update",sim.fmt(st.total_imports)+" t")
+			resource_line(c,"Finished domestic food output",sim.fmt(st.production)+" t")
+			label(c,"Imports include raw ingredients. Processing can also contribute to finished output.",12,MUTED).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+			button(c,"Prepare coastal or mountain land • $2,500M",func():
+				var result=office.acquire(sim,region)
+				if result.begins_with("Prepared"):switch_region(region)
+				set_toast(result)
+				populate_detail()).disabled=sim.cash<2500
 			resource_line(c,"Quality of life","%.1f%%"%(100*office.quality(r)))
 			resource_line(c,"Available parcels",str(sim.legal_parcels[region].size()-r.tiles.size()))
 			resource_line(c,"Additional upgrade levels","%d / 3"%r.get("density",0))
@@ -2283,7 +2322,8 @@ func living_panel():
 					var topic=office.PROJECTS[i].split("|")[n]
 					var active=st.focus==i
 					button(c,("Pause • " if active else "Study • ")+topic+"   %d / %d"%[st.progress if active else 0,365*(n+1)],func():
-						if st.focus!=i:st.progress=0
+						if st.get("previous_focus",-1)!=i:st.progress=0
+						st.previous_focus=i
 						st.focus=-1 if active else i
 						populate_detail())
 		"Council":
@@ -2299,6 +2339,11 @@ func living_panel():
 				button(choices,pledge.capitalize() if pledge!="" else "No pledge",func():st.pledge=pledge;populate_detail(),true).button_pressed=st.pledge==pledge
 			for entry in st.results.slice(-5):
 				resource_line(c,"Day %d • %s"%[entry[0],entry[1]],"Kept" if entry[2] else "Missed")
+			button(c,"Wealth-adjusted regional tax • "+("on" if st.progressive else "off"),func():st.progressive=not st.progressive;populate_detail())
+			resource_line(c,"Emergency reserve",sim.fmt(st.reserve)+"M")
+			var actions=row(c)
+			for operation in ["grant","reserve","release"]:
+				button(actions,operation.capitalize()+" $1,000M",func():set_toast(office.fund(sim,region,operation));populate_detail())
 			resource_line(c,"Debt",sim.fmt(sim.debt)+"M")
 			button(c,"Issue municipal bonds • $1,000M",func():sim.borrow(1000);populate_detail())
 			button(c,"Repay up to $1,000M",func():sim.repay(1000);populate_detail()).disabled=sim.cash<=0 or sim.debt<=0
@@ -2317,7 +2362,15 @@ func living_panel():
 			resource_line(c,"Food coverage below target",str(st.food_days)+" days")
 			resource_line(c,"Partial or missed shipments",str(st.delayed))
 			resource_line(c,"Spoilage in transit",sim.fmt(st.spoiled)+" t")
+			for entry in st.events.slice(-20):
+				resource_line(c,"Day "+str(entry[0]),entry[1])
+			for event in sim.log_entries.slice(0,10):
+				label(c,"Day %d  •  %s"%[event.day,event.text],12,MUTED).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 		"Planning":
+			label(c,"Review up to ten affordable projects. Repair candidates are below 90% condition.",12,MUTED).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+			var actions=row(c)
+			button(actions,"Review repairs",func():maintenance_dialog(false)).disabled=director.running
+			button(actions,"Review upgrades",func():maintenance_dialog(true)).disabled=director.running
 			resource_line(c,"Director • blocked decisions",str(director.blocked))
 			for reason in director.reasons:
 				resource_line(c,reason,str(director.reasons[reason]))
@@ -2329,6 +2382,7 @@ var drag_origin=Vector2i(-1,-1)
 var blueprint=[]
 
 func map_input(event):
+	if event is InputEventMouseButton and event.pressed and event.double_click:drag_origin=Vector2i(-1,-1)
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			drag_origin=Vector2i(-1,-1)
@@ -2415,4 +2469,55 @@ func confirm_batch(batch:Array,origin:Vector2i):
 		set_toast("Queued %d of %d sites."%[order.items.size(),batch.size()]))
 	dialog.canceled.connect(dialog.queue_free)
 	root.add_child(dialog)
+	dialog.popup_centered()
+
+func maintenance_quote(upgrading:bool)->Dictionary:
+	var r=sim.regions[region]
+	var q={"cost":0.0,"items":[],"materials":{}}
+	for k in r.tiles:
+		var t=r.tiles[k]
+		if t.remaining>0 or t.get("renewal_days",0)>0:continue
+		var d=sim.catalog[t.id]
+		if upgrading:
+			if t.level>=sim.density_limit(region,t.id) or t.id in ["road","park"]:continue
+			var ready=true
+			for g in d.materials:
+				if q.materials.get(g,0.0)+.85*d.materials[g]>r.inventory[g]:ready=false
+			if not ready or sim.cash<q.cost+.88*d.cost:continue
+			q.cost+=.88*d.cost
+			for g in d.materials:q.materials[g]=q.materials.get(g,0.0)+.85*d.materials[g]
+		else:
+			var price=d.cost*t.level*(1-t.condition)*.35
+			if t.condition>=.9 or sim.cash<q.cost+price:continue
+			q.cost+=price
+		q.items.append([k,t.id,t.level,t.condition])
+		if q.items.size()==10:break
+	return q
+
+func maintenance_dialog(upgrading:bool):
+	if director.running:return
+	set_speed(0)
+	var i=region
+	var plan=maintenance_quote(upgrading)
+	var dialog=ConfirmationDialog.new()
+	dialog.title="Regional "+("upgrades" if upgrading else "repairs")
+	var lines=PackedStringArray(["%d eligible sites   •   $%.2fM"%( [plan.items.size(),plan.cost] )])
+	for item in plan.items:lines.append(sim.catalog[item[1]].name+"   "+item[0])
+	for g in plan.materials:lines.append(g.capitalize()+"   "+sim.fmt(plan.materials[g])+" t")
+	dialog.dialog_text="\n".join(lines)
+	dialog.get_ok_button().disabled=plan.items.is_empty()
+	dialog.confirmed.connect(func():
+		dialog.queue_free()
+		if i!=region or director.running or plan!=maintenance_quote(upgrading):return
+		bulk_update=true
+		var count=0
+		for item in plan.items:
+			var result=sim.upgrade(i,sim.coords(item[0])) if upgrading else sim.repair(i,sim.coords(item[0]))
+			if result.begins_with("Expansion") or result.begins_with("Condition"):count+=1
+		bulk_update=false
+		update_all(true)
+		set_toast("%d projects approved."%count)
+		populate_detail())
+	dialog.canceled.connect(dialog.queue_free)
+	detail_window.add_child(dialog)
 	dialog.popup_centered()
