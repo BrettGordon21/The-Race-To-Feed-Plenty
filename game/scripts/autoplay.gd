@@ -14,6 +14,9 @@ var repairs=0
 var upgrades=0
 var import_orders=0
 var blocked=0
+var reasons={}
+var built_by_type={}
+var planning_region=0
 var failures:Array=[]
 var samples:Array=[]
 var actions:Array=[]
@@ -80,6 +83,7 @@ func start(fresh:bool,duration:int,until_victory:bool=false):
 	start_day=sim.day
 	end_day=sim.day+duration
 	running=true
+	reasons.clear();built_by_type.clear()
 	planned=0;scheduled_mature_visits=0;urgent_visits=0;attempted=0;constructed=0;repairs=0;upgrades=0;import_orders=0;blocked=0
 	failures.clear();samples.clear();actions.clear();issues.clear()
 	max_population=sim.stats.pop
@@ -138,6 +142,8 @@ func record(message:String):
 
 func fail(message:String):
 	blocked+=1
+	var reason=str(planning_region)+" / "+message
+	reasons[reason]=int(reasons.get(reason,0))+1
 	failures.push_front("Day %d: %s"%[sim.day,message])
 	if failures.size()>100:failures.pop_back()
 
@@ -145,10 +151,23 @@ func try_build(i:int,id:String)->bool:
 	var r=sim.regions[i]
 	var d=sim.catalog[id]
 	if not sim.technology_ready(id):return false
+	planning_region=i
 	var maximum=sim.maximum_scale(id)
 	var scale=maximum if r.pop>=10000000 else (2 if r.pop>=1000000 else 1)
 	if id in ["road","park"]:scale=1
 	var code=1.12
+	if r.tiles.size()>=sim.legal_parcels[i].size() and id not in ["road","park"]:
+		maximum=sim.density_limit(i,id)
+		if r.get("density",0)<3 and sim.cash>20000 and sim.day>=r.get("next_zone",0):
+			var existing=false
+			for site in r.tiles.values():
+				if site.id==id and site.level>=maximum and site.remaining==0:
+					existing=true
+					break
+			if existing:
+				record(sim.zone(i))
+				r.next_zone=sim.day+365
+				maximum=sim.density_limit(i,id)
 	# Expand existing districts first when land becomes scarce; retain prior capacity while work proceeds.
 	if r.tiles.size()>135 or (r.pop>10000000 and id in ["desal","water_link","water_reuse","nuclear","substation","freight"]):
 		for k in r.tiles:
@@ -169,7 +188,15 @@ func try_build(i:int,id:String)->bool:
 				break
 	if d.get("sea_only",false) and sim.geography[i].coastal<.6:return false
 	var p=choose_position(i,id)
-	if p.x<0:fail("No buildable parcel for "+d.name);r.protected.clear();return false
+	if p.x<0 and not d.get("shore",false):
+		for entry in sim.legal_parcels[i]:
+			if not r.tiles.has(entry[0]):
+				p=entry[1]
+				break
+	if p.x<0:
+		r.protected.clear()
+		fail("No buildable parcel for "+d.name)
+		return false
 	var cost=sim.construction_cost(i,id,scale,code)
 	if sim.cash<cost+50:
 		sim.borrow(cost+1000-sim.cash)
@@ -192,6 +219,7 @@ func try_build(i:int,id:String)->bool:
 	var result=sim.build(i,p,id,scale,code)
 	if result.begins_with("Construction queued"):
 		constructed+=1
+		built_by_type[id]=int(built_by_type.get(id,0))+1
 		r.protected.clear()
 		record(sim.geography[i].name+" • "+d.name+" queued")
 		return true
@@ -506,7 +534,7 @@ func coverage()->Dictionary:
 	return {"built_types":types,"unexercised_types":missing,"total_possible":sim.catalog.size()}
 
 func report()->Dictionary:
-	return {"routine_planning_visits":scheduled_mature_visits,"urgent_planning_visits":urgent_visits,"fiscal":sim.fiscal_snapshot,"company_tax_collected":sim.company_tax_collected,"passenger_network":sim.transport_snapshot,"demographics":sim.regions.map(func(r):return {"region":r.id,"cohorts":r.cohorts,"pension_coverage":r.pension_coverage,"university_access":r.university_access,"prevention_coverage":r.prevention_coverage,"graduates":r.graduates}),"election_history":sim.election_history,"pension_cost_m":sim.pension_cost_m,"university_cost_m":sim.university_cost_m,"prevention_cost_m":sim.prevention_cost_m,"cumulative_graduates":sim.cumulative_graduates,"regional_minimum_daily_coverage":regional_min,"regional_minimum_days":regional_min_day,"minimum_population":min_population,"maximum_poverty":max_poverty,"maximum_market_poverty":max_market_poverty,"household_support_cost_m":sim.household_support_cost_m,"support_eligible_person_days":sim.support_eligible_person_days,"threshold_failure_days":threshold_fail_days,"strategy":strategy,"initial_population":test_start_pop,"retrofits":retrofits,"research":sim.research,"waste_shipped":sim.waste_shipped,"shifted_peak_mwh":sim.shifted_peak_mwh,"demand_response_cost_m":sim.demand_response_cost_m,"food_buffer_purchased":sim.buffer_food_purchased,"food_buffer_cost_m":sim.buffer_food_cost_m,"renewal_orders":sim.renewal_orders,"renewal_completed":sim.renewal_completed,"renewal_mass":sim.renewal_mass,"renewal_recovered":sim.renewal_recovered,"renewal_residue":sim.renewal_residue,"external_soil":sim.external_soil,"external_food_capacity":sim.external_food_capacity,"external_food_investment":sim.external_food_investment,"ecology_cost_m":sim.ecology_cost_m,"mineral_fill_used":sim.mineral_fill_used,"hazardous_stored":sim.hazardous_stored,"waste_prevention":sim.waste_prevention,"recovered_mass":sim.recovered_mass,"extended_goal_days":sim.extended_goal_days,"longest_extended":sim.longest_extended,"min_after_target":min_after_target,"worst_waste":worst_waste,"sustainability":sim.sustainability(),"economy":sim.economy_snapshot,"coverage":coverage(),"start_day":start_day,"end_day":sim.day,"target_day":end_day,"running":running,"initial_sites":initial_sites,"constructed":constructed,"attempted":attempted,"blocked":blocked,"repair_orders":repairs,"upgrade_orders":upgrades,"import_orders":import_orders,"peak_population":max_population,"min_food":min_food,"min_water":min_water,"min_power":min_power,"first_target_day":first_target,"maximum_sustainable_goal_days":maximum_goal_days,"external_imports":sim.market_used,"remaining_external_reserves":sim.market_reserves,"last_utility_flows":sim.utility_flow,"hazards":sim.hazard_count,"fuel_used":sim.fuel_used,"cargo_routes":sim.cargo_routes,"last_streak_interruption":sim.interruption,"victory":sim.longest_goal_days>=36500,"invariant_issues":issues,"samples":samples,"recent_constraints":failures,"recent_actions":actions}
+	return {"blocked_reasons":reasons,"built_by_type":built_by_type,"routine_planning_visits":scheduled_mature_visits,"urgent_planning_visits":urgent_visits,"fiscal":sim.fiscal_snapshot,"company_tax_collected":sim.company_tax_collected,"passenger_network":sim.transport_snapshot,"demographics":sim.regions.map(func(r):return {"region":r.id,"cohorts":r.cohorts,"pension_coverage":r.pension_coverage,"university_access":r.university_access,"prevention_coverage":r.prevention_coverage,"graduates":r.graduates}),"election_history":sim.election_history,"pension_cost_m":sim.pension_cost_m,"university_cost_m":sim.university_cost_m,"prevention_cost_m":sim.prevention_cost_m,"cumulative_graduates":sim.cumulative_graduates,"regional_minimum_daily_coverage":regional_min,"regional_minimum_days":regional_min_day,"minimum_population":min_population,"maximum_poverty":max_poverty,"maximum_market_poverty":max_market_poverty,"household_support_cost_m":sim.household_support_cost_m,"support_eligible_person_days":sim.support_eligible_person_days,"threshold_failure_days":threshold_fail_days,"strategy":strategy,"initial_population":test_start_pop,"retrofits":retrofits,"research":sim.research,"waste_shipped":sim.waste_shipped,"shifted_peak_mwh":sim.shifted_peak_mwh,"demand_response_cost_m":sim.demand_response_cost_m,"food_buffer_purchased":sim.buffer_food_purchased,"food_buffer_cost_m":sim.buffer_food_cost_m,"renewal_orders":sim.renewal_orders,"renewal_completed":sim.renewal_completed,"renewal_mass":sim.renewal_mass,"renewal_recovered":sim.renewal_recovered,"renewal_residue":sim.renewal_residue,"external_soil":sim.external_soil,"external_food_capacity":sim.external_food_capacity,"external_food_investment":sim.external_food_investment,"ecology_cost_m":sim.ecology_cost_m,"mineral_fill_used":sim.mineral_fill_used,"hazardous_stored":sim.hazardous_stored,"waste_prevention":sim.waste_prevention,"recovered_mass":sim.recovered_mass,"extended_goal_days":sim.extended_goal_days,"longest_extended":sim.longest_extended,"min_after_target":min_after_target,"worst_waste":worst_waste,"sustainability":sim.sustainability(),"economy":sim.economy_snapshot,"coverage":coverage(),"start_day":start_day,"end_day":sim.day,"target_day":end_day,"running":running,"initial_sites":initial_sites,"constructed":constructed,"attempted":attempted,"blocked":blocked,"repair_orders":repairs,"upgrade_orders":upgrades,"import_orders":import_orders,"peak_population":max_population,"min_food":min_food,"min_water":min_water,"min_power":min_power,"first_target_day":first_target,"maximum_sustainable_goal_days":maximum_goal_days,"external_imports":sim.market_used,"remaining_external_reserves":sim.market_reserves,"last_utility_flows":sim.utility_flow,"hazards":sim.hazard_count,"fuel_used":sim.fuel_used,"cargo_routes":sim.cargo_routes,"last_streak_interruption":sim.interruption,"victory":sim.longest_goal_days>=36500,"invariant_issues":issues,"samples":samples,"recent_constraints":failures,"recent_actions":actions}
 
 func write_report()->String:
 	var f=FileAccess.open(report_path,FileAccess.WRITE)

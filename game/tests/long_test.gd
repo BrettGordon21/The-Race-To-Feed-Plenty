@@ -51,6 +51,11 @@ func _initialize():
 	var director=AutoDirector.new(sim)
 	director.strategy=OS.get_environment("AUTOPLAY_STRATEGY") if not OS.get_environment("AUTOPLAY_STRATEGY").is_empty() else "Balanced"
 	director.start(source.is_empty(),duration)
+	var mode=OS.get_environment("V014_STRESS")
+	if mode!="":
+		sim.outlook.civic.state.stress=mode
+		if mode=="growth":sim.outlook.civic.state.target=10000000000.0
+		print("CONDITION ",mode)
 	if OS.get_environment("AUTOPLAY_ELECTIONS")=="1":sim.elections_enabled=true
 	var start=sim.day
 	print("ACTUAL ENGINE START day=",start," target=",start+duration," daily steps=",duration)

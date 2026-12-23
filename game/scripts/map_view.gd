@@ -585,6 +585,9 @@ func road_parcel(r:Dictionary,p:Vector2i)->Node3D:
 			if quality>0:AssetFoundry.tree(node,x,z,.54,Color("578258"))
 	return node
 
+func construction_stage(t:Dictionary)->int:
+	return clampi(int(6*(1.0-float(t.remaining)/maxf(1,t.duration))),0,5)
+
 func refresh_sites():
 	var r=sim.regions[region]
 	var reset_context=rendered_region!=region or rendered_quality!=quality
@@ -597,6 +600,7 @@ func refresh_sites():
 		var t=r.tiles[k]
 		var ready=t.remaining<=0 or t.get("upgrade_pending",false)
 		var site_sig="%s:%d:%s:%s:%s:%s"%[t.id,t.level,str(t.remaining>0),str(t.get("upgrade_pending",false)),str(int(t.get("renewal_days",0))>0),str(t.condition<.55)]
+		if t.remaining>0:site_sig+=":"+str(construction_stage(t))
 		if t.id=="road" and ready:
 			# Road geometry changes when a neighbor commissions or is demolished.
 			for nk in sim.neighbor_keys.get(k,[]):
@@ -645,6 +649,20 @@ func refresh_sites():
 			node=Models.instance(t.id)
 		elif quality==0:node=AssetFoundry.low_detail_site(visual,serial,int(t.level),construction,float(t.condition))
 		else:node=AssetFoundry.site(visual,serial,int(t.level),construction,float(t.condition))
+		if construction:
+			var stage=construction_stage(t)
+			node.scale.y=.18+.16*stage
+			for floor_index in range(stage):
+				AssetFoundry.box(node,Vector3(1.22,.05,1.22),Vector3(0,.13+floor_index*.18,0),Color("bdc4c4"))
+			if stage>=3:
+				AssetFoundry.box(node,Vector3(1.21,.47,.07),Vector3(0,.38,.59),Color("bc8665"))
+		elif quality>0 and d.category in ["Housing","Manufacturing","Services"]:
+			var trim=Color(["446371","cc7547","527f72","f4cb79","884352","397899","73679a"][serial%7])
+			var width=.24+.05*(serial%4)
+			AssetFoundry.box(node,Vector3(width,.045,.21),Vector3(.0,.24,.79),trim)
+			for side in [-1,1]:
+				AssetFoundry.box(node,Vector3(.025,.19,.025),Vector3(side*width*.45,.145,.86),trim)
+			if t.level>3:AssetFoundry.box(node,Vector3(.16,.3,.14),Vector3(.76,.19,.72),Color("667d83"))
 		node.position=map_position(p)+Vector3(0,.035,0)
 		# Retaining platform meets the lowest nearby terrain so slabs never appear suspended.
 		var lowest=node.position.y

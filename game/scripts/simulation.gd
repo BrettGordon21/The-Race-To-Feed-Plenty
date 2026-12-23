@@ -154,6 +154,9 @@ func market_take(g:String,amount:float)->float:
 	if market_day!=day:
 		market_day=day
 		market_left=market_config.daily.duplicate()
+		for good in market_left:
+			if outlook.civic.state.stress=="trade":market_left[good]*=.1
+			if outlook.civic.state.stress=="food" and good in FOOD_MARKET:market_left[good]*=.1
 		var harvest=(.98+.01*(1+sin(day*TAU/365.0)))*(.75+.25*external_soil)
 		for food in FOOD_MARKET:market_left[food]*=harvest*external_food_capacity
 		if scenario_until>day and scenario_data.has("market"):
@@ -468,11 +471,13 @@ func recharge_water(r:Dictionary,geo:Dictionary):
 	var rain=.88+.12*sin(day*TAU/365.0+float(r.id))
 	if r.hazard=="Drought":rain*=.25
 	var recharge=float(geo.reserves.freshwater)*.00023*rain
+	if outlook.civic.state.stress=="water":recharge*=.05
 	r.reserves.freshwater=minf(float(r.surface_capacity),float(r.reserves.freshwater)+recharge*.65)
 	r.aquifer=minf(float(r.aquifer_capacity),float(r.aquifer)+recharge*.35)
 
 func withdraw_freshwater(r:Dictionary,requested:float,aquifer_only:bool=false,protect:bool=false)->float:
 	var n=maxf(0,requested)
+	if outlook.civic.state.stress=="water":n*=.25
 	var surface=0.0 if aquifer_only else minf(n,float(r.reserves.freshwater))
 	r.reserves.freshwater-=surface
 	var accessible=maxf(0,float(r.aquifer)-(float(r.aquifer_capacity)*.15 if protect else 0.0))
@@ -574,6 +579,18 @@ func notice(message: String):
 func get_tile(i:int,p:Vector2i)->Dictionary:
 	return regions[i].tiles.get(key(p),{})
 
+func density_limit(i:int,id:String)->int:
+	return maximum_scale(id)+(0 if id in ["road","park"] else int(regions[i].get("density",0)))
+
+func zone(i:int)->String:
+	var r=regions[i]
+	if r.get("density",0)>=3:return "Regional density limit reached."
+	if cash<5000:return "Insufficient funds for foundations."
+	post("Construction assets","Cash",5000,"District reinforcement "+geography[i].name)
+	r.density=int(r.get("density",0))+1
+	changed.emit()
+	return "Reinforced district. One additional upgrade level unlocked."
+
 func maximum_scale(id:String)->int:
 	var d=catalog[id]
 	if id=="emergency_depot":return 10
@@ -616,9 +633,10 @@ func build(i:int,p:Vector2i,id:String,level:int=1,code:float=1.0,orientation:int
 	var cost=construction_cost(i,id,level,code)
 	for g in d.materials: r.inventory[g] = maxf(0,float(r.inventory[g])-float(d.materials[g])*level*code)
 	post("Construction assets","Cash",cost,"%s — %s"%[geography[i].name,d.name])
-	var nd = tile(id,maxi(1,int(d.days*sqrt(level))),level)
+	var nd = tile(id,maxi(1,int(d.days*sqrt(level)*(1-.05*outlook.civic.level(9)))),level)
 	nd.code = clampf(float(d.get("code",.78))*code,.42,1.0)
 	nd.component_day=day
+	nd.build_code=code
 	if orientation!=0 and id!="road":nd.orientation=posmod(orientation,4)
 	r.tiles[key(p)] = nd
 	if cache.size()==8:cache[i]=null
@@ -629,7 +647,7 @@ func build(i:int,p:Vector2i,id:String,level:int=1,code:float=1.0,orientation:int
 func upgrade(i:int,p:Vector2i)->String:
 	var t = get_tile(i,p)
 	if t.is_empty() or t.remaining>0: return "Select an operational site."
-	if t.level>=maximum_scale(t.id): return "Maximum cluster scale reached."
+	if t.level>=density_limit(i,t.id): return "Maximum cluster scale reached."
 	var d = catalog[t.id]
 	var cost = float(d.cost)*.88
 	if cash<cost: return "Insufficient capital."
@@ -1100,6 +1118,12 @@ func simulate_day():
 	in_daily_tick=true
 	day+=1
 	scenario_tick()
+	var stress=outlook.civic.state.stress
+	if stress=="hazards" and day%30==0:disaster(int(day/30)%8,"random")
+	if stress=="depression":
+		for economy_region in regions:economy_region.private.credit=minf(economy_region.private.credit,.5)
+	if stress=="containment" and day%365==0 and outlook.civic.state.repository-outlook.civic.state.sealed<10000000:outlook.civic.commission(self)
+	if outlook.civic.state.target>0:migration_target=outlook.civic.state.target
 	research_tick()
 	climate=minf(1.0,float(day)/73000.0)
 	if cache.size()!=8:cache.resize(8)
@@ -1146,7 +1170,7 @@ func simulate_day():
 				elif t.get("upgrade_pending",false):t.level+=1;t.upgrade_pending=false
 				refresh=true
 		if refresh:rebuild_cache(r,day%7==1)
-		r.trade_left=cache[r.id].freight
+		r.trade_left=cache[r.id].freight*(1+.05*outlook.civic.level(5))
 		# Reserve just the unstocked household food requirement, not extra food or market purchases.
 		r.food_freight_reserve=0.0
 		for g in RESERVE_RATES:
@@ -1174,7 +1198,8 @@ func simulate_day():
 		for t in c.generators:
 			var d:Dictionary=t.definition
 			var level=t.effective
-			var cf=float(d.capacity_factor)
+			var cf=float(d.capacity_factor)*(1+.02*outlook.civic.level(2))
+			if outlook.civic.state.stress=="renewable" and d.id not in ["hydro","geothermal","deep_geothermal","hybrid_renewables","solar","wind"]:continue
 			if d.asset in ["solar","wind","hybrid"]:cf*=.75+geography[r.id].renewable*.35+.12*sin(day*.13+r.id)+(.06*season if d.asset=="solar" else -.04*season)
 			if d.id=="hydro" and r.hazard=="Drought":cf*=.45
 			if d.id=="deep_geothermal":cf*=.85+.15*float(geography[r.id].renewable)
@@ -1285,12 +1310,13 @@ func simulate_day():
 		update_economy(false)
 		last_turnout=clampf(.50+.30*policy_approval,.30,.85)
 		elections_held+=1
-		var won=policy_approval>=.50
+		var won=policy_approval+outlook.civic.mandate(self)>=.50
 		if won:elections_won+=1;notice("Election: public mandate renewed.")
 		else:notice("Election: confidence lost. Review public services and policy.")
 		election_history.append({"day":day,"approval":policy_approval,"turnout":last_turnout,"mandate":won})
 		if election_history.size()>256:election_history.pop_front()
 	recompute_global()
+	outlook.civic.tick(self)
 	outlook.observe(self)
 	if stats.pop>=TARGET and stats.food>=.999 and stats.water>=.999 and stats.power>=.999 and stats.poverty<.03:
 		goal_days+=1
@@ -1342,7 +1368,7 @@ func sim_region(r:Dictionary,v:Dictionary):
 	var labor=clampf((pop*workforce_fraction(r)*float(r.skills)+40000)/maxf(1,s.jobs),.05,1)
 	var water_supply=v.water_supply
 	var sewage=v.sewage
-	var water_need=pop*.15
+	var water_need=pop*.15*(1-.02*outlook.civic.level(3))
 	var highrise=minf(pop,c.highrise*pop/maxf(1,float(s.housing)))
 	var pressure_factor=clampf((float(cap.pressure)*power+maxf(0,pop-highrise))/maxf(1,pop),.0,1)
 	var drinking=consume(r,"water",water_need*pressure_factor)
@@ -1368,7 +1394,9 @@ func sim_region(r:Dictionary,v:Dictionary):
 		var factor=float(t.level)*t.condition*weather*labor
 		if meta.uses_power: factor*=power
 		# Process water is part of the shared input ratio below; do not derate or debit it twice.
+		if meta.manufacturing:factor*=1+.02*outlook.civic.level(4)
 		if meta.fertile:
+			factor*=1+.03*outlook.civic.level(0)+.01*outlook.civic.level(11)
 			factor*=float(geo.fertility)*float(r.soil)*(.65+.35*float(r.soil_organic))*(1.0+.08*float(r.get("season",0))-.04*climate)
 			if r.hazard=="Drought": factor*=.42
 		var service_factor=factor
@@ -1484,7 +1512,7 @@ func sim_region(r:Dictionary,v:Dictionary):
 	var farm_jobs=float(c.nonprocess_jobs)*power*labor*service_water_ratio
 	var service_jobs=pop*.22*clampf(power*water*food,.05,1)*float(r.private.credit)
 	var employment=clampf((total_actual_jobs+farm_jobs+service_jobs)/maxf(1,pop*workforce_fraction(r)*(.48/.52)),0,1)*float(r.macro.get("hiring",1))
-	var health=clampf(actual_health/maxf(1,pop),0,1)
+	var health=clampf(actual_health*(1+.02*outlook.civic.level(7))/maxf(1,pop),0,1)
 	var education=clampf(actual_education/maxf(1,pop),0,1)
 	# Freight tonnage is never counted as passenger trips. District access is an approximate
 	# distance model; the detailed route/queue diagnostic is available in the mobility panel.

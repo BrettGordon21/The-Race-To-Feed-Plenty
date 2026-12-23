@@ -233,7 +233,7 @@ func create_ui():
 	var titlebar=row(layout,12)
 	var names=column(titlebar,1)
 	label(names,"THE RACE TO FEED THE WORLD",24,TEXT,true)
-	label(names,"INFINITE SPACE TECHNOLOGIES   /   v0.13.0",10,ACCENT,true)
+	label(names,"INFINITE SPACE TECHNOLOGIES   /   v0.14.0",10,ACCENT,true)
 	spacer(titlebar)
 	time_label=label(titlebar,"DAY 001",15,GOLD,true)
 	for kv in [[0,"Pause"],[1,"1×"],[4,"4×"],[20,"20×"]]:
@@ -748,13 +748,20 @@ func _input(event:InputEvent):
 			KEY_S:
 				if not event.echo:set_toast(PlayerSave.write(sim))
 			KEY_Z:
-				if not event.echo:undo_build()
+				if event.shift_pressed and not event.echo and not director.running:set_toast(projects.redo(sim,region))
+				elif not event.echo:undo_build()
+			KEY_F:search.grab_focus();search.select_all()
 			KEY_O:
 				if not event.echo:open_detail("menu")
 			_:
-				if event.keycode<KEY_4 or event.keycode>KEY_9:return
+				if event.keycode<KEY_1 or event.keycode>KEY_9:return
 				map.controls.bookmarks[event.keycode]=[region,map.controls.snapshot(map)]
 				set_toast("Saved view "+event.as_text_keycode())
+	elif event.alt_pressed and event.keycode>=KEY_1 and event.keycode<=KEY_9:
+		var mark=map.controls.bookmarks.get(event.keycode)
+		if mark!=null:
+			switch_region(mark[0])
+			map.controls.restore(map,mark[1])
 	elif event.alt_pressed:return
 	elif event.keycode>=KEY_4 and event.keycode<=KEY_9:
 		var saved=map.controls.bookmarks.get(event.keycode)
@@ -1562,7 +1569,7 @@ WASD / arrows or swipe to pan • Pinch or wheel to zoom • Q/E rotate • Shif
 		set_toast("New mission started."))
 
 func menu_panel():
-	subheading(detail_content,"THE RACE TO FEED THE WORLD","Eight billion people. Finite resources. One future.  •  v0.13.0")
+	subheading(detail_content,"THE RACE TO FEED THE WORLD","Eight billion people. Finite resources. One future.  •  v0.14.0")
 	label(detail_content,"CHOOSE YOUR MISSION",12,GOLD,true)
 	var menu_items=detail_scroll()
 	button(menu_items,"Continue current world",func():detail_window.hide())
@@ -1913,7 +1920,7 @@ func smoke_test():
 	diagnostic_path="user://v012_smoke_diagnostics.json"
 	assert(export_diagnostics().begins_with("Diagnostics saved"))
 	var info=JSON.parse_string(FileAccess.get_file_as_string(diagnostic_path))
-	assert(info.game_version=="0.13.0" and info.regions==8 and info.public_ledger_balanced and not info.has("user"))
+	assert(info.game_version=="0.14.0" and info.regions==8 and info.public_ledger_balanced and not info.has("user"))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(diagnostic_path))
 	print("V013 settings round trip and diagnostic export OK")
 	# Complete the actual in-game onboarding workflow against a fresh starter.
@@ -2069,7 +2076,7 @@ func goals_panel():
 func confirm_upgrade():
 	if selected.x<0:return
 	var tile=sim.get_tile(region,selected)
-	if tile.is_empty() or tile.remaining>0 or tile.level>=sim.maximum_scale(tile.id):
+	if tile.is_empty() or tile.remaining>0 or tile.level>=sim.density_limit(region,tile.id):
 		set_toast("Select an operational building below maximum scale.")
 		return
 	var d=sim.catalog[tile.id]

@@ -8,8 +8,12 @@ var tier=0
 var samples=[]
 var contracts=[]
 var deliveries=[]
+var transit=[]
+var civic=preload("res://scripts/civilization.gd").new()
 
 func restore(data:Dictionary,population:float):
+	transit=data.get("transit",[])
+	civic.state.merge(data.get("civic",{}),true)
 	tier=clampi(int(data.get("tier",0)),0,LEVELS.size())
 	samples=data.get("samples",[]).slice(-31)
 	contracts=data.get("contracts",[])
@@ -17,7 +21,7 @@ func restore(data:Dictionary,population:float):
 	unlock(population)
 
 func snapshot()->Dictionary:
-	return {"tier":tier,"samples":samples,"contracts":contracts,"deliveries":deliveries}
+	return {"transit":transit,"civic":civic.state,"tier":tier,"samples":samples,"contracts":contracts,"deliveries":deliveries}
 
 func unlock(population:float)->bool:
 	var previous=tier
@@ -46,28 +50,41 @@ func forecast(key:String,index:int=-1)->Dictionary:
 	return {"span":span,"daily":change,"projected":current+30*change,
 		"empty_in":ceilf(current/-change) if change<0 and current>0 else -1.0}
 
-func schedule(sim,src:int,dst:int,good:String,tonnes:float)->String:
+func schedule(sim,src:int,dst:int,good:String,tonnes:float,timed:bool=false)->String:
 	if src==dst or src<0 or dst<0 or maxi(src,dst)>=sim.regions.size():return "Choose distinct regions."
 	if good=="water" or not good in sim.GOODS or not is_finite(tonnes) or tonnes<=0:return "Invalid freight order."
 	for order in contracts:
 		if order.src==src and order.dst==dst and order.good==good:return "This route already exists. Cancel it to change the quantity."
 	if contracts.size()>=24:return "Maximum 24 scheduled routes."
-	contracts.append({"src":src,"dst":dst,"good":good,"requested":tonnes,"delivered":0.0,"total":0.0})
+	contracts.append({"timed":timed,"src":src,"dst":dst,"good":good,"requested":tonnes,"delivered":0.0,"total":0.0})
 	return "Scheduled daily shipments from tomorrow."
 
 func dispatch(sim):
 	deliveries.clear()
+	for load_item in transit.duplicate():
+		if load_item.due>sim.day:continue
+		var stock=sim.regions[load_item.dst].inventory
+		var loss=load_item.tonnes*.01*(load_item.due-load_item.day)*(1-.1*civic.level(1)) if load_item.good in ["produce","protein"] else 0.0
+		stock[load_item.good]+=load_item.tonnes-loss
+		stock.biowaste+=loss
+		civic.state.spoiled+=loss
+		transit.erase(load_item)
 	for order in contracts:
 		var r=sim.regions[order.src]
 		var old=r.inventory[order.good]
 		# Household use and strategic stocks take priority over new daily orders.
-		var floor_stock=maxf(float(r.get("protected",{}).get(order.good,0)),float(r.pop)*float(sim.RESERVE_RATES.get(order.good,0))*2)
+		var floor_stock=maxf(float(r.get("protected",{}).get(order.good,0)),float(r.pop)*float(sim.RESERVE_RATES.get(order.good,0))*(.35 if order.good in ["produce","protein"] else 2))
 		var quantity=minf(order.requested,maxf(0,old-floor_stock))
 		order.delivered=0.0
 		if quantity>0:
 			sim.transfer(order.src,order.dst,order.good,quantity)
 			order.delivered=old-r.inventory[order.good]
 			order.total+=order.delivered
+		if order.delivered<order.requested:civic.state.delayed+=1
+		if order.delivered>0 and order.get("timed",false):
+			sim.regions[order.dst].inventory[order.good]-=order.delivered
+			var days=maxi(1,sim.network.route(order.src,order.dst).size()-1)
+			transit.append({"day":sim.day,"due":sim.day+days,"src":order.src,"dst":order.dst,"good":order.good,"tonnes":order.delivered})
 		if order.delivered>0:
 			deliveries.append({"src":order.src,"dst":order.dst,"good":order.good,"tonnes":order.delivered,"day":sim.day})
 
