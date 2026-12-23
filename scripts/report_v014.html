@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4,000 years • The Race to Feed the World</title>
+<style>
+*{box-sizing:border-box}body{background:#0d2024;color:#e8f4ec;font:16px/1.55 system-ui;margin:0}main{max-width:1140px;margin:auto;padding:5vw 4vw}header{color:#8bdab0;letter-spacing:2px;font-size:12px;font-weight:bold}h1{font:normal clamp(34px,5vw,68px)/1.15 Georgia;margin:20px 0}h2{font:normal 28px Georgia;margin:24px 0 10px}p,footer{color:#b3c8cb}section{border:1px solid #345157;border-radius:16px;padding:18px;background:#122c30;margin:24px 0}select{font:inherit;border:1px solid #527475;border-radius:8px;padding:10px;color:inherit;background:#1f3c3e;max-width:100%}label{display:inline-block;margin-right:14px}svg{width:100%;display:block;min-height:160px}input{width:100%;accent-color:#e8bb72}output{font-weight:600;color:#eac17c}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{text-align:right;padding:10px;border-bottom:1px solid #305055}td:first-child,th:first-child{text-align:left}th{color:#9cbdc1}button{font:inherit;background:none;border:none;color:#8ee2b9;cursor:pointer;padding:3px}tr.active{background:#244449}div.scroll{overflow:auto}footer{font-size:13px;margin-top:28px}strong{color:#f1c987}small{color:#9cbdc1}
+</style>
+<main><header>THE RACE TO FEED THE WORLD　 /　 v0.14.0</header>
+<h1>4,000 years across ten worlds</h1>
+<p>1,460,000 daily steps. The continuation and eight challenges share the same starting world at day 2,275,580. The founding run starts at day zero. Select a world to inspect its year-end observations.</p>
+<section>
+<label>World<br><select id="world"></select></label>
+<label>Annual measure<br><select id="metric"><option>Population (billions)</option><option>Food (%)</option><option>Water (%)</option><option>Power (%)</option><option>Waste pressure (%)</option></select></label>
+<p id="desc"></p>
+<svg viewBox="0 0 820 212" role="img" aria-label="Year-end values for the selected measure"></svg>
+<input id="slider" type="range" aria-label="Observation year" min="1">
+<output id="point" aria-live="polite"></output>
+<p id="detail"></p></section>
+<h2>Service reliability</h2>
+<p>Minimum coverage uses every simulated day. A nonqualifying day misses one or more extended victory requirements. That count includes population growth during founding.</p>
+<div class="scroll"><table><thead><tr><th>World</th><th>Years</th><th>End pop.</th><th>Food min.</th><th>Water min.</th><th>Power min.</th><th>Nonqualifying days</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Infrastructure and reserves</h2>
+<p>Each row reports new orders and events during the run, followed by final reserve levels in billions of model units.</p>
+<div class="scroll"><table><thead><tr><th>World</th><th>New sites</th><th>Upgrades</th><th>Blocked</th><th>Hazards</th><th>Surface</th><th>Aquifers</th></tr></thead><tbody id="infra"></tbody></table></div>
+<footer>Source • Godot 4.8 simulation __REV__ and archived engine logs. The two timelines use different starting dates. Annual snapshots can miss short outages. Automatic management is one policy and each condition was tested once.</footer>
+</main>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id), world=$('world'), metric=$('metric'), slider=$('slider'), fmt=n=>n.toLocaleString('en-US'), bil=n=>(n/1e9).toFixed(2);
+data.forEach((d,i)=>{
+ world.add(new Option(d.label,i));
+ const name='<td><button onclick="choose('+i+')">'+d.label+'</button></td>';
+ for(const [id,values] of [['rows',[d.rows.length,d.rows.at(-1)[0].toFixed(3)+'B',...d.minima.map(n=>n.toFixed(2)+'%'),fmt(d.days)]],['infra',[... [d.sites,d.upgrades,d.blocked,d.hazard].map(fmt),bil(d.surface),bil(d.aquifer)]]]){
+ $(id).innerHTML+='<tr>'+name+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+ }
+});
+function choose(i){
+ world.selectedIndex=i;slider.max=data[i].rows.length;slider.value=slider.max;
+ for(const id of ['rows','infra'])Array.from($(id).children).forEach((r,j)=>r.classList.toggle('active',i===j));
+ render();
+}
+function render(){
+ const d=data[world.selectedIndex], j=metric.selectedIndex, v=d.rows.map(r=>r[j]), n=slider.value-1;
+ const lo=Math.min(...v), hi=Math.max(...v), x=k=>75+725*k/(v.length-1),y=k=>hi===lo?100:174-150*(v[k]-lo)/(hi-lo);
+ $('desc').textContent=d.desc;
+ const grid=[0,.5,1].map(t=>'<path stroke="#36575a" d="M75 '+(174-150*t)+'h725"/><text fill="#c0d9cd" x="2" y="'+(179-150*t)+'">'+(lo+t*(hi-lo)).toFixed(3)+'</text>').join('');
+ document.querySelector('svg').innerHTML=grid+'<polyline stroke="#72d8b2" fill="none" stroke-width="2.5" points="'+v.map((_,k)=>x(k)+','+y(k)).join(' ')+'"/><path stroke="#efbd6d" d="M'+x(n)+' 16v168"/><circle r="5" fill="#efbd6d" cx="'+x(n)+'" cy="'+y(n)+'"/><text x="75" y="205" fill="#bfd4d0">Year 1</text><text x="800" y="205" text-anchor="end" fill="#bfd4d0">Year '+v.length+'</text>';
+ $('point').textContent='Year '+(n+1)+'　•　'+metric.selectedOptions[0].text+'　'+v[n].toFixed(4);
+ $('detail').textContent='Final hazardous material in interim containment: '+bil(d.waiting)+' billion tonnes. Permanently isolated: '+bil(d.sealed)+' billion tonnes.';
+}
+world.onchange=()=>choose(world.selectedIndex);metric.onchange=slider.oninput=render;choose(0);
+</script></html>

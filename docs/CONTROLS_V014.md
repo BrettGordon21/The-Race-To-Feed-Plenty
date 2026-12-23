@@ -85,3 +85,7 @@ Use Command/Ctrl + F for project search. Command/Ctrl + Shift + Z restores the l
 ## Difficulty
 
 Select difficulty when creating a new world. Easy includes monthly aid. Hard adds hazards. Expert and Realistic also reduce external supplies. Sandbox subsidizes cash while retaining material requirements. All official endurance worlds use Standard rules with explicit test conditions.
+
+## Explore the seventh continuation
+
+Select **Explore v0.14 • day 2,640,580** in the main menu. Save your current world before switching. Press F8 and select History to inspect the 1,000 annual observations. The bundled checkpoint is read-only. Saving your own changes uses the local preview slot.

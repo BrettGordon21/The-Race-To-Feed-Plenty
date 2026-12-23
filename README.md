@@ -18,6 +18,8 @@ From the repository root run `bash PLAY_MAC.command --preview-profile` with stan
 
 The new version adds district reinforcement and land preparation, measured nutrition, scheduled freight in transit, public grants and reserves, research branches, a regional atlas, history charts, election pledges, blueprints, and ten campaigns. The founding world and standard starter support selectable difficulty.
 
+Open **Explore v0.14 • day 2,640,580** to play the latest continuation. Read the [4,000-year results and limitations](docs/TEST_RESULTS_V014.md). Verify the ten archived worlds with `python3 scripts/audit_matrix_v014.py`.
+
 Run `python3 scripts/matrix_v014.py dist/my_run` to test ten independent worlds. Set GODOT_BIN to a Godot 4.8 executable and use a new directory for each run. The full matrix takes hours. The active test data is separate from the archived v0.13 evidence below.
 
 ## v0.13 historical baseline

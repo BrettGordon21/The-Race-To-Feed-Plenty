@@ -3,7 +3,6 @@ import concurrent.futures, hashlib, json, os, pathlib, subprocess, sys
 P=pathlib.Path
 os.chdir(P(__file__).resolve().parents[1])
 out=P(sys.argv[1] if len(sys.argv)>1 else 'dist/matrix_v014').resolve()
-out.mkdir(parents=True,exist_ok=True)
 worlds=['continuation','fresh','food','renewable','water','hazards','depression','growth','containment','trade']
 def run(name):
     years=1000 if name in worlds[:2] else 250
@@ -36,6 +35,7 @@ def run(name):
     print(name,years,'verified',flush=True)
     return result
 if __name__=='__main__':
+    out.mkdir(parents=True,exist_ok=True)
     (out/'revision.txt').write_text(subprocess.check_output(['git','rev-parse','HEAD'],text=True))
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         futures={name:pool.submit(run,name) for name in worlds}
