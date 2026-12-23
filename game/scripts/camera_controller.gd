@@ -9,7 +9,7 @@ const DEFAULTS = {
 	"pause":[KEY_SPACE], "inspect":[KEY_I], "build":[KEY_B], "demolish":[KEY_X],
 	"resources":[KEY_G], "mobility":[KEY_T], "ledger":[KEY_L], "research":[KEY_U],
 	"next_region":[KEY_TAB], "hide_ui":[KEY_F10], "save":[KEY_F5], "load":[KEY_F9],
-	"rotate_site":[KEY_Z], "copy_site":[KEY_C], "follow":[KEY_V], "goals":[KEY_J], "performance":[KEY_F3]
+	"rotate_site":[KEY_Z], "copy_site":[KEY_C], "move_site":[KEY_M], "follow":[KEY_V], "goals":[KEY_J], "performance":[KEY_F3]
 }
 const SPEEDS = ["pan","zoom","rotation"]
 var options = {"pan":1.0,"zoom":1.0,"rotation":1.0,"invert_zoom":false,"invert_swipe":false,"edge_pan":false,"reduced_motion":false}
@@ -55,7 +55,8 @@ func load_config(config:ConfigFile):
 	if not saved is Dictionary:return
 	var used=[]
 	for action in DEFAULTS:
-		var codes=saved.get(action)
+		var codes=saved.get(action,DEFAULTS[action])
+		saved[action]=codes
 		if not codes is Array or codes.is_empty():return
 		for code in codes:
 			if not code is int or code<=0 or code in used:return

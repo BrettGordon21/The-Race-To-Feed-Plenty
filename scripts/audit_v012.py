@@ -1,22 +1,29 @@
 #!/usr/bin/env python3
-"""Verify the fifth actual millennium against the immutable v0.11 anchor.
+"""Verify the fifth or sixth millennium against the respective immutable starting save.
 A pass on an incomplete chain is NOT completion; --require-complete fails.
 """
 import argparse, hashlib, json, math, re
 from pathlib import Path
+if not __debug__:
+ raise SystemExit("Enable assertions for the endurance audit")
 P=argparse.ArgumentParser()
-P.add_argument('--release-dir',type=Path,default=Path('docs/endurance_v012'))
-P.add_argument('--anchor',type=Path,default=Path('game/data/actual_v011_checkpoint.json'))
+P.add_argument('--v013',action='store_true',help="Audit the continuation from day 1,910,580")
+P.add_argument('--release-dir',type=Path,default=None)
+P.add_argument('--anchor',type=Path,default=None)
 P.add_argument('--require-complete',action='store_true')
 P.add_argument('--manifest',type=Path)
 a=P.parse_args()
+a.release_dir=a.release_dir or Path('docs/endurance_v013' if a.v013 else 'docs/endurance_v012')
+a.anchor=a.anchor or Path('game/data/actual_v012_checkpoint.json' if a.v013 else 'game/data/actual_v011_checkpoint.json')
 def load(p):return json.loads(p.read_text())
 def hashfile(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def close(a,b,abs_tol=.001,rel_tol=1e-9):return math.isclose(a,b,abs_tol=abs_tol,rel_tol=rel_tol)
 anchor=load(a.anchor)
-assert int(anchor['day'])==1545580
-assert hashfile(a.anchor)=="2a8df70902ada3bb87453e09896bc14cb2e2e2dd4015d98fbd8159f9df4f41a6", "immutable v0.11 anchor differs"
-target=1910580;end=1545580;initial_streak=int(anchor['extended_goal_days']);previous=anchor
+origin=1910580 if a.v013 else 1545580
+assert int(anchor['day'])==origin
+expected_anchor="fa8b946c060af70325d141cf54ea25490484531e1765e8ed0e8b421e9158262d" if a.v013 else "2a8df70902ada3bb87453e09896bc14cb2e2e2dd4015d98fbd8159f9df4f41a6"
+assert hashfile(a.anchor)==expected_anchor,"immutable anchor differs"
+target=origin+365000;end=origin;initial_streak=int(anchor['extended_goal_days']);previous=anchor
 minimums={str(i):dict(food=1.0,water=1.0,power=1.0) for i in range(8)}
 global_min=dict(food=1.0,water=1.0,power=1.0)
 worst_waste=0.;peak_poverty=0.;failures=0;history=[];unknown=0;days=0;fixed_days=0;civil_days=0;dispatch_days=0;capacity_days=0;persisted_flow_days=0
@@ -26,8 +33,10 @@ def cents(pair):
 candidates=[]
 for rp in a.release_dir.glob('*.json'):
  if rp.name.endswith('.save.json') or rp.name.endswith('.progress.json'):continue
- if not (rp.name.startswith('SEGMENT_') or rp.name.startswith('LOCAL_ACTUAL_5000')):continue
+ if not rp.name.startswith(('SEGMENT_', 'run.') if a.v013 else ('SEGMENT_', 'LOCAL_ACTUAL_5000')):continue
  sp=rp.with_name(rp.name.removesuffix('.json')+'.save.json')
+ if a.v013 and rp.name=="SEGMENT_01.json" and not sp.is_file():
+  sp=Path("game/data/actual_v013_checkpoint.json")
  if not sp.is_file():continue
  try:
   r=load(rp);s=load(sp)
@@ -192,7 +201,7 @@ while end<target:
   assert all(day in observed and observed[day]=='[]' for day in expected), 'missing annual engine log evidence or flag'
   hist['log_sha256']=hashfile(log)
   hist['logged_year_end_observations']=len(expected)
- elif a.require_complete and rp.name.startswith('SEGMENT_'):
+ elif a.require_complete and (a.v013 or rp.name.startswith('SEGMENT_')):
   raise AssertionError('Missing archived engine log: '+log.name)
  hist["physical_storage_repair"]=all("storage_before_damage_mwh" in x.get("power_dispatch",{}) for x in s["regions"])
  hist["persisted_utility_flow"]="utility_flow" in s
@@ -203,7 +212,7 @@ while end<target:
  history.append(hist)
  print(f"{rp.name}: {start:,} -> {end:,} ({count/365:.2f} years); population {hist['population']:,.0f}; threshold failures {threshold}; invariant flags 0")
  previous=s
-print(f"Matched actual daily engine ticks: {days:,} / {target-1545580:,}; {days/365:.2f} / 1,000.00 years.")
+print(f"Matched actual daily engine ticks: {days:,} / {target-origin:,}; {days/365:.2f} / 1,000.00 years.")
 print('FULL TARGET REACHED' if end==target else f'INCOMPLETE CHECKPOINT — {target-end:,} daily ticks remain')
 print(f'Exact final day {end:,}; current qualifying streak {previous["extended_goal_days"]:,} days (inherited {initial_streak:,} at anchor).')
 print(f'Power dispatch and battery conservation monitored {dispatch_days:,} daily ticks; corrected storage-capacity treatment {capacity_days:,} ticks; persisted utility snapshots {persisted_flow_days:,} ticks.')
@@ -215,5 +224,9 @@ print(f'Global threshold-failure days: {failures}; peak daily waste: {worst_wast
 print(f'Regional daily minimum coverage monitored {days-unknown:,} days; missing comparable extrema {unknown:,} days.')
 for i,m in minimums.items():print(f'  {i}: '+', '.join(f'{g}={v:.8%}' for g,v in m.items()))
 if a.manifest:
- a.manifest.write_text(json.dumps({'anchor_sha256':hashfile(a.anchor),'start':1545580,'target':target,'end':end,'ticks':days,'fixed_ledger_days':fixed_days,'dispatch_audit_days':dispatch_days,'storage_repair_days':capacity_days,'persisted_utility_days':persisted_flow_days,'civil_reserve_model_days':civil_days,'complete':end==target,'segments':history,'threshold_failure_days':failures,'regional_minimum':minimums,'global_minimum':global_min,'worst_waste':worst_waste,'maximum_poverty':peak_poverty,'current_extended':int(previous['extended_goal_days']),'longest_extended':int(previous.get('longest_extended',0)),'last_streak_interruption':previous.get('interruption',{})},indent=2)+'\n')
+ a.manifest.write_text(json.dumps({'anchor_sha256':hashfile(a.anchor),'start':origin,'target':target,'end':end,'ticks':days,'fixed_ledger_days':fixed_days,'dispatch_audit_days':dispatch_days,'storage_repair_days':capacity_days,'persisted_utility_days':persisted_flow_days,'civil_reserve_model_days':civil_days,'complete':end==target,'segments':history,'threshold_failure_days':failures,'regional_minimum':minimums,'global_minimum':global_min,'worst_waste':worst_waste,'maximum_poverty':peak_poverty,'current_extended':int(previous['extended_goal_days']),'longest_extended':int(previous.get('longest_extended',0)),'last_streak_interruption':previous.get('interruption',{})},indent=2)+'\n')
 if a.require_complete and end!=target:raise SystemExit(2)
+if a.v013 and a.require_complete:
+ assert days==365000 and not unknown
+ assert fixed_days==dispatch_days==capacity_days==persisted_flow_days==civil_days==days
+ assert all(h.get("logged_year_end_observations") for h in history)

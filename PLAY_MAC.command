@@ -17,4 +17,4 @@ if [[ -z "$GODOT" ]]; then
 fi
 if [[ -x "$ROOT/rust-core/target/release/race-feed-core" ]]; then export RACE_FEED_RUST="$ROOT/rust-core/target/release/race-feed-core"; fi
 "$GODOT" --headless --path "$ROOT/game" --editor --import --quit
-exec "$GODOT" --path "$ROOT/game"
+exec "$GODOT" --path "$ROOT/game" -- "$@"

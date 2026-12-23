@@ -23,6 +23,7 @@ var site_nodes:Dictionary={}
 var site_signatures:Dictionary={}
 var foliage_signature=""
 var transport_visual_signature=""
+var scheduled_freight=false
 var last_rebuilt_parcels=0
 var target=Vector3.ZERO
 var yaw=.78
@@ -296,11 +297,22 @@ render_mode cull_disabled;
 uniform float illumination=1.0;
 uniform float season=0.0;
 uniform float wetness=0.0;
+uniform float snow=0.0;
+uniform float drought=0.0;
+uniform float flood=0.0;
+uniform float cloud_phase=0.0;
+uniform float cloud_strength=0.0;
 varying vec3 wp;
 varying vec3 wn;
 void vertex(){wp=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;wn=normalize(MODEL_NORMAL_MATRIX*NORMAL);}
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-void fragment(){float micro=hash(floor(wp.xz*115.0));float broad=hash(floor(wp.xz*11.0));float flecks=hash(floor(wp.xz*39.0));float patch=sin(wp.x*1.17+sin(wp.z*.93))*sin(wp.z*1.42+sin(wp.x*.77));float light=.91+.09*abs(dot(normalize(wn),normalize(vec3(-.35,.8,.42))));vec3 vegetation=mix(COLOR.rgb,COLOR.rgb*vec3(1.12,.88,.64),season*.23);vec3 linear_color=clamp(vegetation*(.80+.13*micro+.10*broad+.07*flecks+.07*patch)*light*illumination,vec3(0.0),vec3(1.0));ALBEDO=OUTPUT_IS_SRGB?pow(linear_color,vec3(.454545)):linear_color;ALBEDO*=1.0-.20*wetness;ROUGHNESS=mix(.97,.57,wetness);NORMAL_MAP=vec3(.5+(micro-.5)*.07,.5+(flecks-.5)*.07,1.0);}"""
+void fragment(){float micro=hash(floor(wp.xz*115.0));float broad=hash(floor(wp.xz*11.0));float flecks=hash(floor(wp.xz*39.0));float patch=sin(wp.x*1.17+sin(wp.z*.93))*sin(wp.z*1.42+sin(wp.x*.77));float light=.91+.09*abs(dot(normalize(wn),normalize(vec3(-.35,.8,.42))));vec3 vegetation=mix(COLOR.rgb,COLOR.rgb*vec3(1.12,.88,.64),season*.23);vegetation=mix(vegetation,vec3(.43,.28,.105),drought*.75);
+vegetation=mix(vegetation,vec3(.73,.83,.91),snow*smoothstep(.35,.90,wn.y)*(.72+.28*patch));
+float inundation=flood*(1.0-smoothstep(.02,.42,wp.y+patch*.05));
+vegetation=mix(vegetation,vec3(.06,.19,.23),inundation);
+float clouds=sin(wp.x*.39+cloud_phase)+cos(wp.z*.41+sin(wp.x*.28)+cloud_phase*.7);
+light*=1.0-cloud_strength*smoothstep(.24,1.7,clouds);
+vec3 linear_color=clamp(vegetation*(.80+.13*micro+.10*broad+.07*flecks+.07*patch)*light*illumination,vec3(0.0),vec3(1.0));ALBEDO=OUTPUT_IS_SRGB?pow(linear_color,vec3(.454545)):linear_color;ALBEDO*=1.0-.20*wetness;ROUGHNESS=mix(.97,.57,wetness);NORMAL_MAP=vec3(.5+(micro-.5)*.07,.5+(flecks-.5)*.07,1.0);}"""
 	var m=ShaderMaterial.new()
 	m.shader=shader
 	terrain_material=m
@@ -577,7 +589,8 @@ func refresh_sites():
 	var r=sim.regions[region]
 	var reset_context=rendered_region!=region or rendered_quality!=quality
 	var parts=PackedStringArray([str(region),str(quality)])
-	var traffic_parts=PackedStringArray([str(region),str(quality)])
+	var shipments=sim.outlook.throughput(region)
+	var traffic_parts=PackedStringArray([str(region),str(quality),str(shipments>0)])
 	var occupancy=PackedStringArray([str(region),str(quality)])
 	var new_signatures={}
 	for k in r.tiles:
@@ -590,6 +603,8 @@ func refresh_sites():
 				var other=r.tiles.get(nk,{})
 				site_sig+=":"+str(other.id) if not other.is_empty() and (other.remaining<=0 or other.get("upgrade_pending",false)) else ":-"
 		site_sig+=":"+str(t.get("orientation",0))
+		if t.id in ["res_low","res_mid","res_high","bank_branch","school","hospital"]:
+			site_sig+=":"+str(sim.outlook.tier)
 		new_signatures[k]=site_sig
 		parts.append(k+":"+site_sig)
 		occupancy.append(k)
@@ -643,6 +658,10 @@ func refresh_sites():
 			AssetFoundry.box(node,Vector3(width,depth,width),Vector3(0,-depth*.5,0),base_color)
 		node.rotation.y=int(t.get("orientation",0))*PI/2
 		node.name="Site_%d_%d"%[p.x,p.y]
+		if quality>0 and not construction and sim.outlook.tier>0 and t.id in ["res_low","res_mid","res_high","bank_branch","school","hospital"]:
+			var color=Color(sim.outlook.COLORS[(serial+region)%sim.outlook.tier])
+			AssetFoundry.cyl(node,.012,.51,Vector3(-.80,.30,.78),Color("516364"))
+			AssetFoundry.box(node,Vector3(.18,.105,.018),Vector3(-.71,.48,.78),color).name="DistrictBanner"
 		if t.get("upgrade_pending",false) or int(t.get("renewal_days",0))>0:
 			AssetFoundry.box(node,Vector3(.065,.85,.065),Vector3(.78,.425,.72),Color("dfaf50"))
 			AssetFoundry.box(node,Vector3(.60,.07,.07),Vector3(.52,.87,.72),Color("dfaf50"))
@@ -663,7 +682,8 @@ func refresh_sites():
 		populate_foliage()
 	if traffic_sig!=transport_visual_signature:
 		transport_visual_signature=traffic_sig
-		build_transport(not reset_context)
+		build_transport(not reset_context and scheduled_freight==(shipments>0))
+		scheduled_freight=shipments>0
 	for v in vehicles:
 		if v.get("kind","")=="station_rail" and site_nodes.has(v.parcel):
 			var parked=site_nodes[v.parcel].get_node_or_null("ParkedRail")
@@ -671,10 +691,10 @@ func refresh_sites():
 	visible_lamps=site_root.find_children("StreetLamp*","MeshInstance3D",true,false)+transport_root.find_children("StreetLamp*","MeshInstance3D",true,false)
 	lamp_refresh=0.0
 	refresh_plume_sources()
-	if quality==0:batch_static_sites()
+	if quality in [0,1]:batch_static_sites()
 	update_overlay(overlay)
 
-# On low detail, equivalent opaque static one-surface meshes are compressed into
+# In Low and Balanced, equivalent opaque static one-surface meshes are compressed into
 # shared MultiMesh submissions. Original nodes remain for parcel state/picking;
 # animated/signal/transparent shapes never enter a batch.
 func restore_site_batches():
@@ -684,11 +704,11 @@ func restore_site_batches():
 	if is_instance_valid(site_batch_root):clear_children(site_batch_root)
 
 func batch_candidates(n:Node,groups:Dictionary):
-	if str(n.name).begins_with("Rotor") or str(n.name).begins_with("SignalLamp") or str(n.name).begins_with("StreetLamp"):return
+	if str(n.name).begins_with("ParkedRail") or str(n.name).begins_with("Rotor") or str(n.name).begins_with("SignalLamp") or str(n.name).begins_with("StreetLamp"):return
 	if n is MeshInstance3D and n.is_visible_in_tree() and n.mesh!=null and n.mesh.get_surface_count()==1:
 		var m=n.get_active_material(0)
 		if m is StandardMaterial3D and m.transparency==BaseMaterial3D.TRANSPARENCY_DISABLED:
-			var k=str(n.mesh.get_rid())+":"+str(m.get_rid())
+			var k=str(n.mesh.get_rid())+":"+str(m.get_rid())+":"+str(n.cast_shadow)
 			if not groups.has(k):groups[k]={"mesh":n.mesh,"material":m,"nodes":[]}
 			groups[k].nodes.append(n)
 	for c in n.get_children():batch_candidates(c,groups)
@@ -699,11 +719,11 @@ func batch_static_sites():
 	var inverse=site_batch_root.global_transform.affine_inverse()
 	for key in groups:
 		var group=groups[key]
-		if group.nodes.size()<4:continue
+		if group.nodes.size()<(4 if quality==0 else 9):continue
 		var mm=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=group.mesh
 		mm.instance_count=group.nodes.size()
 		var batch=MultiMeshInstance3D.new();batch.multimesh=mm;batch.material_override=group.material
-		batch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		batch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if quality==0 else group.nodes[0].cast_shadow
 		site_batch_root.add_child(batch)
 		var transforms:Array[Transform3D]=[]
 		for i in range(group.nodes.size()):
@@ -779,6 +799,7 @@ func pedestrian(a:Vector3,b:Vector3,serial:int):
 	var shirt=shades[serial%shades.size()]
 	var skin=Color("e2bc9a").lerp(Color("785540"),float(serial%7)/6.0)
 	var height=.88+float(serial%5)*.055
+	if serial%7==0:height*=.76
 	var body=Node3D.new();node.add_child(body);body.scale=Vector3.ONE*height
 	var head=AssetFoundry.ball(body,.013,Vector3(0,.157,0),skin)
 	head.scale=Vector3(.88,1.23,.94)
@@ -814,7 +835,7 @@ func pedestrian(a:Vector3,b:Vector3,serial:int):
 	node.basis=Basis.looking_at(b-a,Vector3.UP)
 	var phase=float(serial%11)/11.0
 	node.position=a.lerp(b,phase)
-	vehicles.append({"node":node,"a":a,"b":b,"phase":phase,"speed":.048+float(serial%5)*.005,"legs":legs,"arms":arms,"body":body,"direction":1.0,"gait":float(serial%8),"kind":"walk"})
+	vehicles.append({"node":node,"a":a,"b":b,"phase":phase,"speed":.048+float(serial%5)*.005,"legs":legs,"arms":arms,"body":body,"direction":1.0,"gait":float(serial%8),"kind":"walk","serial":serial,"pause":0.0,"role":["commuter","student","visitor","resident"][serial%4]})
 
 func rail_vehicle(a:Vector3,b:Vector3,freight:bool,serial:int):
 	if transit_count>=MAX_TRANSIT_AGENTS:return
@@ -933,7 +954,7 @@ func build_transport(preserve_roads:bool=false):
 							pedestrian(road_start+offset+Vector3(0,.032,0),road_end+offset+Vector3(0,.032,0),vehicles.size()+1)
 				var bus=road_service_near(r,p,["bus"]) or road_service_near(r,q,["bus"])
 				var from_key=sim.key(p);var to_key=sim.key(q)
-				var truck=not bus and (road_service_near(r,p,["freight","port"]) or road_service_near(r,q,["freight","port"]))
+				var truck=not bus and (sim.outlook.throughput(region)>0 or road_service_near(r,p,["freight","port"]) or road_service_near(r,q,["freight","port"]))
 				register_road(start+Vector3(0,.112,0),finish+Vector3(0,.112,0),from_key,to_key,bus)
 				register_road(finish+Vector3(0,.112,0),start+Vector3(0,.112,0),to_key,from_key,bus)
 				var forward=road_graph[from_key][-1];var reverse=road_graph[to_key][-1]
@@ -971,11 +992,11 @@ func build_transport(preserve_roads:bool=false):
 		for k in r.tiles:
 			var t=r.tiles[k]
 			if t.id!="road" or (t.remaining>0 and not t.get("upgrade_pending",false)) or road_graph.has(k):continue
-			if not traffic_modes.is_empty() and float(traffic_modes.get("car",0))+float(traffic_modes.get("bus",0))<=0:continue
+			if sim.outlook.throughput(region)<=0 and not traffic_modes.is_empty() and float(traffic_modes.get("car",0))+float(traffic_modes.get("bus",0))<=0:continue
 			if road_count>=MAX_ROAD_AGENTS:break
 			var center=map_position(sim.coords(k))+Vector3(0,.126,0)
 			var a=center+Vector3(.55,0,0)
-			road_vehicle(a,a+Vector3(0,0,1),false,vehicles.size()+1,k,k)
+			road_vehicle(a,a+Vector3(0,0,1),false,vehicles.size()+1,k,k,sim.outlook.throughput(region)>0)
 			var v=vehicles[-1]
 			v.road=false;v.kind="local_loop";v.loop_center=center;v.loop_radius=.55;v.phase=0.0;v.speed=.085
 			v.node.position=a
@@ -1214,7 +1235,15 @@ func _process(delta:float):
 		sky_material.set_shader_parameter("cloudiness",.22+.12*float(rr.get("season",0))+.65*weather_amount)
 		sky_material.set_shader_parameter("cloud_motion",1.0 if animate else 0.0)
 	if is_instance_valid(water_material):water_material.set_shader_parameter("wind",.12+weather_amount*.88)
-	if is_instance_valid(terrain_material):terrain_material.set_shader_parameter("wetness",weather_amount*.70)
+	if is_instance_valid(terrain_material):
+		var winter=clampf(-float(rr.get("season",0)),0,1)
+		var cold=sim.geography[region].terrain in ["mountain","forest"]
+		terrain_material.set_shader_parameter("wetness",weather_amount*.70)
+		terrain_material.set_shader_parameter("snow",winter if cold else 0.0)
+		terrain_material.set_shader_parameter("drought",1.0 if rr.hazard in ["Drought","Heat wave"] else 0.0)
+		terrain_material.set_shader_parameter("flood",weather_amount if rr.hazard in ["Flood","Tsunami","Hurricane"] else 0.0)
+		terrain_material.set_shader_parameter("cloud_phase",plume_clock*.065)
+		terrain_material.set_shader_parameter("cloud_strength",.085+.16*weather_amount if quality>0 else 0.0)
 	# Displayed junctions sample visible approaching cars. They use minimum green
 	# duration, amber and bounded opposing-axis wait; this is representative animation.
 	if animate:
@@ -1252,9 +1281,10 @@ func _process(delta:float):
 			sky_material.set_shader_parameter("daylight",amount)
 		update_night_lights(1.0-amount,delta)
 		amount*=1.0-weather_amount*.32
-		environment.fog_enabled=weather_amount>.015 and quality>0
-		environment.fog_light_color=Color("8fabb4")
-		environment.fog_density=.018*weather_amount
+		var haze=clampf(rr.air-.12,0,.65)
+		environment.fog_enabled=(weather_amount>.015 or haze>.02) and quality>0
+		environment.fog_light_color=Color("8fabb4").lerp(Color("b59d81"),haze)
+		environment.fog_density=.018*weather_amount+.012*haze
 		sun.light_energy=1.08*amount
 		sun.light_color=Color("e4bda2").lerp(Color("e4edff"),amount)
 		if is_instance_valid(terrain_material):
@@ -1368,11 +1398,24 @@ func animate_street(delta:float):
 				node.position=v.a.lerp(v.b,v.phase)
 			else:
 				var direction=float(v.get("direction",1.0))
+				if v.has("role"):
+					var night=daylight and visual_clock>.53
+					var rush=daylight and (absf(visual_clock-.07)<.055 or absf(visual_clock-.42)<.055)
+					node.visible=not night or v.serial%4==0
+					if v.pause>0:
+						v.pause=maxf(0,v.pause-dt)
+						continue
+					var emergency=sim.regions[region].hazard in ["Fire","Flood","Tsunami","Hurricane"]
+					if emergency:step*=1.7
+					elif rush and v.role=="commuter":step*=1.35
+					elif v.role=="visitor":step*=.75
 				var next_phase=float(v.phase)+step*direction
 				if next_phase>1.0:next_phase=2.0-next_phase;direction=-1.0
 				elif next_phase<0.0:next_phase=-next_phase;direction=1.0
 				if direction!=float(v.get("direction",1.0)):
 					v.direction=direction;node.basis=Basis.looking_at((v.b-v.a)*direction,Vector3.UP)
+					if v.has("role"):
+						v.pause=.35 if v.role=="commuter" else 1.0+float(v.serial%4)*.55
 				v.phase=clampf(next_phase,0,1);node.position=v.a.lerp(v.b,v.phase)
 				if v.has("legs"):
 					v.gait+=dt*(6.5+float(v.speed)*28)

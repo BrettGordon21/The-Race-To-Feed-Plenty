@@ -269,6 +269,22 @@ static func facade(parent:Node3D,dim:Vector2,pos:Vector3,yaw:float,style:String,
 	parent.add_child(n)
 
 static func building(parent:Node3D,x:float,z:float,w:float,h:float,dep:float,c:Color,style:String="office"):
+	# Repeated footprints share materials. Roof elevations and the lot choose a skyline variant.
+	var variant=posmod(roundi((x+z*2.0+h*3.0+w)*19),3)
+	if w>.48 and dep>.46 and h>.38:
+		var roof_y=h+.115
+		var bay=Vector3(x+w*.29,roof_y,z-dep*.23)
+		match variant:
+			0:
+				for n in 3:
+					var panel=box(parent,Vector3(.27*w,.014,dep*.09),bay+Vector3(0,.028,n*dep*.12),Color("244661"))
+					panel.rotation.x=-.28
+			1:
+				cyl(parent,.042,.18,bay+Vector3.UP*.09,Color("677d83"))
+				cyl(parent,.05,.04,bay+Vector3.UP*.20,Color("b5c2bb"),.018)
+			2:
+				box(parent,Vector3(.23*w,.08,.19*dep),bay+Vector3.UP*.04,Color("566466"))
+				cyl(parent,.009,.25,bay+Vector3.UP*.19,Color("b2bcb7"))
 	var rows=clampi(int(h/.13),2,24)
 	var bays=clampi(int(w/.16),2,7)
 	surface_box(parent,Vector3(w+.065,.075,dep+.065),Vector3(x,.037,z),"paving")

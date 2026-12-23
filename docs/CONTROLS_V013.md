@@ -35,6 +35,8 @@ Choose **Continue current world** to explore the paused starter. Press **2** to 
 | Inspect or cancel build | I or Escape |
 | Copy selected project and scale | C |
 | Rotate a planned building | Z |
+| Move an operational building | M, then select a vacant destination |
+| Undo the most recent single project or road batch | Command or Ctrl + Z |
 | Confirm demolition | X opens a confirmation |
 | Goals and advisor | J |
 | Resources, transport, ledger, research | G, T, L, U |
@@ -51,7 +53,13 @@ Map gestures apply over the 3D view. A trackpad driver that reports wheel events
 
 Use + in the catalog to save a project. The Saved / recent view includes the last eight types built. Placement colors show whether construction can start. Hover over Blocked for the reason. To extend a road, select the road project, place the first segment, then Shift-click the destination. Check the quote before confirming. The route runs horizontally, then vertically, skipping existing roads. Selecting a new building type keeps its tool active for repeated placements.
 
-Click the top metrics to open the related management panels. Goals shows the five global targets, next population milestone, last recorded interruption and local shortfalls. Select an advisory to visit the relevant region and panel. Vehicle stops are representative animation. They do not transfer inventory.
+Click the top metrics to open the related management panels. Goals shows the five global targets, next population milestone, last recorded interruption and local shortfalls. Select an advisory to visit the relevant region and panel. In **Trade & stock**, choose a commodity, daily tonnage and destination, then schedule an outbound route. Each day, the source region ships what it can after essential needs, limited by stock, freight capacity across the route and available cash. Monitor deliveries and cancel orders in **Manage routes**. Trucks illustrate delivered freight. The daily engine accounts for each shipment once, independently of rendering.
+
+**Move** pauses time and charges 10% of the site's base price times its scale. Roads and sites with pending work are ineligible. **Undo** returns capital and materials for the latest unstarted player construction or road batch before another transaction, inventory change, save reload, or day passes. Undo never reverses completed operations or demolition.
+
+**Goals** tracks population titles, earned district banner colors and 30-day projections. Reserve depletion estimates extrapolate recent changes in days of supply. New worlds need two recorded days. Treat these as warnings since policy, demand, weather and supply chains can all change.
+
+**Settings** includes separate music and ambient levels. Slide music all the way left to mute. The score changes with shortages and hazards. Balanced and Low detail combine repeated static city meshes. High detail uses imported models. Reduced motion for the camera is separate from the weather and transport animation switch.
 
 ## Testing on a MacBook
 

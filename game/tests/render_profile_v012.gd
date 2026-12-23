@@ -33,6 +33,9 @@ func run():
 		assert(not map.batched_originals[0].visible)
 		print("REGION ",i," balanced meshes ",full," low ",low," batched ",map.batched_instance_count," into ",map.batched_group_count," groups; visual CPU ms/frame ",cost)
 		map.set_quality(1)
+		assert(map.batched_group_count>0 and map.site_batch_root.get_child_count()==map.batched_group_count)
+		assert(map.batched_instance_count>map.batched_group_count)
+		map.restore_site_batches()
 		assert(map.batched_group_count==0 and map.site_batch_root.get_child_count()==0)
 		await process_frame
 	assert(sim.day==now_day and sim.rng.state==now_rng and sim.cash==now_cash)

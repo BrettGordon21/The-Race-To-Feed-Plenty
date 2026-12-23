@@ -48,6 +48,8 @@ var interruption:Dictionary={}
 var hazard_count:int=0
 var fuel_used:Dictionary={}
 var cargo_routes:Dictionary={}
+const Outlook=preload("res://scripts/city_outlook.gd")
+var outlook=Outlook.new()
 var climate:float=0.0
 var research:Dictionary={"closed_cycle":0.0,"circular_economy":0.0,"geothermal":0.0}
 var research_focus:String="closed_cycle"
@@ -230,6 +232,7 @@ func reset(empty_world:bool=false):
 	hazard_count=0
 	fuel_used.clear()
 	cargo_routes.clear()
+	outlook=Outlook.new()
 	climate=0
 	research=technology_defaults.duplicate();waste_prevention=0;mineral_fill_used=0;hazardous_stored=0
 	research_focus="closed_cycle";research_budget=0;tech_days={};waste_routing=true;waste_shipped=0;recovered_mass=0;scenario_id="standard";scenario_until=0;scenario_region=0;scenario_started=0;scenario_data={};scenario_result="";banking_reserve=0;banking_deposits=0;migration_policy=1;migration_target=TARGET;elections_enabled=false;elections_won=0;elections_held=0
@@ -282,6 +285,7 @@ func reset(empty_world:bool=false):
 		preview_region(regions[i])
 	notice("Founding world: eight unbuilt regions, pioneer settlements and initial supplies." if empty_world else "Mission started. Eight regions, one interconnected economy. Build capacity before inviting population growth.")
 	recompute_global()
+	outlook.unlock(stats.pop)
 	fiscal_baseline=accounts.duplicate()
 	changed.emit()
 
@@ -579,10 +583,7 @@ func construction_cost(i:int,id:String,level:int,code:float)->float:
 	# Land purchase is a fraction of the site cost and responds to regional desirability.
 	return float(catalog[id].cost)*level*code*(.90+.10*float(regions[i].land_index))
 
-func placement_error(i:int,p:Vector2i,id:String,level:int=1,code:float=1.0)->String:
-	if not catalog.has(id): return "Unknown construction type."
-	if not technology_ready(id):return "Research this technology first."
-	if level<1 or level>maximum_scale(id):return "This building type has a smaller maximum cluster scale."
+func location_error(i:int,p:Vector2i,id:String)->String:
 	if p.x<0 or p.x>=SIZE or p.y<0 or p.y>=SIZE: return "Outside regional limits."
 	var r = regions[i]
 	var d = catalog[id]
@@ -590,6 +591,16 @@ func placement_error(i:int,p:Vector2i,id:String,level:int=1,code:float=1.0)->Str
 	if r.tiles.has(key(p)): return "Parcel is already occupied. Select Upgrade or Demolish."
 	if d.get("sea_only",false) and geography[i].coastal<.6: return "Requires a marine coastline."
 	if d.get("shore",false) and not shore(i,p): return "Requires a parcel adjacent to water."
+	return ""
+
+func placement_error(i:int,p:Vector2i,id:String,level:int=1,code:float=1.0)->String:
+	if not catalog.has(id): return "Unknown construction type."
+	if not technology_ready(id):return "Research this technology first."
+	if level<1 or level>maximum_scale(id):return "This building type has a smaller maximum cluster scale."
+	var problem=location_error(i,p,id)
+	if problem!="":return problem
+	var r=regions[i]
+	var d=catalog[id]
 	var cost = construction_cost(i,id,level,code)
 	if cash<cost: return "Insufficient capital."
 	for g in d.materials:
@@ -823,7 +834,7 @@ func transfer(src:int,dst:int,g:String,amount:float)->String:
 	cargo_routes[edge]=float(cargo_routes.get(edge,0))+delivered
 	regional_systems.record_trade(self,src,dst,g,delivered)
 	post("Freight expense","Cash",delivered*unit_fee/1000000,"Transfer "+g)
-	changed.emit()
+	if not in_daily_tick:changed.emit()
 	return "Transferred %d tonnes."%delivered
 
 func preview_region(r:Dictionary):
@@ -1253,6 +1264,7 @@ func simulate_day():
 		replenish_food_buffer()
 		replenish_preserved_food()
 		resilience.replenish(self)
+	outlook.dispatch(self)
 	ecology_tick()
 	if debt>0:post("Interest expense","Cash",debt*interest_rate/365,"Public debt interest")
 	if day%30==0:
@@ -1279,6 +1291,7 @@ func simulate_day():
 		election_history.append({"day":day,"approval":policy_approval,"turnout":last_turnout,"mandate":won})
 		if election_history.size()>256:election_history.pop_front()
 	recompute_global()
+	outlook.observe(self)
 	if stats.pop>=TARGET and stats.food>=.999 and stats.water>=.999 and stats.power>=.999 and stats.poverty<.03:
 		goal_days+=1
 		longest_goal_days=maxi(longest_goal_days,goal_days)
@@ -1914,7 +1927,7 @@ func read_exact_snapshot(raw:String,data:Dictionary)->Dictionary:
 func save_game()->String:
 	var f=FileAccess.open(save_path,FileAccess.WRITE)
 	if f==null: return "Could not open save file."
-	write_exact_snapshot(f,{"version":1,"utility_flow":utility_flow,"operating_cache":operating_cache_snapshot(),"fixed_ledger":fixed_ledger.snapshot(),"trade_invoices":trade_invoices,"trade_arrears":trade_arrears,"trade_snapshot":trade_snapshot,"migration_snapshot":migration_snapshot,"business_tax_rate":business_tax_rate,"company_tax_collected":company_tax_collected,"transport_snapshot":transport_snapshot,"fiscal_baseline":fiscal_baseline,"fiscal_history":fiscal_history,"fiscal_snapshot":fiscal_snapshot,"retirement_age":retirement_age,"pensions_enabled":pensions_enabled,"education_grants":education_grants,"preventive_health":preventive_health,"pension_funding":pension_funding,"education_funding":education_funding,"prevention_funding":prevention_funding,"pension_cost_m":pension_cost_m,"university_cost_m":university_cost_m,"prevention_cost_m":prevention_cost_m,"cumulative_graduates":cumulative_graduates,"election_history":election_history,"last_turnout":last_turnout,"social_safety_net":social_safety_net,"household_support_cost_m":household_support_cost_m,"support_eligible_person_days":support_eligible_person_days,"smart_load_management":smart_load_management,"shifted_peak_mwh":shifted_peak_mwh,"demand_response_cost_m":demand_response_cost_m,"food_security_stockpile":food_security_stockpile,"buffer_food_purchased":buffer_food_purchased,"buffer_food_cost_m":buffer_food_cost_m,"groundwater_protection":groundwater_protection,"auto_renewal":auto_renewal,"agricultural_contracts":agricultural_contracts,"external_soil":external_soil,"external_food_today":external_food_today,"external_food_capacity":external_food_capacity,"external_food_investment":external_food_investment,"renewal_orders":renewal_orders,"renewal_completed":renewal_completed,"renewal_mass":renewal_mass,"renewal_recovered":renewal_recovered,"renewal_residue":renewal_residue,"ecology_cost_m":ecology_cost_m,"waste_prevention":waste_prevention,"mineral_fill_used":mineral_fill_used,"hazardous_stored":hazardous_stored,"research":research,"research_focus":research_focus,"research_budget":research_budget,"tech_days":tech_days,"waste_routing":waste_routing,"waste_shipped":waste_shipped,"recovered_mass":recovered_mass,"scenario_id":scenario_id,"scenario_region":scenario_region,"scenario_until":scenario_until,"scenario_started":scenario_started,"scenario_data":scenario_data,"scenario_result":scenario_result,"banking_reserve":banking_reserve,"banking_deposits":banking_deposits,"migration_policy":migration_policy,"migration_target":migration_target,"elections_enabled":elections_enabled,"elections_won":elections_won,"elections_held":elections_held,"price_index":price_index,"inflation":inflation,"interest_rate":interest_rate,"milestones":milestones,"extended_goal_days":extended_goal_days,"longest_extended":longest_extended,"longest_goal":longest_goal_days,"interruption":interruption,"hazard_count":hazard_count,"fuel_used":fuel_used,"cargo_routes":cargo_routes,"market_reserves":market_reserves,"market_used":market_used,"market_day":market_day,"market_left":market_left,"day":day,"cash":cash,"debt":debt,"regions":regions,"tax":tax_rate,"gas":gas_share,"imports":import_policy,"rotation":rotation,"disasters":disasters_enabled,"ledger":ledger,"accounts":accounts,"log":log_entries,"goal":goal_days,"rng":str(rng.state)})
+	write_exact_snapshot(f,{"version":1,"outlook":outlook.snapshot(),"utility_flow":utility_flow,"operating_cache":operating_cache_snapshot(),"fixed_ledger":fixed_ledger.snapshot(),"trade_invoices":trade_invoices,"trade_arrears":trade_arrears,"trade_snapshot":trade_snapshot,"migration_snapshot":migration_snapshot,"business_tax_rate":business_tax_rate,"company_tax_collected":company_tax_collected,"transport_snapshot":transport_snapshot,"fiscal_baseline":fiscal_baseline,"fiscal_history":fiscal_history,"fiscal_snapshot":fiscal_snapshot,"retirement_age":retirement_age,"pensions_enabled":pensions_enabled,"education_grants":education_grants,"preventive_health":preventive_health,"pension_funding":pension_funding,"education_funding":education_funding,"prevention_funding":prevention_funding,"pension_cost_m":pension_cost_m,"university_cost_m":university_cost_m,"prevention_cost_m":prevention_cost_m,"cumulative_graduates":cumulative_graduates,"election_history":election_history,"last_turnout":last_turnout,"social_safety_net":social_safety_net,"household_support_cost_m":household_support_cost_m,"support_eligible_person_days":support_eligible_person_days,"smart_load_management":smart_load_management,"shifted_peak_mwh":shifted_peak_mwh,"demand_response_cost_m":demand_response_cost_m,"food_security_stockpile":food_security_stockpile,"buffer_food_purchased":buffer_food_purchased,"buffer_food_cost_m":buffer_food_cost_m,"groundwater_protection":groundwater_protection,"auto_renewal":auto_renewal,"agricultural_contracts":agricultural_contracts,"external_soil":external_soil,"external_food_today":external_food_today,"external_food_capacity":external_food_capacity,"external_food_investment":external_food_investment,"renewal_orders":renewal_orders,"renewal_completed":renewal_completed,"renewal_mass":renewal_mass,"renewal_recovered":renewal_recovered,"renewal_residue":renewal_residue,"ecology_cost_m":ecology_cost_m,"waste_prevention":waste_prevention,"mineral_fill_used":mineral_fill_used,"hazardous_stored":hazardous_stored,"research":research,"research_focus":research_focus,"research_budget":research_budget,"tech_days":tech_days,"waste_routing":waste_routing,"waste_shipped":waste_shipped,"recovered_mass":recovered_mass,"scenario_id":scenario_id,"scenario_region":scenario_region,"scenario_until":scenario_until,"scenario_started":scenario_started,"scenario_data":scenario_data,"scenario_result":scenario_result,"banking_reserve":banking_reserve,"banking_deposits":banking_deposits,"migration_policy":migration_policy,"migration_target":migration_target,"elections_enabled":elections_enabled,"elections_won":elections_won,"elections_held":elections_held,"price_index":price_index,"inflation":inflation,"interest_rate":interest_rate,"milestones":milestones,"extended_goal_days":extended_goal_days,"longest_extended":longest_extended,"longest_goal":longest_goal_days,"interruption":interruption,"hazard_count":hazard_count,"fuel_used":fuel_used,"cargo_routes":cargo_routes,"market_reserves":market_reserves,"market_used":market_used,"market_day":market_day,"market_left":market_left,"day":day,"cash":cash,"debt":debt,"regions":regions,"tax":tax_rate,"gas":gas_share,"imports":import_policy,"rotation":rotation,"disasters":disasters_enabled,"ledger":ledger,"accounts":accounts,"log":log_entries,"goal":goal_days,"rng":str(rng.state)})
 	return "Saved game to your local profile."
 
 func load_game()->String:
@@ -1991,9 +2004,12 @@ func load_game()->String:
 	hazard_count=int(data.get("hazard_count",0))
 	fuel_used=data.get("fuel_used",{})
 	cargo_routes=data.get("cargo_routes",{})
+	outlook=Outlook.new()
+	outlook.restore(data.get("outlook",{}),0)
 	rng.state=int(data.rng)
 	if not restore_operating_cache(data.get("operating_cache",[])):return "Invalid operating cache."
 	recompute_global()
+	outlook.unlock(stats.pop)
 	update_economy(false)
 	inflation=float(data.get("inflation",.02));economy_snapshot.inflation=inflation
 	changed.emit()

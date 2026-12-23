@@ -1,0 +1,78 @@
+extends RefCounted
+
+const LEVELS=[1,5,10,50,100,500,1000,2000,4000,6000,8000]
+const TITLES=["Founders","Regional builders","Industrial pioneers","Integrated economy","Major civilization","Trading partners","Global civilization","Infrastructure stewards","Planetary planners","Sustainability leaders","Eight billion"]
+# Cosmetic unlocks are tied to the world's population record, never to its budget.
+const COLORS=["e7c379","93c8bc","e18c61","79a6d2","d99793","f3ce64","7bcfa8","7da8cc","89b763","a9c4d8","efb742"]
+var tier=0
+var samples=[]
+var contracts=[]
+var deliveries=[]
+
+func restore(data:Dictionary,population:float):
+	tier=clampi(int(data.get("tier",0)),0,LEVELS.size())
+	samples=data.get("samples",[]).slice(-31)
+	contracts=data.get("contracts",[])
+	deliveries=data.get("deliveries",[])
+	unlock(population)
+
+func snapshot()->Dictionary:
+	return {"tier":tier,"samples":samples,"contracts":contracts,"deliveries":deliveries}
+
+func unlock(population:float)->bool:
+	var previous=tier
+	while tier<LEVELS.size() and population>=LEVELS[tier]*1000000:tier+=1
+	return tier>previous
+
+func observe(sim):
+	if unlock(sim.stats.pop):sim.notice("Milestone • "+TITLES[tier-1]+" • new district colors unlocked.")
+	var water=[]
+	var food=[]
+	for r in sim.regions:
+		water.append(float(r.stats.get("water_reserve_days",0)))
+		food.append(float(r.stats.get("food_days",0)))
+	samples.append({"day":sim.day,"population":sim.stats.pop,"cash":sim.cash,"food":food,"water":water})
+	if samples.size()>31:samples.pop_front()
+
+func forecast(key:String,index:int=-1)->Dictionary:
+	if samples.size()<2:return {}
+	var a=samples.front()
+	var b=samples.back()
+	var span=b.day-a.day
+	if span<=0:return {}
+	var start=a[key] if index<0 else a[key][index]
+	var current=b[key] if index<0 else b[key][index]
+	var change=(float(current)-float(start))/span
+	return {"span":span,"daily":change,"projected":current+30*change,
+		"empty_in":ceilf(current/-change) if change<0 and current>0 else -1.0}
+
+func schedule(sim,src:int,dst:int,good:String,tonnes:float)->String:
+	if src==dst or src<0 or dst<0 or maxi(src,dst)>=sim.regions.size():return "Choose distinct regions."
+	if good=="water" or not good in sim.GOODS or not is_finite(tonnes) or tonnes<=0:return "Invalid freight order."
+	for order in contracts:
+		if order.src==src and order.dst==dst and order.good==good:return "This route already exists. Cancel it to change the quantity."
+	if contracts.size()>=24:return "Maximum 24 scheduled routes."
+	contracts.append({"src":src,"dst":dst,"good":good,"requested":tonnes,"delivered":0.0,"total":0.0})
+	return "Scheduled daily shipments from tomorrow."
+
+func dispatch(sim):
+	deliveries.clear()
+	for order in contracts:
+		var r=sim.regions[order.src]
+		var old=r.inventory[order.good]
+		# Household use and strategic stocks take priority over new daily orders.
+		var floor_stock=maxf(float(r.get("protected",{}).get(order.good,0)),float(r.pop)*float(sim.RESERVE_RATES.get(order.good,0))*2)
+		var quantity=minf(order.requested,maxf(0,old-floor_stock))
+		order.delivered=0.0
+		if quantity>0:
+			sim.transfer(order.src,order.dst,order.good,quantity)
+			order.delivered=old-r.inventory[order.good]
+			order.total+=order.delivered
+		if order.delivered>0:
+			deliveries.append({"src":order.src,"dst":order.dst,"good":order.good,"tonnes":order.delivered,"day":sim.day})
+
+func throughput(index:int)->float:
+	var amount=0.0
+	for shipment in deliveries:
+		if index in [shipment.src,shipment.dst]:amount+=shipment.tonnes
+	return amount
