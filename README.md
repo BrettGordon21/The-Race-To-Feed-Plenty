@@ -1,4 +1,4 @@
-# The Race to Feed the World — v0.12.0
+# The Race to Feed the World — v0.13.0-dev
 **Eight billion people. Finite resources. One future.**  
 Infinite Space Technologies
 
@@ -12,14 +12,28 @@ Original playable 3D civilization-management game with eight interconnected fict
 
 ![Agricultural, emergency depot and circular manufacturing models](assets/Resilience_Facilities_Preview.png)
 
+## Development preview
+
+See the [controls and Mac playtest guide](docs/CONTROLS_V013.md). The new camera, construction tools, regional advisor, imported models and audio layers are under development. The historical results below describe v0.12. The new endurance run starts from its archived day 1,910,580 and targets day 2,275,580.
+
+Use Godot 4.8 and set GODOT_BIN if needed. Run these separately from the checkout root.
+
+```bash
+bash scripts/test_game.sh
+bash scripts/package_preview.sh
+bash scripts/endurance_v013.sh
+```
+
+The packaging script writes a Mac launcher and portable pack under dist/preview-v013. Endurance is a long, optional daily simulation. Its matched checkpoints in dist/endurance_v013 allow the same command to resume. Keep that directory across sessions. The earlier audit only verifies the historical baseline.
+
 ## Play on Mac or Windows
 1. Extract the ZIP to a new folder; keep earlier releases and back up your local save.
 2. Install the standard Godot 4.8 runtime/editor. Open **PLAY_MAC.command** or **PLAY_WINDOWS.bat**. Alternatively open `game/project.godot` in Godot and press F5.
 3. If macOS does not run the script, open Terminal in the extracted folder and run `chmod +x PLAY_MAC.command && ./PLAY_MAC.command`.
 4. Choose **Explore v0.12 living-world checkpoint** in the menu to enter the exact audited mature civilization. The v0.8, v0.9, v0.10 and v0.11 snapshots remain available separately. These launch options do not overwrite your normal save unless you save manually.
-5. The portable PCK is in `dist/`; run it with a matching Godot runtime using `--main-pack`. For standalone native export, install matching export templates and run EXPORT_MAC.command or EXPORT_WINDOWS.bat.
+5. Build a portable PCK with the preview script above; run it with a matching Godot runtime using `--main-pack`. For standalone native export, install matching export templates and run EXPORT_MAC.command or EXPORT_WINDOWS.bat.
 
-Source and portable pack are supplied, not signed/notarized Mac or Windows executables. Scripted Linux headless verification is not a Mac/Windows GPU test.
+Native signing and notarization remain pending. Scripted Linux headless verification is not a Mac/Windows GPU test.
 
 ## Six improvements in v0.12
 1. **Connected transport.** Cars, cargo trucks and buses follow a local directed road graph with two-way lanes, continuous intersection turns, red/amber signals and spacing. Roads stop at terminal access driveways instead of traversing station platforms; retaining roadbeds follow terrain and connected graded road decks meet the exact junction elevations without overlapping flat asphalt arms. Trains and ferries reverse smoothly on their representative paths. Isolated road parcels have bounded local circulation, and metro stations animate their existing platform tracks when modeled journeys occur; neither creates a new simulated transport link. Existing road agents survive unrelated parcel changes. Plane routes leave the map. The visual vehicles represent traffic activity; they are not the entire modeled passenger/freight population.
@@ -39,7 +53,7 @@ python3 scripts/audit_v012.py --require-complete
 To run a separate local continuation using the final engine, execute CONTINUE_5000_MAC.command or CONTINUE_5000_WINDOWS.bat. Recoverable LOCAL_ACTUAL_5000 snapshots are preserved. Earlier archived tests are retained in the package. See docs/STEAM_BETA_READINESS.md for the release gates.
 
 ## Gameplay
-Click parcels, wheel/pinch or +/- zoom, right/middle drag and arrow keys pan; regional/district/street cameras. Space pauses, Escape inspects, F5/F9 saves/loads. Construct districts with real model money and materials. Civilization manages budget, tax, pensions, education, health, ecological policy and research; view reserve days, civil supplies, business cycles and regional votes. Mobility shows actual scheduled representative transport; Ledger displays public exact integer balances, local budgets and company settlement. Auto Test selects strategy/duration. 
+Swipe or use WASD to pan. Pinch or use the wheel to zoom. Press 1–3 for regional, district and street cameras. Space pauses or resumes, Escape cancels building or opens settings, and F5/F9 saves or confirms loading. Construct districts with real model money and materials. Civilization manages budget, tax, pensions, education, health, ecological policy and research; view reserve days, civil supplies, business cycles and regional votes. Mobility shows actual scheduled representative transport; Ledger displays public exact integer balances, local budgets and company settlement. Auto Test selects strategy/duration.
 
 ## Model limits
 Stylized aggregate simulation, not a prediction or physically exact city. Inhabitants, food needs, costs, prices, emissions, employment, company behavior, government response, interest and demography are fictional quantities. Firms, scheduled departures and visible vehicles are representative. Victory means satisfying explicit modeled thresholds, not objectively proving real-world sustainability. The recorded continuation crosses documented development revisions. No GPU frame-rate claim, compiled native Rust, or signed Mac/Windows app.

@@ -20,6 +20,20 @@ var tutorial_step=-1
 var tutorial_label:Label
 var tutorial_start_sites=0
 var tutorial_start_day=0
+var resume_speed=1
+var performance:Label
+var alert_button:Button
+var camera_levels:OptionButton
+var search:LineEdit
+var hud_path=[]
+var hidden_widgets=[]
+var hud_hidden=false
+var mini_map
+var city_audio
+var favorites=[]
+var recent=[]
+var orientation=0
+var preview:MeshInstance3D
 var map:RegionalMap
 var region=0
 var selected=Vector2i(-1,-1)
@@ -70,6 +84,10 @@ var font_bold=preload("res://assets/Inter_700Bold.ttf")
 
 func _ready():
 	sim=Civilization.new()
+	if "--preview-profile" in OS.get_cmdline_user_args():
+		sim.save_path="user://v013_preview.json"
+		preference_path="user://v013_preview.cfg"
+		diagnostic_path="user://v013_preview_diagnostics.json"
 	director=AutoDirector.new(sim)
 	make_theme()
 	test_mode=Array(OS.get_cmdline_user_args()).any(func(a):return str(a).ends_with("smoke-test"))
@@ -81,6 +99,8 @@ func _ready():
 		ambience.volume_db=-24
 		add_child(ambience)
 		ambience.play()
+		city_audio=preload("res://scripts/city_audio.gd").new()
+		add_child(city_audio)
 	create_ui()
 	if not test_mode:load_preferences()
 	update_all(true)
@@ -211,7 +231,7 @@ func create_ui():
 	var titlebar=row(layout,12)
 	var names=column(titlebar,1)
 	label(names,"THE RACE TO FEED THE WORLD",24,TEXT,true)
-	label(names,"INFINITE SPACE TECHNOLOGIES   /   v0.12.0",10,ACCENT,true)
+	label(names,"INFINITE SPACE TECHNOLOGIES   /   v0.13.0-dev",10,ACCENT,true)
 	spacer(titlebar)
 	time_label=label(titlebar,"DAY 001",15,GOLD,true)
 	for kv in [[0,"Pause"],[1,"1×"],[4,"4×"],[20,"20×"]]:
@@ -221,13 +241,19 @@ func create_ui():
 	button(titlebar,"Menu",func(): set_speed(0);open_detail("menu"))
 	auto_button=button(titlebar,"Auto Test",func(): open_detail("autoplay"))
 	button(titlebar,"Save",func(): set_toast(PlayerSave.write(sim)))
-	button(titlebar,"Load",func(): director.running=false;set_toast(PlayerSave.load_current(sim));update_all(true))
+	button(titlebar,"Load",confirm_load)
 	var metrics=row(layout,7)
 	for pair in [["Population","pop"],["Treasury","cash"],["Food security","food"],["Water access","water"],["Power access","power"],["Poverty","poverty"]]:
 		var metric=panel(metrics)
 		metric.get_parent().size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		label(metric,pair[0].to_upper(),11,MUTED,true)
 		header_stats[pair[1]]=label(metric,"—",23,ACCENT,true)
+		var target_panel={"pop":"goals","cash":"ledger","food":"resources","water":"resources","power":"grid","poverty":"civilization"}[pair[1]]
+		var card=metric.get_parent()
+		card.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+		card.tooltip_text="Open "+target_panel.capitalize()
+		card.gui_input.connect(func(e):
+			if e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT:open_detail(target_panel))
 	progress_label=label(layout,"",12,MUTED)
 	tutorial_label=label(layout,"",13,GOLD,true)
 	tutorial_label.visible=false
@@ -236,7 +262,12 @@ func create_ui():
 	# Left construction catalog
 	var left=panel(content,252)
 	label(left,"CONSTRUCTION",15,TEXT,true)
-	label(left,"Choose a type, then click a free parcel.",11,MUTED)
+	search=LineEdit.new()
+	search.placeholder_text="Search all projects"
+	search.clear_button_enabled=true
+	search.text_changed.connect(func(_t):refresh_catalog())
+	search.text_submitted.connect(func(_t):search.release_focus())
+	left.add_child(search)
 	var cats=GridContainer.new()
 	cats.columns=2
 	cats.add_theme_constant_override("h_separation",5)
@@ -248,8 +279,9 @@ func create_ui():
 		b.add_theme_font_size_override("font_size",12)
 		b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		category_buttons[c]=b
+	button(cats,"Saved / recent",func():choose_category("Saved"))
 	var scroll=ScrollContainer.new()
-	scroll.custom_minimum_size.y=170
+	scroll.custom_minimum_size.y=145
 	scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	left.add_child(scroll)
@@ -288,7 +320,7 @@ func create_ui():
 	overlay_box.item_selected.connect(func(i): map.update_overlay(overlay_box.get_item_text(i)))
 	mapbar.add_child(overlay_box)
 	button(mapbar,"Rotate",func(): map.rotate_map())
-	button(mapbar,"Fit",func(): map.fit())
+	button(mapbar,"Fit",func(): perform_action("fit"))
 	viewport_container=SubViewportContainer.new()
 	viewport_container.stretch=true
 	viewport_container.size_flags_vertical=Control.SIZE_EXPAND_FILL
@@ -307,17 +339,39 @@ func create_ui():
 	map.setup(sim)
 	viewport_container.gui_input.connect(func(e): map.input_event(e))
 	map.parcel_clicked.connect(on_parcel)
-	map.parcel_hovered.connect(func(p): status.text="Parcel %02d, %02d  •  %s"%( [p.x+1,p.y+1,sim.terrain(region,p).capitalize()] ) if p.x>=0 else "Scroll/pinch • +/− • Right drag")
+	preview=AssetFoundry.box(map,Vector3(1.89,.22,1.89),Vector3.ZERO,Color.WHITE)
+	preview.material_override=StandardMaterial3D.new()
+	preview.material_override.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	var pointer=AssetFoundry.box(preview,Vector3(.5,.04,.16),Vector3(0,.13,-.77),GOLD)
+	pointer.name="Front"
+	preview.visible=false
+	map.parcel_hovered.connect(parcel_preview)
+	viewport_container.mouse_exited.connect(func():preview.hide())
+	hud_path=[viewport_container,central,content]
+	alert_button=button(mapbar,"Goals",func():open_detail("goals"))
+	performance=label(root,"",12,ACCENT,true)
+	performance.add_theme_stylebox_override("normal",make_style(Color("102328ef"),ACCENT,4,6))
+	performance.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	performance.hide()
 	var mapfoot=row(middle,5)
+	mini_map=preload("res://scripts/district_map.gd").new()
+	mini_map.world=map
+	root.add_child(mini_map)
+	mini_map.size=Vector2(132,132)
+	mini_map.hide()
+	button(mapfoot,"Map",func():mini_map.visible=not mini_map.visible)
+	button(mapfoot,"Build",func():left.get_parent().visible=not left.get_parent().visible)
+	button(mapfoot,"Info",func():right_panel_toggle())
 	button(mapfoot,"−",func():map.change_zoom(1.21))
 	button(mapfoot,"+",func():map.change_zoom(.82))
 	var levels=OptionButton.new()
+	camera_levels=levels
 	for n in ["Regional","District","Street"]:levels.add_item(n)
-	levels.item_selected.connect(func(i):map.camera_level(i))
+	levels.item_selected.connect(func(i):map.controls.preset(map,i))
 	mapfoot.add_child(levels)
 	build_mode_label=label(mapfoot,"INSPECT MODE",12,GOLD,true)
 	spacer(mapfoot)
-	status=label(mapfoot,"Scroll/pinch • +/− • Right drag",11,MUTED)
+	status=label(mapfoot,"Swipe • Pinch",11,MUTED)
 	# Right management
 	var right=panel(content,300)
 	label(right,"REGIONAL COMMAND",15,TEXT,true)
@@ -333,7 +387,7 @@ func create_ui():
 	inspector=rich(right)
 	inspector.custom_minimum_size.y=107
 	var siteactions=row(right,5)
-	button(siteactions,"Upgrade",func(): set_toast(sim.upgrade(region,selected)))
+	button(siteactions,"Upgrade",confirm_upgrade)
 	button(siteactions,"Repair",func(): set_toast(sim.repair(region,selected)))
 	button(siteactions,"Renew",func(): set_toast(sim.renew_site(region,selected)))
 	button(siteactions,"Demolish",func(): confirm_demolish())
@@ -375,6 +429,7 @@ func clear_children(node:Node):
 
 func choose_category(c:String):
 	category=c
+	search.clear()
 	build_id=""
 	refresh_catalog()
 	refresh_build_detail()
@@ -383,10 +438,27 @@ func choose_category(c:String):
 func refresh_catalog():
 	clear_children(build_list)
 	for c in category_buttons: category_buttons[c].set_pressed_no_signal(c==category)
-	for d in sim.definitions:
-		if d.category!=category: continue
+	var projects=sim.definitions
+	if category=="Saved" and search.text=="":
+		projects=[]
+		for id in favorites+recent:
+			if sim.catalog.has(id) and not projects.has(sim.catalog[id]):projects.append(sim.catalog[id])
+		if projects.is_empty():label(build_list,"Use + to save a project.",12,MUTED)
+	for d in projects:
+		if search.text.strip_edges()!="":
+			if not d.name.to_lower().contains(search.text.strip_edges().to_lower()):continue
+		elif category!="Saved" and d.category!=category:continue
 		var id=d.id
-		var b=button(build_list,"%s  ·  $%sM"%[d.name,str(int(d.cost))],func(): choose_build(id),true)
+		var project_row=row(build_list,2)
+		var pin=button(project_row,"−" if id in favorites else "+",func():
+			if id in favorites:favorites.erase(id)
+			else:favorites.append(id)
+			save_preferences()
+			refresh_catalog())
+		pin.tooltip_text="Toggle saved project"
+		var b=button(project_row,"%s  ·  $%sM"%[d.name,str(int(d.cost))],func(): choose_build(id),true)
+		b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		b.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		b.add_theme_font_size_override("font_size",12)
 		b.set_pressed_no_signal(build_id==id)
@@ -394,7 +466,9 @@ func refresh_catalog():
 	refresh_build_detail()
 
 func choose_build(id:String):
+	search.release_focus()
 	build_id=id
+	orientation=0
 	if tutorial_step==0 and sim.catalog[id].category=="Housing":
 		tutorial_step=1
 		var suggestion=tutorial_parcel()
@@ -418,10 +492,12 @@ func refresh_build_detail():
 	var facts="[b]%s[/b]  •  [color=#e7c379]$%.0fM[/color]\n%s\n%d days · %s jobs"%[d.name,sim.construction_cost(region,build_id,level,code_factor()),d.desc,int(d.days*sqrt(level)),sim.fmt(d.jobs*level)]
 	var materials=[]
 	for g in d.materials: materials.append("%s %st"%[g,sim.fmt(d.materials[g]*level*code_factor())])
+	facts+="\nPower %.1f  ·  Water %.1f  ·  Base demand"%[d.power*level,d.water*level]
 	facts+="\n[color=#a1bab7]Build: "+", ".join(materials)+"[/color]"
 	build_detail.text=facts
 
 func update_map_labels():
+	preview.hide()
 	map.set_build_mode(build_id!="")
 	map_title.text=sim.geography[region].name
 	map_status.text=sim.geography[region].subtitle.to_upper()
@@ -429,9 +505,20 @@ func update_map_labels():
 	for i in range(8): region_buttons[i].set_pressed_no_signal(i==region)
 
 func on_parcel(p:Vector2i):
+	var road_start=selected
 	selected=p
 	if build_id!="":
-		var result=sim.build(region,p,build_id,level_control.get_selected_id(),code_factor())
+		if build_id=="road" and road_start.x>=0 and sim.get_tile(region,road_start).get("id","")=="road" and Input.is_key_pressed(KEY_SHIFT):
+			confirm_road(road_start,p)
+			return
+		var result=sim.build(region,p,build_id,level_control.get_selected_id(),code_factor(),orientation)
+		if result.begins_with("Construction queued"):
+			if is_instance_valid(city_audio):city_audio.chime.play()
+			if not test_mode:
+				recent.erase(build_id)
+				recent.push_front(build_id)
+				recent.resize(mini(8,recent.size()))
+				save_preferences()
 		set_toast(result)
 		if tutorial_step==1 and result.begins_with("Construction queued"):tutorial_step=2;tutorial_start_day=sim.day;update_tutorial()
 		map.select(p)
@@ -516,6 +603,8 @@ func set_toast(message:String):
 	toast.text=message
 
 func set_speed(value:int):
+	if value>0:resume_speed=value
+	if not director.running and resume_speed==1000:resume_speed=1
 	if speed==1000 and value!=1000 and fast_visual_dirty and not bulk_update:
 		fast_visual_dirty=false
 		update_all(true)
@@ -524,10 +613,19 @@ func set_speed(value:int):
 	for i in speed_buttons: speed_buttons[i].set_pressed_no_signal(i==value)
 
 func switch_region(index:int):
+	map.controls.views[region]=map.controls.snapshot(map)
+	map.controls.stop()
+	map.dragging=false
+	preview.hide()
 	region=index
 	if tutorial_step==3 and index!=0:tutorial_step=4;update_tutorial()
 	selected=Vector2i(-1,-1)
 	map.show_region(index)
+	if map.controls.views.has(index):map.controls.restore(map,map.controls.views[index])
+	else:
+		map.yaw=.78
+		map.fit()
+	camera_levels.select(2 if map.street_perspective else 1 if map.zoom<30 else 0)
 	refresh_build_detail()
 	update_all(false)
 
@@ -539,8 +637,11 @@ func update_all(redraw:bool):
 	header_stats.cash.add_theme_color_override("font_color",ACCENT if sim.cash>=0 else BAD)
 	for k in ["food","water","power","poverty"]:
 		header_stats[k].text="%.1f%%"%(st[k]*100)
-		var good=1-st[k] if k=="poverty" else st[k]
-		header_stats[k].add_theme_color_override("font_color",ACCENT if good>.80 else GOLD if good>.5 else BAD)
+		var passing=st[k]<.03 if k=="poverty" else st[k]>=.999
+		header_stats[k].add_theme_color_override("font_color",ACCENT if passing else BAD)
+	var alerts=sim.regions.filter(func(r):return minf(r.stats.food,minf(r.stats.water,r.stats.power))<.999)
+	alert_button.text="Goals" if alerts.is_empty() else "Goals • %d!"%alerts.size()
+	alert_button.tooltip_text="Regions below supply targets: %d"%alerts.size()
 	time_label.text="YEAR %02d  •  DAY %03d"%[1+int(sim.day/365),1+sim.day%365]
 	progress_label.text="WORLD OBJECTIVE     %s residents of 8 billion   |   %.4f%% reached   |   Sustainable target days: %d / 36,500"%[sim.fmt(st.pop),st.pop/Civilization.TARGET*100,sim.goal_days]
 	if sim.goal_days>=36500:progress_label.text="MISSION COMPLETE  •  "+sim.fmt(st.pop)+" residents  •  100 continuous qualifying years"
@@ -549,7 +650,9 @@ func update_all(redraw:bool):
 	update_map_labels()
 	update_overview()
 	update_inspector()
-	if redraw: map.refresh_sites()
+	if redraw:
+		map.refresh_sites()
+		mini_map.queue_redraw()
 	else: map.update_overlay(map.overlay)
 
 func on_model_changed():
@@ -571,7 +674,7 @@ func advance(days:int,refresh_visual:bool=true):
 		return
 	fast_visual_dirty=false
 	update_all(true)
-	if is_instance_valid(detail_window) and detail_window.visible and detail_type in ["resources","ledger","grid"]: populate_detail()
+	if is_instance_valid(detail_window) and detail_window.visible and detail_type in ["resources","ledger","grid","goals"]: populate_detail()
 	if director.running:
 		set_toast("AUTOPLAY • %d sites queued • Day %d / %d • %d constraints"%[director.constructed,sim.day,director.end_day,director.blocked])
 	else:
@@ -582,6 +685,19 @@ func advance(days:int,refresh_visual:bool=true):
 		auto_summary.text=director.summary()
 
 func _process(delta:float):
+	if is_instance_valid(city_audio):city_audio.update_mix(map,ambient_volume,delta)
+	if is_instance_valid(performance) and performance.visible:
+		performance.global_position=viewport_container.global_position+Vector2(8,148 if mini_map.visible else 8)
+		performance.text="%d FPS • %d draws • %d active actors"%[Engine.get_frames_per_second(),Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),map.vehicles.size()]
+	if is_instance_valid(mini_map) and mini_map.visible:
+		mini_map.global_position=viewport_container.global_position+Vector2(8,8)
+	if camera_active():
+		map.controls.tick(map,minf(delta,.08),viewport_container)
+		if build_id!="" and viewport_container.get_global_rect().has_point(get_viewport().get_mouse_position()) and not mini_map.visible:
+			parcel_preview(map.pick(viewport_container.get_local_mouse_position()))
+	elif is_instance_valid(map):
+		map.dragging=false
+		map.controls.velocity=Vector2.ZERO
 	if speed==1000 and director.running:
 		# All daily steps still run, but 3D geometry and panels refresh at a lower frequency.
 		# Smaller batches keep Pause and ordinary input responsive.
@@ -597,31 +713,178 @@ func _process(delta:float):
 			elapsed-=count
 			advance(count)
 
-func _input(event:InputEvent):
-	if not is_instance_valid(map) or not is_instance_valid(viewport_container):return
-	if is_instance_valid(detail_window) and detail_window.visible:return
-	if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
-		if viewport_container.get_global_rect().has_point(event.position):
-			map.change_zoom(.86 if event.button_index==MOUSE_BUTTON_WHEEL_UP else 1.16)
-			get_viewport().set_input_as_handled()
-	elif event is InputEventGesture:
-		if viewport_container.get_global_rect().has_point(get_viewport().get_mouse_position()):
-			map.input_event(event)
-			get_viewport().set_input_as_handled()
+func camera_active()->bool:
+	if not is_instance_valid(map) or not get_window().has_focus():return false
+	if is_instance_valid(detail_window) and detail_window.visible:return false
+	if get_viewport().gui_get_focus_owner() is LineEdit:return false
+	for child in root.get_children():
+		if child is Window and child.visible:return false
+	return true
 
-func _unhandled_key_input(event:InputEvent):
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode==KEY_SPACE: set_speed(0 if speed>0 else 1)
-		elif event.keycode==KEY_ESCAPE: build_id="";refresh_catalog();update_map_labels()
-		elif event.keycode==KEY_F5: set_toast(PlayerSave.write(sim))
-		elif event.keycode==KEY_F9: director.running=false;set_toast(PlayerSave.load_current(sim))
-		elif event.keycode in [KEY_EQUAL,KEY_KP_ADD]:map.change_zoom(.82)
-		elif event.keycode in [KEY_MINUS,KEY_KP_SUBTRACT]:map.change_zoom(1.21)
-		elif event.keycode==KEY_R:map.rotate_map()
-		elif event.keycode==KEY_UP:map.pan_by(Vector2(0,45))
-		elif event.keycode==KEY_DOWN:map.pan_by(Vector2(0,-45))
-		elif event.keycode==KEY_LEFT:map.pan_by(Vector2(45,0))
-		elif event.keycode==KEY_RIGHT:map.pan_by(Vector2(-45,0))
+func _input(event:InputEvent):
+	if not event is InputEventKey or not event.pressed:return
+	if get_viewport().gui_get_focus_owner() is LineEdit:
+		if event.keycode==KEY_ESCAPE:
+			get_viewport().gui_release_focus()
+			get_viewport().set_input_as_handled()
+		return
+	if not camera_active():return
+	if event.is_command_or_control_pressed():
+		match event.keycode:
+			KEY_S:
+				if not event.echo:set_toast(PlayerSave.write(sim))
+			KEY_O:
+				if not event.echo:open_detail("menu")
+			_:
+				if event.keycode<KEY_4 or event.keycode>KEY_9:return
+				map.controls.bookmarks[event.keycode]=[region,map.controls.snapshot(map)]
+				set_toast("Saved view "+event.as_text_keycode())
+	elif event.alt_pressed:return
+	elif event.keycode>=KEY_4 and event.keycode<=KEY_9:
+		var saved=map.controls.bookmarks.get(event.keycode)
+		if saved==null:set_toast("Use Ctrl or Command with this number to store a view.")
+		elif not event.echo:
+			if region!=saved[0]:switch_region(saved[0])
+			map.controls.restore(map,saved[1])
+	elif event.keycode==KEY_ESCAPE:
+		if not event.echo:
+			if build_id!="":choose_category(category)
+			elif hud_hidden:toggle_hud()
+			else:open_detail("settings")
+	else:
+		var action=""
+		for name in map.controls.bindings:
+			if event.is_action("city_"+name):
+				action=name
+				break
+		if action=="":return
+		if not event.echo:perform_action(action,event.shift_pressed)
+	get_viewport().set_input_as_handled()
+
+func perform_action(action:String,shift:bool=false):
+	match action:
+		"pause":set_speed(0 if speed>0 else resume_speed)
+		"save":set_toast(PlayerSave.write(sim))
+		"load":confirm_load()
+		"zoom_in":map.change_zoom(.82)
+		"zoom_out":map.change_zoom(1.0/.82)
+		"rotate":map.rotate_map()
+		"regional","district","street","fit":
+			var index=["regional","district","street"].find(action)
+			camera_levels.select(maxi(0,index))
+			map.controls.preset(map,index)
+		"focus":
+			if selected.x>=0:perform_action("district")
+			else:set_toast("Select a parcel to focus.")
+		"next_region":switch_region(posmod(region+(-1 if shift else 1),sim.regions.size()))
+		"inspect":
+			choose_category(category)
+			inspector.get_parent().get_parent().show()
+		"build":
+			if hud_hidden:toggle_hud()
+			search.get_parent().get_parent().show()
+			search.grab_focus()
+			search.select_all()
+		"demolish":confirm_demolish()
+		"copy_site":
+			if selected.x<0:return
+			var t=sim.get_tile(region,selected)
+			if t.is_empty():return
+			choose_category(sim.catalog[t.id].category)
+			level_control.select(clampi(int(t.level)-1,0,9))
+			choose_build(t.id)
+			orientation=t.get("orientation",0)
+		"rotate_site":
+			if build_id!="" and build_id!="road":
+				orientation=(orientation+1)%4
+				set_toast("Placement rotation: %d°"%(orientation*90))
+				preview.rotation.y=orientation*PI/2
+		"resources","mobility","ledger","goals":open_detail(action)
+		"research":open_detail("research")
+		"hide_ui":toggle_hud()
+		"performance":performance.visible=not performance.visible
+		"follow":
+			if is_instance_valid(map.controls.following):map.controls.stop()
+			elif not map.controls.follow(map):set_toast("No moving actors in this region.")
+
+func toggle_hud():
+	performance.hide()
+	mini_map.hide()
+	hud_hidden=not hud_hidden
+	if hud_hidden:
+		hidden_widgets.clear()
+		for parent in hud_path:
+			for child in parent.get_parent().get_children():
+				if child!=parent and child.visible:
+					hidden_widgets.append(child)
+					child.hide()
+	else:
+		for node in hidden_widgets:node.show()
+		hidden_widgets.clear()
+
+func confirm_load():
+	var dialog=ConfirmationDialog.new()
+	dialog.title="Load saved game?"
+	dialog.dialog_text="Unsaved progress in this world will be lost."
+	dialog.confirmed.connect(func():
+		director.running=false
+		set_speed(0)
+		set_toast(PlayerSave.load_current(sim))
+		update_all(true)
+		dialog.queue_free())
+	dialog.canceled.connect(dialog.queue_free)
+	root.add_child(dialog)
+	dialog.popup_centered()
+
+func controls_panel():
+	subheading(detail_content,"Camera & keyboard","Swipe to pan · pinch or wheel to zoom · Shift + drag with right button to orbit. Hold Shift to move faster. Ctrl / Cmd + 4–9 saves a session view. Press its number to return.")
+	var c=detail_scroll()
+	var controls=map.controls
+	for key in controls.options:
+		if key in controls.SPEEDS:
+			var line=row(c)
+			label(line,key.capitalize()+" sensitivity",13,TEXT)
+			var slider=HSlider.new()
+			slider.min_value=.25
+			slider.max_value=3
+			slider.step=.05
+			slider.value=controls.options[key]
+			slider.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+			slider.value_changed.connect(func(v):controls.options[key]=v;save_preferences())
+			line.add_child(slider)
+		else:
+			var toggle=CheckButton.new()
+			toggle.text=key.capitalize()
+			toggle.button_pressed=controls.options[key]
+			toggle.toggled.connect(func(v):controls.options[key]=v;save_preferences())
+			c.add_child(toggle)
+	button(c,"Restore default keys",func():controls.bind(controls.DEFAULTS);save_preferences();populate_detail())
+	for key in controls.DEFAULTS:
+		var keys=PackedStringArray()
+		for code in controls.bindings[key]:keys.append(OS.get_keycode_string(code))
+		var line=row(c)
+		label(line,key.capitalize(),13,TEXT)
+		spacer(line)
+		button(line," / ".join(keys),func():capture_binding(key))
+
+func capture_binding(action:String):
+	var dialog=AcceptDialog.new()
+	dialog.title="Change "+action.capitalize()
+	dialog.dialog_text="Press a single key. Escape cancels."
+	dialog.get_ok_button().text="Cancel"
+	detail_window.add_child(dialog)
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.window_input.connect(func(event):
+		if event is InputEventKey and event.pressed and not event.echo and event.keycode!=KEY_ESCAPE:
+			if event.alt_pressed or event.is_command_or_control_pressed() or event.shift_pressed:return
+			var reason=map.controls.rebind(action,event.keycode)
+			if reason!="":dialog.dialog_text=reason+". Try another key."
+			else:
+				save_preferences()
+				dialog.queue_free()
+				populate_detail())
+	dialog.popup_centered(Vector2i(380,130))
 
 func open_refit():
 	if selected.x<0:return
@@ -828,13 +1091,7 @@ func civilization_panel():
 	var groundwater=CheckButton.new();groundwater.text="Preserve 15% of aquifers except in water emergencies";groundwater.button_pressed=sim.groundwater_protection;groundwater.toggled.connect(func(v):sim.groundwater_protection=v);c.add_child(groundwater)
 	var soil=CheckButton.new();soil.text="Fund sustainable external food contracts";soil.button_pressed=sim.agricultural_contracts;soil.toggled.connect(func(v):sim.agricultural_contracts=v);c.add_child(soil)
 	rule(c)
-	label(c,"RESEARCH & TECHNOLOGY",12,GOLD,true)
-	for tech in sim.research:
-		var name=tech
-		metric(c,tech.replace("_"," ").capitalize(),float(sim.research[tech]))
-		button(c,"Fund "+tech.replace("_"," "),func():sim.research_focus=name;sim.research_budget=400;populate_detail())
-	button(c,"Pause research",func():sim.research_budget=0;populate_detail())
-	resource_line(c,"Research funding","$%.0fM/day"%sim.research_budget,sim.research_focus)
+	research_panel(c)
 	var chk=CheckButton.new();chk.text="Automatic paid waste routing";chk.button_pressed=sim.waste_routing;chk.toggled.connect(func(v):sim.waste_routing=v);c.add_child(chk)
 	resource_line(c,"Waste transferred",sim.fmt(sim.waste_shipped),"tonnes")
 	resource_line(c,"Materials recovered",sim.fmt(sim.recovered_mass),"tonnes")
@@ -891,7 +1148,9 @@ func confirm_demolish():
 		return
 	var dialog=ConfirmationDialog.new()
 	dialog.title="Demolish selected site?"
-	dialog.dialog_text="This removes the site, including housing and production capacity. Recoverable material becomes regional inventory."
+	var t=sim.get_tile(region,selected)
+	var d=sim.catalog[t.id]
+	dialog.dialog_text="Remove %s for $%.2fM? Recover %s t rubble and %s t scrap."%[d.name,d.cost*.025,sim.fmt(d.materials.get("concrete",0)*t.level*.75),sim.fmt(d.materials.get("steel",0)*t.level*.4)]
 	dialog.confirmed.connect(func(): set_toast(sim.demolish(region,selected));dialog.queue_free())
 	dialog.canceled.connect(dialog.queue_free)
 	root.add_child(dialog)
@@ -903,7 +1162,7 @@ func open_detail(type:String):
 		detail_window.queue_free()
 	detail_type=type
 	detail_window=Window.new()
-	detail_window.title={"resources":"Regional resources","trade":"Commodity trade","ledger":"Financial ledger","policy":"Civilization policy","disasters":"Resilience & disasters","mobility":"District mobility","grid":"Electricity dispatch","guide":"Field guide","menu":"The Race to Feed the World","settings":"Settings","autoplay":"Autoplay / simulation laboratory","civilization":"Civilization command","scenarios":"Scenario campaigns"}[type]
+	detail_window.title={"controls":"Controls","goals":"World objectives","research":"Research","resources":"Regional resources","trade":"Commodity trade","ledger":"Financial ledger","policy":"Civilization policy","disasters":"Resilience & disasters","mobility":"District mobility","grid":"Electricity dispatch","guide":"Field guide","menu":"The Race to Feed the World","settings":"Settings","autoplay":"Autoplay / simulation laboratory","civilization":"Civilization command","scenarios":"Scenario campaigns"}[type]
 	detail_window.size=Vector2i(730,640)
 	detail_window.min_size=Vector2i(560,400)
 	detail_window.theme=ui_theme
@@ -927,6 +1186,9 @@ func subheading(parent:Node,heading:String,desc:String=""):
 func populate_detail():
 	clear_children(detail_content)
 	match detail_type:
+		"controls":controls_panel()
+		"goals":goals_panel()
+		"research":research_panel(detail_scroll())
 		"resources": resources_panel()
 		"grid": grid_panel()
 		"trade": trade_panel()
@@ -1265,7 +1527,7 @@ Geographic events weaken infrastructure. Higher construction codes, repairs, eme
 Food, water and power must all remain at least 99.9%, poverty below 3%, while sustaining 8B residents for 36,500 days. The goal timer resets if any condition falls below its threshold. Open Autoplay laboratory and use Victory test to run until this condition is achieved, or the test limit is reached.
 
 [b]Controls[/b]
-Click parcel • Scroll zoom • Right-drag pan • Rotate / Fit • Space pause • Esc cancel construction • F5 save • F9 load
+WASD / arrows or swipe to pan • Pinch or wheel to zoom • Q/E rotate • Shift + right drag to orbit • 1–3 views • F focus • J goals • Settings for bindings
 
 [color=#a1bab7]Prototype model: rates and capacities are illustrative, not engineering-certified. Aggregate freight and population replace individual vehicles and people. Save is local, one slot.[/color]"""
 	button(detail_content,"New mission (reset)",func():
@@ -1277,7 +1539,7 @@ Click parcel • Scroll zoom • Right-drag pan • Rotate / Fit • Space pause
 		set_toast("New mission started."))
 
 func menu_panel():
-	subheading(detail_content,"THE RACE TO FEED THE WORLD","Eight billion people. Finite resources. One future.  •  v0.12.0")
+	subheading(detail_content,"THE RACE TO FEED THE WORLD","Eight billion people. Finite resources. One future.  •  v0.13.0-dev")
 	label(detail_content,"CHOOSE YOUR MISSION",12,GOLD,true)
 	var menu_items=detail_scroll()
 	button(menu_items,"Continue current world",func():detail_window.hide())
@@ -1286,7 +1548,7 @@ func menu_panel():
 	button(menu_items,"Scenario campaigns",func():open_detail("scenarios"))
 	button(menu_items,"Civilization command",func():open_detail("civilization"))
 	button(menu_items,"Autoplay laboratory",func():open_detail("autoplay"))
-	button(menu_items,"Load saved game",func():director.running=false;set_toast(PlayerSave.load_current(sim));detail_window.hide();update_all(true))
+	button(menu_items,"Load saved game",func():detail_window.hide();confirm_load())
 	if FileAccess.file_exists(sim.save_path+".previous") or FileAccess.file_exists(sim.save_path+".rollback"):
 		button(menu_items,"Load previous saved generation",func():confirm_previous_save())
 	if FileAccess.file_exists("res://data/victory_world.json"):
@@ -1390,9 +1652,10 @@ func confirm_new(fresh:bool):
 	dialog.popup_centered(Vector2i(460,160))
 
 func settings_panel():
+	button(detail_content,"Camera & keyboard shortcuts",func():open_detail("controls"))
 	subheading(detail_content,"Graphics and display","Choose a balance between landscape detail and performance.")
 	var quality_box=OptionButton.new()
-	for t in ["Low geometry / no shadows","Balanced","High foliage"]:quality_box.add_item(t)
+	for t in ["Low geometry / no shadows","Balanced","High detail / imported models"]:quality_box.add_item(t)
 	quality_box.select(map.quality)
 	quality_box.item_selected.connect(func(i):map.set_quality(i);save_preferences())
 	detail_content.add_child(quality_box)
@@ -1447,12 +1710,19 @@ func load_preferences()->bool:
 		if k in ["quality","ambient_db"] and not (values[k] is int or values[k] is float):values.erase(k)
 		elif k in ["motion","daylight","fullscreen"] and not values[k] is bool:values.erase(k)
 	apply_preferences(values)
+	map.controls.load_config(f)
+	for key in ["favorites","recent"]:
+		var ids=f.get_value("catalog",key,[])
+		if ids is Array:set(key,ids.filter(func(id):return id is String and sim.catalog.has(id)))
 	return true
 
 func save_preferences()->bool:
 	var f=ConfigFile.new()
 	var values=settings_values()
 	for k in values:f.set_value("display",k,values[k])
+	map.controls.save_config(f)
+	f.set_value("catalog","favorites",favorites)
+	f.set_value("catalog","recent",recent)
 	return f.save(preference_path)==OK
 
 func diagnostic_summary()->Dictionary:
@@ -1606,9 +1876,9 @@ func smoke_test():
 	diagnostic_path="user://v012_smoke_diagnostics.json"
 	assert(export_diagnostics().begins_with("Diagnostics saved"))
 	var info=JSON.parse_string(FileAccess.get_file_as_string(diagnostic_path))
-	assert(info.game_version=="0.12.0" and info.regions==8 and info.public_ledger_balanced and not info.has("user"))
+	assert(info.game_version=="0.13.0-dev" and info.regions==8 and info.public_ledger_balanced and not info.has("user"))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(diagnostic_path))
-	print("V012 settings round trip and diagnostic export OK")
+	print("V013 settings round trip and diagnostic export OK")
 	# Complete the actual in-game onboarding workflow against a fresh starter.
 	sim.reset(false);start_tutorial()
 	assert(tutorial_step==0)
@@ -1625,7 +1895,7 @@ func smoke_test():
 	open_detail("resources")
 	assert(tutorial_step==5)
 	detail_window.hide()
-	print("V012 guided tutorial: all five steps completed through real construction, one day, region switch and resource panel")
+	print("V013 guided tutorial: all five steps completed through real construction, one day, region switch and resource panel")
 	print("SMOKE UI OK • zoom buttons, magnify handler, parcel picking, vegetation instances=",count_trees)
 	get_tree().quit()
 
@@ -1664,3 +1934,144 @@ func _exit_tree():
 	if is_instance_valid(ambience):
 		ambience.stop()
 		ambience.stream=null
+
+func research_panel(c:VBoxContainer):
+	label(c,"RESEARCH & TECHNOLOGY",12,GOLD,true)
+	for tech in sim.research:
+		var name=tech
+		metric(c,tech.replace("_"," ").capitalize(),float(sim.research[tech]))
+		button(c,"Fund "+tech.replace("_"," "),func():sim.research_focus=name;sim.research_budget=400;populate_detail())
+	button(c,"Pause research",func():sim.research_budget=0;populate_detail())
+	resource_line(c,"Research funding","$%.0fM/day"%sim.research_budget,sim.research_focus)
+
+func right_panel_toggle():
+	var panel_node=inspector.get_parent().get_parent()
+	panel_node.visible=not panel_node.visible
+
+func parcel_preview(p:Vector2i):
+	preview.visible=build_id!="" and p.x>=0
+	status.text="Parcel %02d, %02d"%[p.x+1,p.y+1] if p.x>=0 else "Swipe • Pinch"
+	status.tooltip_text=""
+	if not preview.visible:return
+	preview.rotation.y=orientation*PI/2
+	var issue=sim.placement_error(region,p,build_id,level_control.get_selected_id(),code_factor())
+	preview.position=map.map_position(p)+Vector3.UP*.18
+	preview.material_override.albedo_color=Color(.2,1,.5,.55) if issue=="" else Color(1,.18,.12,.65)
+	status.text="Ready" if issue=="" else "Blocked"
+	status.tooltip_text=issue
+
+func goals_panel():
+	subheading(detail_content,"A century of security","Hold all five targets for 36,500 consecutive days. Regional warnings flag local needs even when global coverage passes.")
+	var c=detail_scroll()
+	var st=sim.stats
+	resource_line(c,"Qualifying days",str(sim.goal_days),"of 36,500")
+	resource_line(c,"Best streak",str(sim.longest_goal_days),"days")
+	resource_line(c,"Population",sim.fmt(st.pop),"≥ 8 billion")
+	for key in ["food","water","power","poverty"]:
+		resource_line(c,key.capitalize(),"%.4f%%"%(st[key]*100),"< 3%" if key=="poverty" else "≥ 99.9%")
+	var last=sim.interruption
+	if not last.is_empty():
+		var failed=[]
+		if last.population<Civilization.TARGET:failed.append("population")
+		for key in ["food","water","power"]:
+			if last[key]<.999:failed.append(key)
+		if last.poverty>=.03:failed.append("poverty")
+		subheading(c,"Last interruption","Day %d • %d days lost • %s"%[last.day,last.streak,", ".join(failed)])
+		for record in last.get("regions",[]):
+			for key in ["food","water","power"]:
+				if record[key]<.999:
+					resource_line(c,sim.geography[int(record.id)].name+" • "+key,"%.4f%%"%(100*record[key]))
+	rule(c)
+	for n in [1,5,10,50,100,500,1000,2000,4000,6000,8000]:
+		if st.pop<n*1000000:
+			resource_line(c,"Next population milestone",sim.fmt(n*1000000))
+			break
+	label(c,"REGIONAL ADVISOR",13,GOLD,true)
+	var advice={"power":"Review dispatch and storage","food":"Review imports and reserves","water":"Check supplies and treatment"}
+	var count=0
+	for i in range(sim.regions.size()):
+		var stats=sim.regions[i].stats
+		if stats.get("waste_pressure",0)>.5:
+			button(c,sim.geography[i].name+" • High waste pressure — review recovery routes",func():
+				switch_region(i)
+				open_detail("civilization"))
+		for key in advice:
+			if stats.get(key,1)>=.999:continue
+			count+=1
+			var panel_type="grid" if key=="power" else "trade" if key=="food" else "resources"
+			button(c,"%s • %s %.3f%% — %s"%[sim.geography[i].name,key,100*stats[key],advice[key]],func():
+				switch_region(i)
+				open_detail(panel_type))
+	if count==0:label(c,"All reporting regions meet food, water and power thresholds.",13,ACCENT)
+	for entry in sim.log_entries.slice(0,12):
+		label(c,entry.text,12,MUTED).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+
+func confirm_upgrade():
+	if selected.x<0:return
+	var tile=sim.get_tile(region,selected)
+	if tile.is_empty() or tile.remaining>0 or tile.level>=sim.maximum_scale(tile.id):
+		set_toast("Select an operational building below maximum scale.")
+		return
+	var d=sim.catalog[tile.id]
+	var dialog=ConfirmationDialog.new()
+	var parcel=selected
+	var index=region
+	dialog.title="Expand "+d.name+"?"
+	dialog.dialog_text="Scale %d → %d • $%.2fM • %d days • 85%% of base materials"%[tile.level,tile.level+1,d.cost*.88,maxi(2,int(d.days*.45))]
+	dialog.confirmed.connect(func():
+		set_toast(sim.upgrade(index,parcel))
+		dialog.queue_free())
+	dialog.canceled.connect(dialog.queue_free)
+	root.add_child(dialog)
+	dialog.popup_centered()
+
+func road_plan(start:Vector2i,end:Vector2i,code:float)->Dictionary:
+	var plan={"points":[],"cost":0.0,"error":""}
+	var point=start
+	var required={}
+	while point!=end:
+		if point.x!=end.x:point.x+=signi(end.x-point.x)
+		else:point.y+=signi(end.y-point.y)
+		if sim.get_tile(region,point).get("id","")=="road":continue
+		plan.error=sim.placement_error(region,point,"road",1,code)
+		if plan.error!="":return plan
+		plan.points.append(point)
+		plan.cost+=sim.construction_cost(region,"road",1,code)
+		var materials=sim.catalog.road.materials
+		for key in materials:
+			required[key]=required.get(key,0.0)+materials[key]*code
+			if required[key]>sim.regions[region].inventory.get(key,0):
+				plan.error="Not enough "+key+" for the route."
+				return plan
+	if plan.cost>sim.cash:plan.error="Insufficient capital for the route."
+	if plan.points.is_empty():plan.error="No new road parcels."
+	return plan
+
+func confirm_road(start:Vector2i,end:Vector2i):
+	var code=code_factor()
+	var plan=road_plan(start,end,code)
+	if plan.error!="":
+		set_toast(plan.error)
+		return
+	var dialog=ConfirmationDialog.new()
+	dialog.title="Build connected roads?"
+	dialog.dialog_text="%d new parcels • horizontal first, then vertical • $%.2fM"%[plan.points.size(),plan.cost]
+	var index=region
+	dialog.confirmed.connect(func():
+		dialog.queue_free()
+		var current=road_plan(start,end,code)
+		if index!=region or current.error!="" or current.points!=plan.points or current.cost!=plan.cost:
+			set_toast("Route changed. Review before building.")
+			return
+		bulk_update=true
+		var count=0
+		for parcel in current.points:
+			var result=sim.build(region,parcel,"road",1,code)
+			if not result.begins_with("Construction queued"):break
+			count+=1
+		bulk_update=false
+		update_all(true)
+		set_toast("Queued %d of %d road parcels."%[count,current.points.size()]))
+	dialog.canceled.connect(dialog.queue_free)
+	root.add_child(dialog)
+	dialog.popup_centered()

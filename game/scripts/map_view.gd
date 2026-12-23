@@ -76,6 +76,8 @@ var pedestrian_count:int=0
 var transit_count:int=0
 var rotors:Array=[]
 var dragging=false
+const Models=preload("res://scripts/asset_registry.gd")
+var controls=preload("res://scripts/camera_controller.gd").new()
 var last=Vector2.ZERO
 var quality=1
 var animate=true
@@ -151,7 +153,24 @@ func position_camera():
 	camera.position=target+Vector3(sin(yaw)*distance*cos(pitch),distance*sin(pitch),cos(yaw)*distance*cos(pitch))
 	camera.look_at_from_position(camera.position,target,Vector3.UP)
 
+func zoom_at(pixel:Vector2,factor:float):
+	controls.stop()
+	var plane=Plane(Vector3.UP,target.y)
+	var before=plane.intersects_ray(camera.project_ray_origin(pixel),camera.project_ray_normal(pixel))
+	var power=controls.options.zoom*(-1 if controls.options.invert_zoom else 1)
+	change_zoom(pow(clampf(factor,.25,4),power))
+	var after=plane.intersects_ray(camera.project_ray_origin(pixel),camera.project_ray_normal(pixel))
+	if before!=null and after!=null and before.distance_to(target)<100:
+		target+=before-after
+		clamp_target()
+
+func clamp_target():
+	target.x=clampf(target.x,-26,26)
+	target.z=clampf(target.z,-26,26)
+	position_camera()
+
 func change_zoom(factor:float):
+	controls.transition.clear()
 	zoom=clampf(zoom*factor,2.4,64)
 	position_camera()
 
@@ -175,11 +194,10 @@ func pan_by(delta:Vector2):
 	var right=camera.global_transform.basis.x
 	var forward=camera.global_transform.basis.y
 	right.y=0;forward.y=0
-	target-=right.normalized()*delta.x*zoom/550
-	target+=forward.normalized()*delta.y*zoom/550
-	target.x=clampf(target.x,-26,26)
-	target.z=clampf(target.z,-26,26)
-	position_camera()
+	var scale_per_pixel=zoom/maxf(1,get_viewport().size.y)
+	target-=right.normalized()*delta.x*scale_per_pixel
+	target+=forward.normalized()*delta.y*scale_per_pixel/maxf(.35,sin(pitch))
+	clamp_target()
 
 func map_position(p:Vector2i)->Vector3:
 	return Vector3((p.x-9.5)*TILE,height_grid.get(sim.key(p),0.0),(p.y-9.5)*TILE)
@@ -571,6 +589,7 @@ func refresh_sites():
 			for nk in sim.neighbor_keys.get(k,[]):
 				var other=r.tiles.get(nk,{})
 				site_sig+=":"+str(other.id) if not other.is_empty() and (other.remaining<=0 or other.get("upgrade_pending",false)) else ":-"
+		site_sig+=":"+str(t.get("orientation",0))
 		new_signatures[k]=site_sig
 		parts.append(k+":"+site_sig)
 		occupancy.append(k)
@@ -607,6 +626,8 @@ func refresh_sites():
 		if t.id=="road" and not construction:
 			node=road_parcel(r,p)
 			if float(t.condition)<.55:AssetFoundry.box(node,Vector3(.21,.12,.21),Vector3(.78,.12,.78),Color("c45443"))
+		elif quality==2 and Models.MODELS.has(t.id) and not construction and t.level==1 and t.condition>=.55:
+			node=Models.instance(t.id)
 		elif quality==0:node=AssetFoundry.low_detail_site(visual,serial,int(t.level),construction,float(t.condition))
 		else:node=AssetFoundry.site(visual,serial,int(t.level),construction,float(t.condition))
 		node.position=map_position(p)+Vector3(0,.035,0)
@@ -620,6 +641,7 @@ func refresh_sites():
 			var width=1.94 if t.id=="road" else 1.81
 			var base_color=Color("727975") if t.id=="road" else Color("959184")
 			AssetFoundry.box(node,Vector3(width,depth,width),Vector3(0,-depth*.5,0),base_color)
+		node.rotation.y=int(t.get("orientation",0))*PI/2
 		node.name="Site_%d_%d"%[p.x,p.y]
 		if t.get("upgrade_pending",false) or int(t.get("renewal_days",0))>0:
 			AssetFoundry.box(node,Vector3(.065,.85,.065),Vector3(.78,.425,.72),Color("dfaf50"))
@@ -734,49 +756,10 @@ func road_vehicle(a:Vector3,b:Vector3,bus:bool,serial:int,from_key:String="",to_
 	var length=.48 if bus else .56 if truck else .29
 	var body=palette[serial%palette.size()]
 	node.name=("TransitBus" if bus else "CargoTruck" if truck else "PassengerCar")+str(serial)
-	if bus or truck:
-		AssetFoundry.box(node,Vector3(.13,.082,length),Vector3(0,.055,0),body)
-		AssetFoundry.box(node,Vector3(.115,.06,.35 if bus else .15),Vector3(0,.114,.015),Color("476372"))
+	if quality==2:
+		node.add_child(Models.instance("transit_bus" if bus else "cargo_truck" if truck else "compact_car"))
 	else:
-		# Recognizable low sedan profile: chamfered bumpers, hood, tapered
-		# windshield/cabin, deck and narrow painted roof.
-		AssetFoundry.vehicle_shell(node,"compact-lower",[Vector4(-.147,.059,.033,.071),Vector4(-.123,.071,.025,.085),Vector4(-.045,.073,.025,.094),Vector4(.065,.073,.025,.095),Vector4(.126,.070,.029,.087),Vector4(.147,.059,.035,.075)],body)
-		AssetFoundry.vehicle_shell(node,"compact-cabin",[Vector4(-.084,.061,.083,.092),Vector4(-.045,.057,.087,.139),Vector4(.038,.057,.088,.143),Vector4(.092,.060,.087,.095)],Color("476372"))
-		AssetFoundry.vehicle_shell(node,"compact-roof",[Vector4(-.046,.049,.137,.142),Vector4(-.032,.054,.139,.147),Vector4(.037,.054,.140,.146),Vector4(.052,.048,.136,.140)],body.lightened(.055))
-		for side in [-1,1]:
-			AssetFoundry.box(node,Vector3(.006,.035,.009),Vector3(side*.057,.115,.012),body)
-			AssetFoundry.box(node,Vector3(.022,.012,.020),Vector3(side*.076,.100,-.053),body)
-			AssetFoundry.box(node,Vector3(.004,.013,.029),Vector3(side*.072,.084,.031),Color("394a51"))
-		AssetFoundry.box(node,Vector3(.111,.012,.008),Vector3(0,.048,-.146),Color("505b5c"))
-		AssetFoundry.box(node,Vector3(.111,.012,.008),Vector3(0,.048,.146),Color("505b5c"))
-	if truck:
-		AssetFoundry.box(node,Vector3(.125,.13,.32),Vector3(0,.137,.08),Color("c4bea6"))
-		for line in range(5):AssetFoundry.box(node,Vector3(.13,.115,.008),Vector3(0,.135,-.04+line*.06),Color("908c7d"))
-		AssetFoundry.box(node,Vector3(.121,.045,.12),Vector3(0,.134,-.20),Color("476372"))
-	elif bus:
-		for k in range(4):
-			AssetFoundry.box(node,Vector3(.121,.048,.054),Vector3(0,.115,-.12+k*.083),Color("748d99"))
-		AssetFoundry.box(node,Vector3(.11,.013,.42),Vector3(0,.15,0),Color("c9d3cc"))
-	if bus or truck:
-		# Forward-facing glazing, mirrors, grille, door seams and marker lights.
-		var front=-length*.50
-		AssetFoundry.box(node,Vector3(.111,.056,.012),Vector3(0,.113,front+.024),Color("486575"))
-		AssetFoundry.box(node,Vector3(.116,.022,.009),Vector3(0,.057,front-.002),Color("414d54"))
-		for side in [-1,1]:
-			AssetFoundry.box(node,Vector3(.026,.022,.016),Vector3(side*.079,.123,front+.044),Color("737e7e"))
-			AssetFoundry.box(node,Vector3(.005,.051,.008),Vector3(side*.063,.099,front+.081),Color("46555a"))
-			AssetFoundry.box(node,Vector3(.010,.013,.014),Vector3(side*.065,.062,front+.095),Color("d7a34f"))
-		if bus:
-			AssetFoundry.box(node,Vector3(.008,.082,.064),Vector3(.066,.091,front+.092),Color("3b505a"))
-			AssetFoundry.box(node,Vector3(.008,.082,.004),Vector3(.071,.091,front+.091),Color("9aa5a0"))
-	for side in [-1,1]:
-		for end in [-1,1]:
-			var tire=AssetFoundry.cyl(node,.027,.031,Vector3(side*.066,.039,end*length*.29),Color("282d31"))
-			tire.rotation.z=PI/2
-			var hub=AssetFoundry.cyl(node,.013,.008,Vector3(side*.084,.039,end*length*.29),Color("a3aca9"))
-			hub.rotation.z=PI/2
-		AssetFoundry.box(node,Vector3(.032,.022,.012),Vector3(side*.044,.069,-length*.50),Color("e6ddbd")).material_override=AssetFoundry.lamp_material(false)
-		AssetFoundry.box(node,Vector3(.026,.018,.012),Vector3(side*.044,.069,length*.50),Color("ac433b"))
+		procedural_vehicle(node,bus,truck,body,length)
 	node.basis=Basis.looking_at(b-a,Vector3.UP)
 	var phase=float(serial%7)/7
 	node.position=a.lerp(b,phase)
@@ -1120,23 +1103,39 @@ func select(p:Vector2i):
 
 func input_event(event:InputEvent):
 	if event is InputEventMagnifyGesture:
-		change_zoom(1.0/maxf(.1,event.factor))
+		zoom_at(event.position,1.0/maxf(.1,event.factor))
 	elif event is InputEventPanGesture:
-		change_zoom(pow(1.12,clampf(event.delta.y,-4,4)))
+		controls.stop()
+		pan_by(event.delta*controls.options.pan*(24 if controls.options.invert_swipe else -24))
 	elif event is InputEventMouseButton:
-		if event.button_index==MOUSE_BUTTON_WHEEL_UP and event.pressed:change_zoom(.86)
-		elif event.button_index==MOUSE_BUTTON_WHEEL_DOWN and event.pressed:change_zoom(1.16)
+		if event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN] and event.pressed:
+			var amount=event.factor if event.factor>0 else 1.0
+			zoom_at(event.position,pow(.86,amount if event.button_index==MOUSE_BUTTON_WHEEL_UP else -amount))
 		elif event.button_index in [MOUSE_BUTTON_RIGHT,MOUSE_BUTTON_MIDDLE]:
-			dragging=event.pressed;last=event.position
+			controls.stop()
+			dragging=event.pressed
+			last=event.position
 		elif event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
 			var p=pick(event.position)
-			if p.x>=0:select(p);parcel_clicked.emit(p)
+			if p.x>=0:
+				select(p)
+				parcel_clicked.emit(p)
+				if event.double_click and not building_mode:controls.preset(self,1)
 	elif event is InputEventMouseMotion:
-		if dragging:pan_by(event.position-last)
+		if dragging:
+			if not event.button_mask & (MOUSE_BUTTON_MASK_RIGHT|MOUSE_BUTTON_MASK_MIDDLE):
+				dragging=false
+			elif event.shift_pressed:
+				var motion=(event.position-last)*.006*controls.options.rotation
+				yaw-=motion.x
+				pitch=clampf(pitch+motion.y,.18,1.48)
+				position_camera()
+			else:pan_by((event.position-last)*controls.options.pan)
 		last=event.position
 		parcel_hovered.emit(pick(event.position))
 
 func rotate_map():
+	controls.stop()
 	yaw+=PI/4
 	position_camera()
 
@@ -1317,6 +1316,11 @@ func animate_street(delta:float):
 					v.turn={};v.turns+=1
 					node.basis=Basis.looking_at(v.b-v.a,Vector3.UP)
 				continue
+			# Visual stops never mutate freight balances or passenger counts.
+			if v.get("stop_time",0.0)>0:
+				v.stop_time=maxf(0,v.stop_time-dt)
+				v.velocity=0.0
+				continue
 			var step=dt*float(v.get("speed",.22))
 			var seg_length=maxf(.001,v.a.distance_to(v.b))
 			var gap=lane_gap(v,v,float(v.phase),distances)
@@ -1324,6 +1328,11 @@ func animate_street(delta:float):
 			if visual_signals.has(v.junction) and float(v.phase)<=.82 and float(v.phase)+step>.82:
 				var sc=visual_signals[v.junction]
 				if int(sc.axis)!=int(v.axis) or int(sc.next)>=0:step=maxf(0,.82-float(v.phase))
+			if (v.get("bus",false) or v.get("truck",false)) and v.phase<.56 and v.phase+step>=.56:
+				var stops=["bus","intermodal_terminal"] if v.get("bus",false) else ["port","freight","intermodal_terminal"]
+				if road_service_near(sim.regions[region],sim.coords(v.junction),stops):
+					step=.56-v.phase
+					v.stop_time=1.6 if v.get("bus",false) else 2.2
 			var next_phase=minf(1.0,float(v.phase)+step)
 			v.phase=next_phase;v.velocity=step/maxf(.0001,dt)*seg_length
 			node.position=v.a.lerp(v.b,v.phase)
@@ -1335,6 +1344,11 @@ func animate_street(delta:float):
 					v.turn={"a":v.b,"b":edge.a,"control":control,"edge":edge,"t":0.0,"distance":v.b.distance_to(control)+control.distance_to(edge.a)}
 					turning[v.junction]=true
 		else:
+			# Visual stops never mutate freight balances or passenger counts.
+			if v.get("stop_time",0.0)>0:
+				v.stop_time=maxf(0,v.stop_time-dt)
+				v.velocity=0.0
+				continue
 			var step=dt*float(v.get("speed",.22))
 			if v.get("kind","")=="local_loop":
 				v.phase=fmod(float(v.phase)+step,1.0)
@@ -1436,3 +1450,48 @@ func update_plumes(delta:float):
 		if count>=MAX_PLUME_PARTICLES:break
 	mm.visible_instance_count=count
 	plume_root.visible=count>0
+
+func procedural_vehicle(node:Node3D,bus:bool,truck:bool,body:Color,length:float):
+	if bus or truck:
+		AssetFoundry.box(node,Vector3(.13,.082,length),Vector3(0,.055,0),body)
+		AssetFoundry.box(node,Vector3(.115,.06,.35 if bus else .15),Vector3(0,.114,.015),Color("476372"))
+	else:
+		# Recognizable low sedan profile: chamfered bumpers, hood, tapered
+		# windshield/cabin, deck and narrow painted roof.
+		AssetFoundry.vehicle_shell(node,"compact-lower",[Vector4(-.147,.059,.033,.071),Vector4(-.123,.071,.025,.085),Vector4(-.045,.073,.025,.094),Vector4(.065,.073,.025,.095),Vector4(.126,.070,.029,.087),Vector4(.147,.059,.035,.075)],body)
+		AssetFoundry.vehicle_shell(node,"compact-cabin",[Vector4(-.084,.061,.083,.092),Vector4(-.045,.057,.087,.139),Vector4(.038,.057,.088,.143),Vector4(.092,.060,.087,.095)],Color("476372"))
+		AssetFoundry.vehicle_shell(node,"compact-roof",[Vector4(-.046,.049,.137,.142),Vector4(-.032,.054,.139,.147),Vector4(.037,.054,.140,.146),Vector4(.052,.048,.136,.140)],body.lightened(.055))
+		for side in [-1,1]:
+			AssetFoundry.box(node,Vector3(.006,.035,.009),Vector3(side*.057,.115,.012),body)
+			AssetFoundry.box(node,Vector3(.022,.012,.020),Vector3(side*.076,.100,-.053),body)
+			AssetFoundry.box(node,Vector3(.004,.013,.029),Vector3(side*.072,.084,.031),Color("394a51"))
+		AssetFoundry.box(node,Vector3(.111,.012,.008),Vector3(0,.048,-.146),Color("505b5c"))
+		AssetFoundry.box(node,Vector3(.111,.012,.008),Vector3(0,.048,.146),Color("505b5c"))
+	if truck:
+		AssetFoundry.box(node,Vector3(.125,.13,.32),Vector3(0,.137,.08),Color("c4bea6"))
+		for line in range(5):AssetFoundry.box(node,Vector3(.13,.115,.008),Vector3(0,.135,-.04+line*.06),Color("908c7d"))
+		AssetFoundry.box(node,Vector3(.121,.045,.12),Vector3(0,.134,-.20),Color("476372"))
+	elif bus:
+		for k in range(4):
+			AssetFoundry.box(node,Vector3(.121,.048,.054),Vector3(0,.115,-.12+k*.083),Color("748d99"))
+		AssetFoundry.box(node,Vector3(.11,.013,.42),Vector3(0,.15,0),Color("c9d3cc"))
+	if bus or truck:
+		# Forward-facing glazing, mirrors, grille, door seams and marker lights.
+		var front=-length*.50
+		AssetFoundry.box(node,Vector3(.111,.056,.012),Vector3(0,.113,front+.024),Color("486575"))
+		AssetFoundry.box(node,Vector3(.116,.022,.009),Vector3(0,.057,front-.002),Color("414d54"))
+		for side in [-1,1]:
+			AssetFoundry.box(node,Vector3(.026,.022,.016),Vector3(side*.079,.123,front+.044),Color("737e7e"))
+			AssetFoundry.box(node,Vector3(.005,.051,.008),Vector3(side*.063,.099,front+.081),Color("46555a"))
+			AssetFoundry.box(node,Vector3(.010,.013,.014),Vector3(side*.065,.062,front+.095),Color("d7a34f"))
+		if bus:
+			AssetFoundry.box(node,Vector3(.008,.082,.064),Vector3(.066,.091,front+.092),Color("3b505a"))
+			AssetFoundry.box(node,Vector3(.008,.082,.004),Vector3(.071,.091,front+.091),Color("9aa5a0"))
+	for side in [-1,1]:
+		for end in [-1,1]:
+			var tire=AssetFoundry.cyl(node,.027,.031,Vector3(side*.066,.039,end*length*.29),Color("282d31"))
+			tire.rotation.z=PI/2
+			var hub=AssetFoundry.cyl(node,.013,.008,Vector3(side*.084,.039,end*length*.29),Color("a3aca9"))
+			hub.rotation.z=PI/2
+		AssetFoundry.box(node,Vector3(.032,.022,.012),Vector3(side*.044,.069,-length*.50),Color("e6ddbd")).material_override=AssetFoundry.lamp_material(false)
+		AssetFoundry.box(node,Vector3(.026,.018,.012),Vector3(side*.044,.069,length*.50),Color("ac433b"))

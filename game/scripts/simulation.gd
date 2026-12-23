@@ -579,7 +579,7 @@ func construction_cost(i:int,id:String,level:int,code:float)->float:
 	# Land purchase is a fraction of the site cost and responds to regional desirability.
 	return float(catalog[id].cost)*level*code*(.90+.10*float(regions[i].land_index))
 
-func build(i:int,p:Vector2i,id:String,level:int=1,code:float=1.0)->String:
+func placement_error(i:int,p:Vector2i,id:String,level:int=1,code:float=1.0)->String:
 	if not catalog.has(id): return "Unknown construction type."
 	if not technology_ready(id):return "Research this technology first."
 	if level<1 or level>maximum_scale(id):return "This building type has a smaller maximum cluster scale."
@@ -595,11 +595,20 @@ func build(i:int,p:Vector2i,id:String,level:int=1,code:float=1.0)->String:
 	for g in d.materials:
 		if float(r.inventory.get(g,0)) + .00001 < float(d.materials[g])*level*code:
 			return "Local material shortage: %s. Transfer or import materials first." % g.replace("_"," ")
+	return ""
+
+func build(i:int,p:Vector2i,id:String,level:int=1,code:float=1.0,orientation:int=0)->String:
+	var problem=placement_error(i,p,id,level,code)
+	if problem!="":return problem
+	var r=regions[i]
+	var d=catalog[id]
+	var cost=construction_cost(i,id,level,code)
 	for g in d.materials: r.inventory[g] = maxf(0,float(r.inventory[g])-float(d.materials[g])*level*code)
 	post("Construction assets","Cash",cost,"%s — %s"%[geography[i].name,d.name])
 	var nd = tile(id,maxi(1,int(d.days*sqrt(level))),level)
 	nd.code = clampf(float(d.get("code",.78))*code,.42,1.0)
 	nd.component_day=day
+	if orientation!=0 and id!="road":nd.orientation=posmod(orientation,4)
 	r.tiles[key(p)] = nd
 	if cache.size()==8:cache[i]=null
 	notice("%s: construction started on %s." %[geography[i].name,d.name])
