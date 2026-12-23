@@ -29,3 +29,4 @@ GODOT="${GODOT_BIN:-godot}"
 "$GODOT" --headless --path game --script res://tests/controls_v013.gd -- --controls-smoke-test
 "$GODOT" --headless --path game --script res://tests/city_v013.gd
 "$GODOT" --headless --path game -- --v013-checkpoint-smoke-test
+"$GODOT" --headless --path game --script res://tests/living_v014.gd

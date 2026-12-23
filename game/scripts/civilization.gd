@@ -14,7 +14,7 @@ const PROJECTS=[
 	"Prefabrication|Modular floors|Recycled steel|Site robots|Printed structures",
 	"Data centres|Distributed control|Sensor fusion|Predictive logistics|Industrial AI",
 	"Remote sensing|Weather satellites|Soil mapping|Crop surveys|Orbital observatories"]
-var state={"levels":[0,0,0,0,0,0,0,0,0,0,0,0],"focus":-1,"progress":0,"repository":0.0,"sealed":0.0,"target":0.0,"history":[],"pledge":"","results":[],"stress":"","start":0,"imports":0.0,"food_days":0,"reserve":0.0,"delayed":0,"spoiled":0.0}
+var state={"production":0.0,"total_imports":0.0,"events":[],"recent":[],"difficulty":"Standard","progressive":false,"difficulty_locked":false,"levels":[0,0,0,0,0,0,0,0,0,0,0,0],"focus":-1,"progress":0,"repository":0.0,"sealed":0.0,"target":0.0,"history":[],"pledge":"","results":[],"stress":"","start":0,"imports":0.0,"food_days":0,"reserve":0.0,"delayed":0,"spoiled":0.0}
 
 func level(i:int)->int:
 	return int(state.levels[i])
@@ -30,6 +30,7 @@ func mandate(sim)->float:
 	var met=true
 	for r in sim.regions:
 		if float(r.stats.get(state.pledge,0))<.999:met=false
+	journal(sim.day,"Election • "+state.pledge+(" kept" if met else " missed"))
 	state.results.append([sim.day,state.pledge,met])
 	if state.results.size()>64:state.results.pop_front()
 	return .04 if met else -.12
@@ -42,6 +43,7 @@ func tick(sim):
 		if state.progress>=365*(level(i)+1):
 			state.levels[i]+=1
 			state.progress=0
+			journal(sim.day,PROJECTS[i].split("|")[level(i)-1])
 			sim.notice(BRANCHES[i]+" • research completed")
 			if level(i)==5:state.focus=-1
 	if state.repository>state.sealed and sim.hazardous_stored>0:
@@ -50,7 +52,6 @@ func tick(sim):
 			sim.post("Waste expense","Cash",tonnes*.0001,"Permanent isolation")
 			sim.hazardous_stored-=tonnes
 			state.sealed+=tonnes
-	state.imports+=sim.external_food_today
 	if sim.stats.food<.999:state.food_days+=1
 	if sim.day%365==0:
 		state.history.append([sim.day,sim.stats.pop,sim.cash,sim.stats.food,sim.stats.power,sim.stats.water,sim.stats.poverty,sim.hazardous_stored,state.imports])
@@ -60,3 +61,59 @@ func tick(sim):
 func quality(r)->float:
 	var s=r.stats
 	return .15*s.food+.15*minf(1,s.housing/maxf(1,r.pop))+.15*s.employment+.1*s.health+.1*float(s.get("education",0))+.1*s.power+.1*(1-clampf(r.air,0,1))+.05*s.water+.05*s.sanitation+.05*(1-s.poverty)
+
+func acquire(sim,index:int)->String:
+	var r=sim.regions[index]
+	if sim.cash<2500:return "Insufficient public capital."
+	if not r.has("land_rights"):r.land_rights={}
+	if r.land_rights.size()>=12:return "Regional reclamation limit reached."
+	for k in sim.parcel_coords:
+		var p=sim.parcel_coords[k]
+		if sim.terrain(index,p)=="land" or r.tiles.has(k):continue
+		if sim.geography[index].terrain=="river":continue
+		var eligible=false
+		var conflicts=false
+		for neighbor in sim.neighbor_keys[k]:
+			if not sim.parcel_coords.has(neighbor):continue
+			var adjacent=sim.parcel_coords[neighbor]
+			if sim.terrain(index,adjacent)=="land":eligible=true
+			if r.tiles.has(neighbor) and sim.catalog[r.tiles[neighbor].id].get("shore",false):conflicts=true
+		if not eligible or conflicts:continue
+		sim.post("Construction assets","Cash",2500,"Prepare parcel "+k)
+		r.land_rights[k]=true
+		sim.refresh_land()
+		sim.changed.emit()
+		return "Prepared new land at "+k
+	return "No suitable unprotected shore or hillside."
+
+func fund(sim,index:int,action:String)->String:
+	var amount=1000.0
+	if action=="release":
+		amount=minf(amount,state.reserve)
+		if amount<=0:return "No reserve to release."
+		sim.post("Cash","Reserve deposits",amount,"Emergency release")
+		state.reserve-=amount
+	elif sim.cash<amount:return "Insufficient funds."
+	elif action=="reserve":
+		sim.post("Reserve deposits","Cash",amount,"Ring-fenced emergency reserve")
+		state.reserve+=amount
+	elif action=="grant":
+		sim.regional_systems.ensure(sim.regions[index])
+		var g=sim.regions[index].government
+		sim.post("Regional equalization grants","Cash",amount,"Development grant")
+		g.cash+=amount
+		g.grants+=amount
+	else:return "Unknown funding action."
+	sim.changed.emit()
+	return "Treasury transfer completed."
+
+func record_day(sim):
+	state.imports+=sim.external_food_today
+	state.total_imports+=sim.external_food_today
+	if sim.day%30==0:
+		state.recent.append([sim.day,sim.stats.pop,sim.cash,sim.stats.food,sim.stats.power,sim.stats.water,sim.stats.poverty,sim.hazardous_stored,state.imports])
+		if state.recent.size()>120:state.recent.pop_front()
+
+func journal(day:int,event:String):
+	state.events.append([day,event])
+	if state.events.size()>200:state.events.pop_front()

@@ -210,5 +210,167 @@
     "start": "mature",
     "goal": "extended",
     "threshold": 365000
+  },
+  {
+    "id": "harvest14",
+    "name": "The Last Harvest",
+    "description": "Repeated drought and 80% less external food. Finish with 99.9% food coverage.",
+    "days": 3650,
+    "start": "mature",
+    "goal": "food",
+    "threshold": 0.999,
+    "market": "food",
+    "multiplier": 0.2,
+    "hazards": [
+      "Drought"
+    ],
+    "regions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interval": 45
+  },
+  {
+    "id": "closed14",
+    "name": "Closed Borders",
+    "description": "No external market purchases. Restore food coverage to 99.9%.",
+    "days": 1825,
+    "start": "mature",
+    "goal": "food",
+    "threshold": 0.999,
+    "market": "all",
+    "multiplier": 0
+  },
+  {
+    "id": "blackout14",
+    "name": "The Great Blackout",
+    "description": "Restore 99.9% grid coverage despite rolling blackouts and earthquakes.",
+    "days": 1825,
+    "start": "mature",
+    "goal": "power",
+    "threshold": 0.999,
+    "hazards": [
+      "Blackout",
+      "Earthquake"
+    ],
+    "regions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interval": 45
+  },
+  {
+    "id": "oil14",
+    "name": "A World Without Oil",
+    "description": "Maintain 99.9% power with external fossil fuel supplies suspended.",
+    "days": 7300,
+    "start": "mature",
+    "goal": "power",
+    "threshold": 0.999,
+    "market": "fuel",
+    "multiplier": 0
+  },
+  {
+    "id": "water14",
+    "name": "The Water Crisis",
+    "description": "Restore 99.9% drinking water access during rotating drought and heat waves.",
+    "days": 9125,
+    "start": "mature",
+    "goal": "water",
+    "threshold": 0.999,
+    "hazards": [
+      "Drought",
+      "Heat wave"
+    ],
+    "regions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interval": 45
+  },
+  {
+    "id": "circular14",
+    "name": "The Circular Civilization",
+    "description": "Bring waste pressure below 2% in a closed external market.",
+    "days": 10950,
+    "start": "mature",
+    "goal": "waste",
+    "threshold": 0.02,
+    "market": "all",
+    "multiplier": 0
+  },
+  {
+    "id": "growth14",
+    "name": "Ten Billion Tomorrow",
+    "description": "Set the Council target to ten billion and reach it within 250 years.",
+    "days": 91250,
+    "start": "mature",
+    "goal": "pop",
+    "threshold": 10000000000.0
+  },
+  {
+    "id": "millennium14",
+    "name": "The Second Millennium",
+    "description": "Finish with a century of sustained qualifying days under recurring shocks.",
+    "days": 365000,
+    "start": "mature",
+    "goal": "extended",
+    "threshold": 36500,
+    "hazards": [
+      "Earthquake",
+      "Fire",
+      "Drought",
+      "Flood"
+    ],
+    "regions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interval": 45
+  },
+  {
+    "id": "depression14",
+    "name": "The Great Depression",
+    "description": "Recover to 90% employment with 80% less external market supply and high interest.",
+    "days": 5475,
+    "start": "mature",
+    "goal": "employment",
+    "threshold": 0.9,
+    "market": "all",
+    "multiplier": 0.2,
+    "rate": 0.15
+  },
+  {
+    "id": "green14",
+    "name": "The Green World",
+    "description": "Hold both population-weighted pollution and waste at 3% or less.",
+    "days": 18250,
+    "start": "mature",
+    "goal": "green",
+    "threshold": 0.03
   }
 ]

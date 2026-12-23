@@ -9,6 +9,10 @@ var calm:AudioStreamPlayer
 var urgent:AudioStreamPlayer
 var surf:AudioStreamPlayer
 var works:AudioStreamPlayer
+var alert:AudioStreamPlayer
+var alert_db=-18.0
+var traffic_db=-25.0
+var ui_db=-24.0
 var music_db=-32.0
 
 # Both loops have the same twelve-second meter and share their bass notes.
@@ -43,6 +47,8 @@ func layer(kind:String)->AudioStreamPlayer:
 			value=score(t,kind=="urgent")
 		elif kind=="surf":
 			value=(low+noise*.13)*(.35+.28*sin(TAU*t/3))
+		elif kind=="alert":
+			value=.16*sin(TAU*(440 if t<.28 else 330)*t)*exp(-8*fmod(t,.28)) if t<.56 else 0.0
 		elif kind=="works":
 			value=(.35*sin(TAU*145*t)+.42*noise)*exp(-22*fmod(t,.6))
 		elif kind=="traffic":
@@ -65,6 +71,7 @@ func layer(kind:String)->AudioStreamPlayer:
 	return player
 
 func _ready():
+	alert=layer("alert")
 	rain=layer("rain")
 	traffic=layer("traffic")
 	chime=layer("confirm")
@@ -78,10 +85,11 @@ func update_mix(world,db:float,delta:float):
 	var density=minf(1,world.road_count/8.0)
 	var factor=1-exp(-3*delta)
 	rain.volume_db=lerpf(rain.volume_db,maxf(-80,db+linear_to_db(world.weather_amount)),factor)
-	traffic.volume_db=lerpf(traffic.volume_db,maxf(-80,db+linear_to_db(near*density)),factor)
-	chime.volume_db=db
+	traffic.volume_db=lerpf(traffic.volume_db,maxf(-80,traffic_db+linear_to_db(near*density) if traffic_db>-60 else -80),factor)
+	chime.volume_db=ui_db if ui_db>-60 else -80
 	var region=world.sim.regions[world.region]
 	var risk=1.0 if region.hazard!="" else clampf((1.0-minf(region.stats.food,minf(region.stats.water,region.stats.power)))*12,0,1)
+	alert.volume_db=alert_db if alert_db>-60 and region.hazard!="" else -80
 	var mix=1-exp(-delta*.7)
 	var music=0.0 if music_db<=-60 else db_to_linear(music_db)
 	calm.volume_db=lerpf(calm.volume_db,maxf(-80,linear_to_db(music*sqrt(1.0-risk))),mix)
@@ -93,6 +101,6 @@ func update_mix(world,db:float,delta:float):
 	works.volume_db=lerpf(works.volume_db,db-3 if active and near>.3 else -80.0,factor)
 
 func _exit_tree():
-	for player in [rain,traffic,chime,calm,urgent,surf,works]:
+	for player in [rain,traffic,chime,calm,urgent,surf,works,alert]:
 		player.stop()
 		player.stream=null

@@ -1,6 +1,7 @@
 extends RefCounted
 
 const DEFAULTS = {
+	"tilt_up":[KEY_PAGEUP],"tilt_down":[KEY_PAGEDOWN],"living":[KEY_F8],"guide":[KEY_F1],"policy":[KEY_F2],"grid":[KEY_F4],"civilization":[KEY_F6],
 	"west":[KEY_A,KEY_LEFT], "east":[KEY_D,KEY_RIGHT],
 	"north":[KEY_W,KEY_UP], "south":[KEY_S,KEY_DOWN],
 	"turn_left":[KEY_Q], "turn_right":[KEY_E], "rotate":[KEY_R],
@@ -91,10 +92,11 @@ func preset(m,level:int):
 		for key in initial:m.set(key,initial[key])
 		m.position_camera()
 
-func follow(m)->bool:
+func follow(m,walking:bool=false)->bool:
 	var closest=INF
 	stop()
 	for actor in m.vehicles:
+		if walking and actor.get("kind","")!="walk":continue
 		if not is_instance_valid(actor.node):continue
 		var distance=m.target.distance_squared_to(actor.node.global_position)
 		if distance<closest:

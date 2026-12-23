@@ -256,7 +256,7 @@ func terrain_color(x:float,z:float,h:float)->Color:
 func create_land():
 	# High resolution smooth indexed terrain: each sample is evaluated only once.
 	# The old grid evaluated each triangle corner independently.
-	var cache_key=str(region)+":"+str(quality==0)
+	var cache_key=str(region)+":"+str(quality==0)+":"+str(sim.regions[region].get("land_rights",{}).keys())
 	var mesh:ArrayMesh
 	if terrain_cache.has(cache_key):
 		mesh=terrain_cache[cache_key];terrain_cache_hits+=1
@@ -656,13 +656,8 @@ func refresh_sites():
 				AssetFoundry.box(node,Vector3(1.22,.05,1.22),Vector3(0,.13+floor_index*.18,0),Color("bdc4c4"))
 			if stage>=3:
 				AssetFoundry.box(node,Vector3(1.21,.47,.07),Vector3(0,.38,.59),Color("bc8665"))
-		elif quality>0 and d.category in ["Housing","Manufacturing","Services"]:
-			var trim=Color(["446371","cc7547","527f72","f4cb79","884352","397899","73679a"][serial%7])
-			var width=.24+.05*(serial%4)
-			AssetFoundry.box(node,Vector3(width,.045,.21),Vector3(.0,.24,.79),trim)
-			for side in [-1,1]:
-				AssetFoundry.box(node,Vector3(.025,.19,.025),Vector3(side*width*.45,.145,.86),trim)
-			if t.level>3:AssetFoundry.box(node,Vector3(.16,.3,.14),Vector3(.76,.19,.72),Color("667d83"))
+		elif quality>0 and t.id!="road":
+			preload("res://scripts/frontage.gd").apply(node,d.category,serial+region*47)
 		node.position=map_position(p)+Vector3(0,.035,0)
 		# Retaining platform meets the lowest nearby terrain so slabs never appear suspended.
 		var lowest=node.position.y
@@ -1108,6 +1103,16 @@ func update_overlay(mode:String):
 			elif mode=="Water": c=Color("bd7953").lerp(Color("4fb1cb"),r.stats.water)
 			elif mode=="Power": c=Color("b3644c").lerp(Color("e3ce6c"),r.stats.power)
 			elif mode=="Air quality": c=Color("79b783").lerp(Color("b16a54"),clampf(r.air+(.3 if not t.is_empty() and sim.catalog[t.id].category in ["Manufacturing","Extraction","Power"] else 0),0,1))
+			elif mode=="Housing":
+				var capacity=0.0 if t.is_empty() else float(sim.catalog[t.id].get("housing",0))*t.level
+				c=Color("344956").lerp(Color("7ef7ba"),clampf(capacity/10000000,0,1))
+			elif mode=="Traffic":
+				c=Color("3f5961") if t.get("id","")!="road" else Color("78c8a1").lerp(Color("cf623c"),clampf(r.stats.traffic,0,1))
+			elif mode=="Flood risk":c=Color("699273").lerp(Color("e06242"),1.0 if sim.shore(region,p) else clampf(.5-map_position(p).y,0,.6))
+			elif mode=="Soil":c=Color("d07c51").lerp(Color("63c399"),clampf(r.soil*r.soil_organic,0,1))
+			elif mode in ["Food","Employment","Healthcare","Education"]:
+				var field="health" if mode=="Healthcare" else mode.to_lower()
+				c=Color("b64f38").lerp(Color("65d7a7"),clampf(r.stats.get(field,0),0,1))
 			c.a=.18 if mode=="Terrain" else .46
 			data.append([Transform3D(Basis.IDENTITY,map_position(p)+Vector3(0,.19,0)),c])
 	make_instances(overlay_root,mesh,data,Color.WHITE)
@@ -1420,6 +1425,10 @@ func animate_street(delta:float):
 					var night=daylight and visual_clock>.53
 					var rush=daylight and (absf(visual_clock-.07)<.055 or absf(visual_clock-.42)<.055)
 					node.visible=not night or v.serial%4==0
+					if daylight and v.role=="student":
+						node.visible=sim.day%7<5 and visual_clock<.46
+						if visual_clock>.14 and visual_clock<.32:node.visible=false
+					if v.role=="visitor" and sim.regions[region].hazard!="":node.visible=false
 					if v.pause>0:
 						v.pause=maxf(0,v.pause-dt)
 						continue

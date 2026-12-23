@@ -24,14 +24,19 @@ def run(name):
     state=json.loads(save.read_text())
     assert state['day']==report['end_day']==start+365*years and report['start_day']==start
     assert state['outlook']['civic']['stress']==env['V014_STRESS']
+    assert report['difficulty']=='Standard' and len(state['outlook']['civic']['history'])==years
+    assert sum(report['blocked_reasons'].values())==report['blocked']
+    assert sum(report['built_by_type'].values())==report['constructed']
+    assert sum('FINAL '+str(years*365)+' days;' in x for x in lines)==1
     assert [int(x.split()[3]) for x in lines if x.startswith('YEAR ')]==list(range(start+365,state['day']+1,365))
     assert not status and not report['invariant_issues'] and not any('ERROR' in x for x in lines)
-    result={k:report[k] for k in ['start_day','end_day','threshold_failure_days','minimum_population','peak_population','min_food','min_water','min_power','blocked','constructed','upgrade_orders','invariant_issues']}
+    result={k:report[k] for k in ['start_day','end_day','threshold_failure_days','minimum_population','peak_population','min_food','min_water','min_power','imports_t','food_output_t','blocked','constructed','upgrade_orders','invariant_issues']}
     result.update(years=years,population=sum(r['pop'] for r in state['regions']),hashes={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in (log,path,save)})
     (folder/'verified.json').write_text(json.dumps(result,indent=2))
     print(name,years,'verified',flush=True)
     return result
 if __name__=='__main__':
+    (out/'revision.txt').write_text(subprocess.check_output(['git','rev-parse','HEAD'],text=True))
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         futures={name:pool.submit(run,name) for name in worlds}
         results={name:f.result() for name,f in futures.items()}

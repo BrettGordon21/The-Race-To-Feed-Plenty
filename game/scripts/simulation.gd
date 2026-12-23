@@ -155,6 +155,7 @@ func market_take(g:String,amount:float)->float:
 		market_day=day
 		market_left=market_config.daily.duplicate()
 		for good in market_left:
+			if outlook.civic.state.difficulty in ["Expert","Realistic"]:market_left[good]*=.75 if outlook.civic.state.difficulty=="Expert" else .5
 			if outlook.civic.state.stress=="trade":market_left[good]*=.1
 			if outlook.civic.state.stress=="food" and good in FOOD_MARKET:market_left[good]*=.1
 		var harvest=(.98+.01*(1+sin(day*TAU/365.0)))*(.75+.25*external_soil)
@@ -194,17 +195,21 @@ func _init():
 			for delta in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,1),Vector2i(0,-1)]:neighbors.append(key(pos+delta))
 			neighbor_keys[key(pos)]=neighbors
 			parcel_coords[key(pos)]=pos
+	reset()
+
+func refresh_land():
+	legal_parcels.clear()
 	for i in range(8):
 		var parcels=[]
 		for k in parcel_coords:
 			var p:Vector2i=parcel_coords[k]
 			if terrain(i,p)=="land":parcels.append([k,p,shore(i,p)])
 		legal_parcels.append(parcels)
-	reset()
 
 func reset(empty_world:bool=false):
 	rng.seed = 718216
 	regions.clear()
+	refresh_land()
 	cache.clear()
 	mobility_cache.clear();freight_cache.clear()
 	groundwater_protection=true;auto_renewal=true;agricultural_contracts=true;external_soil=1;external_food_today=0;external_food_capacity=1.0;external_food_investment=0.0
@@ -533,6 +538,7 @@ func tile(id: String, days: int, level: int=1) -> Dictionary:
 	return {"id":id,"level":level,"remaining":days,"duration":days,"condition":1.0,"activity":1.0,"age":0,"code":catalog[id].get("code",.78)}
 
 func terrain(region: int, p: Vector2i) -> String:
+	if region<regions.size() and regions[region].has("land_rights") and regions[region].land_rights.has(key(p)):return "land"
 	var kind: String = geography[region].terrain
 	if kind == "coastal" and p.x >= 17 + int(1.4*sin(p.y*.7)):
 		return "water"
@@ -1119,6 +1125,10 @@ func simulate_day():
 	day+=1
 	scenario_tick()
 	var stress=outlook.civic.state.stress
+	var difficulty=outlook.civic.state.difficulty
+	if difficulty in ["Hard","Expert","Realistic"] and day%(180 if difficulty=="Hard" else 90)==0:disaster(int(day/90)%8,"random")
+	if difficulty=="Sandbox" and cash<1000000:post("Cash","Sandbox subsidy",1000000,"Sandbox only")
+	if difficulty=="Easy" and day%30==0:post("Cash","Starter subsidy",1000,"Development aid")
 	if stress=="hazards" and day%30==0:disaster(int(day/30)%8,"random")
 	if stress=="depression":
 		for economy_region in regions:economy_region.private.credit=minf(economy_region.private.credit,.5)
@@ -1290,6 +1300,7 @@ func simulate_day():
 		replenish_preserved_food()
 		resilience.replenish(self)
 	outlook.dispatch(self)
+	outlook.civic.record_day(self)
 	ecology_tick()
 	if debt>0:post("Interest expense","Cash",debt*interest_rate/365,"Public debt interest")
 	if day%30==0:
@@ -1434,6 +1445,7 @@ func sim_region(r:Dictionary,v:Dictionary):
 				var variation={"staple":.12,"produce":-.12,"protein":.04,"food_oil":-.06}
 				harvest*=1+float(variation.get(g,0))*crop_phase
 				r.agro_harvest[g]+=harvest
+			if g in RESERVE_RATES:outlook.civic.state.production+=harvest
 			r.inventory[g]+=harvest
 		if meta.recycle_residue:
 			var input_mass=0.0
@@ -1464,6 +1476,9 @@ func sim_region(r:Dictionary,v:Dictionary):
 	# Population consumption in tonnes/day. Nutrition is a fictional population coverage index.
 	var needs={"staple":pop*.00045,"produce":pop*.00030,"protein":pop*.00012,"food_oil":pop*.000035}
 	var diet=0.0
+	var kcal=0.0
+	var protein_g=0.0
+	var nutrition={"staple":[3450,90],"produce":[450,12],"protein":[1800,200],"food_oil":[8840,0]}
 	var min_food=1.0
 	for g in needs:
 		var eaten=consume(r,g,needs[g])
@@ -1472,9 +1487,15 @@ func sim_region(r:Dictionary,v:Dictionary):
 		var released=minf(float(r.emergency_food[g]),maxf(0,float(needs[g])-eaten))
 		r.emergency_food[g]-=released;r.emergency_food_used[g]+=released
 		var coverage=(eaten+released)/maxf(.001,needs[g])
+		var kg=(eaten+released)*1000/maxf(1,pop)
+		kcal+=kg*nutrition[g][0]
+		protein_g+=kg*nutrition[g][1]
 		diet+=coverage*.25
 		min_food=minf(min_food,coverage)
 	r.food_freight_reserve=0.0
+	s.calories=kcal
+	s.protein_g=protein_g
+	s.diet_balance=min_food
 	var food=clampf(diet*.65+min_food*.35,0,1)
 	var cold_coverage=clampf(float(capacity.cold)*power/maxf(1,r.inventory.produce+r.inventory.protein),0,1)
 	var spoil=.006+(1-cold_coverage)*.055
@@ -1541,7 +1562,8 @@ func sim_region(r:Dictionary,v:Dictionary):
 	demographic_tick(r,births,deaths,migration,displaced,mortality_risk)
 	r.age=clampf(float(r.age)+.000001*(health-.5),.10,.35)
 	r.land_index=clampf(.70+transport*.55+float(r.wealth)*.65+(power+water)*.25-float(r.air)*.58-float(r.unrest)*.35+float(capacity.park)*.02,.3,2.5)
-	var revenue=pop*employment*float(r.wealth)*tax_rate*135*clampf(float(r.land_index),.7,1.5)/1000000+float(capacity.income)*employment
+	var local_tax=tax_rate*clampf(.7+.5*r.wealth,.75,1.25) if outlook.civic.state.progressive else tax_rate
+	var revenue=pop*employment*float(r.wealth)*local_tax*135*clampf(float(r.land_index),.7,1.5)/1000000+float(capacity.income)*employment
 	var expenses=pop*(1.2+health*.6+education*.4)/1000000
 	expenses+=c.upkeep
 	# Timed public transport, municipal collection, maintenance and public-service outlay.
@@ -2033,6 +2055,7 @@ func load_game()->String:
 	fuel_used=data.get("fuel_used",{})
 	cargo_routes=data.get("cargo_routes",{})
 	outlook=Outlook.new()
+	refresh_land()
 	outlook.restore(data.get("outlook",{}),0)
 	rng.state=int(data.rng)
 	if not restore_operating_cache(data.get("operating_cache",[])):return "Invalid operating cache."
