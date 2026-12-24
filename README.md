@@ -1,4 +1,4 @@
-# The Race to Feed the World — v0.15.0
+# The Race to Feed the World — v0.16.0
 **Eight billion people. Finite resources. One future.**  
 Infinite Space Technologies
 
@@ -12,19 +12,23 @@ Original playable 3D civilization-management game with eight interconnected fict
 
 ![Agricultural, emergency depot and circular manufacturing models](assets/Resilience_Facilities_Preview.png)
 
-## Play v0.15.0
+## Play v0.16.0
+This development preview adds recovery policies, a staged district expansion, scheduled transit, household samples, field research, 60 campaigns and 19 road profiles. Open F8 to manage recovery or inspect households. See the [preview guide](docs/CONTROLS_V016.md).
+
+![Diamond interchange rendered offline from Godot geometry](assets/Diamond_v016.png)
+
 
 ![Eight-lane motorway and new district kit rendered offline from Godot geometry](assets/Motorway_v015.png)
 
 Install standard Godot 4.8 in Applications on macOS. From a fresh Terminal window, run
 
 ```bash
-git clone --branch feature/v015-resilience https://github.com/BrettGordon21/The-Race-To-Feed-Plenty.git FeedWorld-v015
-cd FeedWorld-v015
+git clone --branch feature/v016-recovery https://github.com/BrettGordon21/The-Race-To-Feed-Plenty.git FeedWorld-v016
+cd FeedWorld-v016
 bash PLAY_MAC.command --preview-profile
 ```
 
-Use **Settings → High detail / imported models** and **Transport → Regional road**. Choose a road profile and drag a route, or click a completed road to see a rebuild quote. **F8** opens the food, resident, environment and civic reports. See the [controls and capacity table](docs/CONTROLS_V015.md).
+Use **Settings → High detail / imported models** and **Transport → Regional road**. Choose a road profile and drag a route, or click a completed road to see a rebuild quote. **F8** opens the food, resident, environment and civic reports. See the [controls and capacity table](docs/CONTROLS_V016.md).
 
 **Explore v0.15 • day 3,005,580** opens the [audited continuation](docs/ACTUAL_V015_AUDIT.txt). The development preview keeps its own save and preferences. The simulation uses representative visual traffic with aggregate passenger and freight accounting. The imported models are original modular variants. Regenerate them from the repository root with `python3 scripts/generate_districts.py`.
 

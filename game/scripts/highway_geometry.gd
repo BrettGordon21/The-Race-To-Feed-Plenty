@@ -19,7 +19,7 @@ static func junction(r,p,sim):
 		exits.append(d)
 	if exits.is_empty():wx=R.WIDTH[own]
 	var size=Vector3(wx,.124,wz)
-	if own==1:AssetFoundry.box(node,size,Vector3.UP*.062,Color("968574"))
+	if own in [1,9]:AssetFoundry.box(node,size,Vector3.UP*.062,Color("968574"))
 	else:AssetFoundry.surface_box(node,size,Vector3.UP*.062,"asphalt")
 	if exits.size()>=3:
 		for d in exits:
@@ -42,7 +42,7 @@ static func junction(r,p,sim):
 	elif exits.size()==2 and exits[0]==-exits[1] and own>=3:
 		var dir=Vector3(exits[0].x,0,exits[0].y)
 		var side=Vector3(-dir.z,0,dir.x)
-		var divided=own in [4,5,6,7]
+		var divided=own in [4,5,6,7,13]
 		if divided:
 			var median=AssetFoundry.box(node,Vector3(.103,.068,.48),Vector3.UP*.145,Color("668649") if own==4 else STEEL)
 			median.basis=Basis.looking_at(dir,Vector3.UP)
@@ -55,16 +55,31 @@ static func deck(view,a:Vector3,b:Vector3,k:int,p:Vector2i):
 	var w=R.WIDTH[k]
 	var side=(b-a).cross(Vector3.UP).normalized()
 	var up=Vector3.UP
-	var divided=k in [4,5,6,7]
+	var divided=k in [4,5,6,7,13]
 	var inner=.075 if divided else .0
 	var outer=w*.5-(.055 if divided else .03)
 	var lanes=int(R.LANES[k]/2)
 	view.route_foundation(a,b,w+.015)
-	var deck_mesh=view.route_strip(a,b,w,.045,Color("968574") if k==1 else Color.WHITE,"" if k==1 else "asphalt")
+	var deck_mesh=view.route_strip(a,b,w,.045,Color("968574") if k in [1,9] else Color.WHITE,"" if k in [1,9] else "asphalt")
 	deck_mesh.set_meta("road_class",k)
 	deck_mesh.set_meta("grade_start",a)
 	deck_mesh.set_meta("grade_end",b)
-	if k==1:
+	if k in [14,15,16,17,18]:
+		var color=Color("963f34") if k==14 else Color("397b65") if k==15 else Color("c9b4a1") if k==16 else Color("494f50")
+		view.route_strip(a+up*.025,b+up*.025,w-.018,.007,color)
+		if k in [15,16]:
+			if view.quality>0:
+				view.pedestrian(a+up*.033,b+up*.033,view.vehicles.size()+1)
+			return
+		if k in [17,18]:
+			var travel=(b-a).normalized()*(1 if k==17 else -1)
+			for sign_dir in [-1,1]:
+				var mid=(a+b)*.5+side*sign_dir*.093+up*.033
+				view.route_strip(mid-travel*.14,mid+travel*.14,.025,.006,WHITE)
+				for arm in [-1,1]:
+					view.route_strip(mid+travel*.14,mid+travel*.03+side*arm*.046,.025,.006,WHITE)
+			return
+	if k in [1,9]:
 		for n in [-3,-1,1,3]:
 			var rut=side*n*.047+up*.024
 			view.route_strip(a+rut,b+rut,.032,.003,Color("857561"))
@@ -86,18 +101,18 @@ static func deck(view,a:Vector3,b:Vector3,k:int,p:Vector2i):
 			var lane=lateral*lerpf(inner,outer,float(n)/lanes)+up*.026
 			for f in [.12,.37,.62,.87]:
 				view.route_strip(a.lerp(b,f)+lane,a.lerp(b,f+.105)+lane,.011,.005,WHITE)
-		if k>=5:
+		if k in [5,6,7,8,12,13]:
 			var rail=lateral*(w*.5-.012)
 			view.route_strip(a+rail+up*.093,b+rail+up*.093,.015,.034,STEEL)
 			for f in [.08,.36,.64,.92]:
 				var base=a.lerp(b,f)+rail
 				AssetFoundry.box(view.transport_root,Vector3(.014,.069,.014),base+up*.055,STEEL)
 				AssetFoundry.box(view.transport_root,Vector3(.017,.009,.017),base+up*.113,GOLD)
-		elif k in [2,3,4]:
+		elif k in [2,3,4,10,11]:
 			var walk=lateral*(w*.5+.068)+up*.01
 			view.route_strip(a+walk,b+walk,.136,.069,Color.WHITE,"paving")
 			if view.quality>0:view.pedestrian(a+walk+up*.035,b+walk+up*.035,view.vehicles.size()+1)
-	if k>=5 and (p.x+p.y)%4==0:
+	if k in [5,6,7,8,12,13] and (p.x+p.y)%4==0:
 		var center=(a+b)*.5
 		for s in [-1,1]:
 			AssetFoundry.box(view.transport_root,Vector3(.029,.53,.029),center+up*.265+side*s*w*.49,STEEL)

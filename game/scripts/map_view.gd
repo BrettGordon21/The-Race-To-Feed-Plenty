@@ -790,7 +790,7 @@ func road_service_near(r:Dictionary,point:Vector2i,ids:Array)->bool:
 
 func register_road(a:Vector3,b:Vector3,from_key:String,to_key:String,bus:bool,kind:int=0):
 	var direction=Vector3(b.x-a.x,0,b.z-a.z).normalized()
-	var inner=.075 if kind in [4,5,6,7] else 0.0
+	var inner=.075 if kind in [4,5,6,7,13] else 0.0
 	var outside=sim.Roads.WIDTH[kind]*.5-(.055 if inner>0 else .03)
 	var offset=outside-(outside-inner)/sim.Roads.LANES[kind]
 	var lane=Vector3(-direction.z,0,direction.x).normalized()*(.12 if kind==0 else offset)
@@ -1003,14 +1003,23 @@ func build_transport(preserve_roads:bool=false):
 							light_head.name="StreetLamp";light_head.material_override=AssetFoundry.lamp_material()
 							if (p.x+p.y+side)%3==0:
 								pedestrian(road_start+offset+Vector3(0,.032,0),road_end+offset+Vector3(0,.032,0),vehicles.size()+1)
-				var bus=road_service_near(r,p,["bus"]) or road_service_near(r,q,["bus"])
+				if kind in [15,16]:continue
+				var bus=kind==14 or road_service_near(r,p,["bus"]) or road_service_near(r,q,["bus"])
 				var from_key=sim.key(p);var to_key=sim.key(q)
 				var truck=not bus and (sim.outlook.throughput(region)>0 or road_service_near(r,p,["freight","port"]) or road_service_near(r,q,["freight","port"]))
+				if kind in [17,18]:
+					if kind==18:
+						var swap=start;start=finish;finish=swap
+						var prev=from_key;from_key=to_key;to_key=prev
+					register_road(start+Vector3.UP*.112,finish+Vector3.UP*.112,from_key,to_key,bus,kind)
+					var one=road_graph[from_key][-1]
+					road_vehicle(one.a,one.b,bus,vehicles.size()+1,from_key,to_key,truck)
+					continue
 				register_road(start+Vector3(0,.112,0),finish+Vector3(0,.112,0),from_key,to_key,bus,kind)
 				register_road(finish+Vector3(0,.112,0),start+Vector3(0,.112,0),to_key,from_key,bus,kind)
 				var forward=road_graph[from_key][-1];var reverse=road_graph[to_key][-1]
 				road_vehicle(forward.a,forward.b,bus,vehicles.size()+1,from_key,to_key,truck)
-				if quality>0:road_vehicle(reverse.a,reverse.b,false,vehicles.size()+4,to_key,from_key,false)
+				if quality>0:road_vehicle(reverse.a,reverse.b,kind==14,vehicles.size()+4,to_key,from_key,false)
 				if quality>0:
 					for lane in range(1,int(sim.Roads.LANES[kind]/2)):
 						for edge in [forward,reverse]:
@@ -1379,8 +1388,10 @@ func next_road(v:Dictionary)->Dictionary:
 	if links.is_empty():return {}
 	var options=[]
 	for link in links:
+		if link.get("kind",0)==14 and not v.get("bus",false):continue
 		if link.to!=v.from:options.append(link)
-	if options.is_empty():options=links
+	if options.is_empty():options=links.filter(func(edge):return edge.get("kind",0)!=14 or v.get("bus",false))
+	if options.is_empty():return {}
 	return lane_edge(options[(int(v.serial)+int(v.turns))%options.size()],v.get("lane",0))
 
 func lane_gap(v:Dictionary,edge:Dictionary,phase:float,distances:Dictionary)->float:

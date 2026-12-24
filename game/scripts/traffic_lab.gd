@@ -5,6 +5,17 @@ extends RefCounted
 const ROAD={"road":true,"bus":true,"freight":true,"port":true,"airport":true,"intermodal_terminal":true}
 const RAIL={"metro":true,"freight":true,"intermodal_terminal":true}
 
+var restrictions={}
+func allows(sim,k,q,mode):
+	if mode not in ["car","bus","truck"]:return true
+	for key in [k,q]:
+		var kind=restrictions.get(key,0)
+		if kind in [15,16] or (kind==14 and mode!="bus"):return false
+		if kind in [17,18]:
+			var d=sim.coords(q)-sim.coords(k)
+			if (d.x+d.y>0)!=(kind==17):return false
+	return true
+
 func find_path(sim:Civilization,nodes:Dictionary,src:String,dst:String,mode:String="walk")->Array:
 	var queue=[src];var previous={src:""};var head=0
 	while head<queue.size():
@@ -15,7 +26,7 @@ func find_path(sim:Civilization,nodes:Dictionary,src:String,dst:String,mode:Stri
 				k=previous[k];path.push_front(k)
 			return path
 		for q in sim.neighbor_keys.get(k,[]):
-			if not nodes.has(q) or previous.has(q):continue
+			if not nodes.has(q) or previous.has(q) or not allows(sim,k,q,mode):continue
 			# A facility or home can be an origin/destination, but a vehicle
 			# cannot use an unrelated building as a through-road.
 			if q!=dst and mode in ["car","bus","truck"] and not ROAD.has(nodes[q]):continue
@@ -77,6 +88,7 @@ func slots(sim,r,x:String,y:String,mode:String)->int:
 
 func solve(sim:Civilization,index:int,count:int=180,closures:Array=[])->Dictionary:
 	var region=sim.regions[index]
+	restrictions.clear()
 	var homes=[];var jobs=[];var industry=[];var hubs=[];var nodes={}
 	for k in region.tiles:
 		if k in closures:continue
@@ -84,6 +96,7 @@ func solve(sim:Civilization,index:int,count:int=180,closures:Array=[])->Dictiona
 		if t.remaining>0 and not t.get("upgrade_pending",false):continue
 		var d=sim.catalog[t.id]
 		nodes[k]=t.id
+		if t.id=="road":restrictions[k]=sim.Roads.profile(t)
 		if d.get("housing",0)>0:homes.append(k)
 		if d.jobs>1000 and d.get("housing",0)==0:jobs.append(k)
 		if d.category in ["Food","Manufacturing","Extraction","Recovery"]:industry.append(k)

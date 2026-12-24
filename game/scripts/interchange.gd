@@ -84,6 +84,15 @@ static func render(v,p):
 			var key=s.key(point)
 			if upper and abs(n)<2:pos.y=high
 			if n==0 and upper:key+=":upper"
+			if absi(n)==2:
+				# Separate the merge surface from coplanar ramp asphalt.
+				var cap=AssetFoundry.surface_box(v.transport_root,Vector3(width+.014,.066,width+.014),pos+Vector3.UP*.007,"asphalt")
+				cap.name="MergeDeck"
+				for side_index in [-1,1]:
+					var u=Vector3(axis.x,0,axis.y)
+					var across=Vector3(-axis.y,0,axis.x)
+					var offset=across*side_index*.016+Vector3.UP*.045
+					v.route_strip(pos+offset-u*.33,pos+offset+u*.33,.012,.005,H.GOLD)
 			if n>-2:
 				v.route_strip(last,pos,width,.045,Color.WHITE,"asphalt")
 				v.route_strip(last-Vector3.UP*.063,pos-Vector3.UP*.063,width+.032,.086,steel)
@@ -115,6 +124,7 @@ static func render(v,p):
 				var a=v.map_position(path[n])+Vector3.UP*.101
 				var b=v.map_position(path[n+1])+Vector3.UP*.101
 				v.route_strip(a,b,.45,.045,Color.WHITE,"asphalt")
+				v.route_strip(a-Vector3.UP*.065,b-Vector3.UP*.065,.45,.11,Color("72746b"))
 				var side=(b-a).cross(Vector3.UP).normalized()
 				for sign_dir in [-1,1]:
 					var offset=side*sign_dir*.20+Vector3.UP*.026

@@ -47,7 +47,7 @@ func run():
 	empty.reset(true)
 	var t=empty.regions[0]
 	t.tiles.clear()
-	for i in range(9):
+	for i in range(empty.Roads.NAMES.size()):
 		var road=empty.tile("road",0)
 		road.road_class=i
 		t.tiles[empty.key(ctr)]=road

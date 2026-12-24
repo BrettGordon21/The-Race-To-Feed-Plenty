@@ -119,6 +119,18 @@ Choose **Transport → Regional road**. Select a profile in the menu above Inspe
 | Expressway | 6 | 3.8× | 3.6× | 3.25× |
 | Motorway | 8 | 5× | 4.8× | 4.4× |
 | Freight corridor | 2 | 1.65× | 0.65× | 3× |
+| Farm track | 2 | 0.38× | 0.32× | 0.3× |
+| Collector | 4 | 1.45× | 1.65× | 1.38× |
+| Commercial avenue | 4 | 1.95× | 1.9× | 1.6× |
+| Rural highway | 2 | 1.3× | 1.28× | 1.35× |
+| Express | 8 | 5.7× | 5.1× | 4.75× |
+| Bus lanes | 2 | 1.4× | 0× | 0× |
+| Cycleway | 2 | 0.42× | 0× | 0× |
+| Pedestrian mall | 2 | 0.65× | 0× | 0× |
+| One-way east / south | 2 | 0.94× | 1.12× | 1.05× |
+| One-way west / north | 2 | 0.94× | 1.12× | 1.05× |
+
+The passenger column shows the base private vehicle multiplier before field research. Bus lanes restrict traffic in the visual and diagnostic models. Bus capacity still comes from terminals. The cycleway and mall carry walking samples. Bicycles have no separate passenger census yet. Use matching profiles on consecutive segments. Vehicle samples on a one-way road require a connected exit.
 
 ## Regional reports
 

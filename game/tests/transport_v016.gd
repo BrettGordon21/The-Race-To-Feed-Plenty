@@ -13,6 +13,16 @@ func _initialize():
 	r.tiles[left]=s.tile("res_low",0)
 	r.tiles[right]=s.tile("market",0)
 	for x in range(5,14):r.tiles[s.key(Vector2i(x,7))]=s.tile("road",0)
+	for x in range(5,14):r.tiles[s.key(Vector2i(x,7))].road_class=17
+	var outward=lab.solve(s,0,100)
+	for x in range(5,14):r.tiles[s.key(Vector2i(x,7))].road_class=18
+	var inbound=lab.solve(s,0,100)
+	check(outward.modes.car.arrived>0 and inbound.modes.car.arrived==0,"one-way restrictions")
+	for class_id in [14,15,16]:
+		for x in range(5,14):r.tiles[s.key(Vector2i(x,7))].road_class=class_id
+		var path=lab.solve(s,0,100)
+		check(path.modes.car.arrived==0 and path.modes.walk.arrived>0,"restricted corridor "+str(class_id))
+	for x in range(5,14):r.tiles[s.key(Vector2i(x,7))].road_class=0
 	var normal=lab.solve(s,0,700)
 	for x in range(5,14):r.tiles[s.key(Vector2i(x,7))].road_class=7
 	var wide=lab.solve(s,0,700)
