@@ -63,10 +63,23 @@ func multi_trip(sim:Civilization,nodes:Dictionary,src:String,dst:String,_hubs:Ar
 			for n in range(b.size()-1):labels.append("walk")
 	return {"path":best,"edge_modes":labels}
 
-func solve(sim:Civilization,index:int,count:int=180)->Dictionary:
+func slots(sim,r,x:String,y:String,mode:String)->int:
+	if mode=="walk":return 10
+	if mode=="metro":return 7
+	var limit=INF
+	for key in [x,y]:
+		var tile=r.tiles[key]
+		if tile.id!="road":continue
+		var kind=sim.Roads.profile(tile)
+		var factor=sim.Roads.FREIGHT[kind] if mode=="truck" else sim.Roads.TRIPS[kind]
+		limit=minf(limit,factor*tile.condition*tile.level)
+	return 5 if is_inf(limit) else maxi(2,roundi(5*limit))
+
+func solve(sim:Civilization,index:int,count:int=180,closures:Array=[])->Dictionary:
 	var region=sim.regions[index]
 	var homes=[];var jobs=[];var industry=[];var hubs=[];var nodes={}
 	for k in region.tiles:
+		if k in closures:continue
 		var t=region.tiles[k]
 		if t.remaining>0 and not t.get("upgrade_pending",false):continue
 		var d=sim.catalog[t.id]
@@ -124,16 +137,18 @@ func solve(sim:Civilization,index:int,count:int=180)->Dictionary:
 			var x=path[a.position];var y=path[a.position+1]
 			var leg=a.edge_modes[a.position]
 			var boarding=leg in ["bus","metro"] and (a.position==0 or a.edge_modes[a.position-1]=="walk")
-			if boarding and tick%(4 if leg=="bus" else 3)!=0:
+			var timetable=region.get("lines",{}).get(leg,{})
+			var interval=maxi(1,roundi(timetable.minutes/10.0)) if timetable.get("active",false) else 4 if leg=="bus" else 3
+			if boarding and tick%interval!=0:
 				a.wait+=1;waits+=1;schedule_waits+=1;modes[a.mode].waits+=1;continue
 			if signals.has(x) and leg in ["car","bus","truck"]:
 				var axis=0 if sim.coords(x).x!=sim.coords(y).x else 1
 				if axis!=int(signals[x].axis):
 					a.wait+=1;waits+=1;signal_waits+=1;modes[a.mode].waits+=1;continue
-			# Two directional road lanes; buses/trucks take two vehicle slots.
+			# Directional capacity uses the narrower approach. Buses and trucks use two slots.
 			# Pedestrian and rail paths have independent finite queues.
 			var corridor=x+">"+y+(":rail" if leg=="metro" else ":walk" if leg=="walk" else ":road")
-			var capacity=10 if leg=="walk" else 7 if leg=="metro" else 5
+			var capacity=slots(sim,region,x,y,leg)
 			var units=2 if leg in ["truck","bus"] else 1
 			if int(used.get(corridor,0))+units>capacity:
 				a.wait+=1;waits+=1;modes[a.mode].waits+=1;continue

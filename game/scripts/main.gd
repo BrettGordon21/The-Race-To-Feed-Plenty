@@ -38,6 +38,7 @@ var preview:MeshInstance3D
 var map:RegionalMap
 var region=0
 var selected=Vector2i(-1,-1)
+var diamond_button:Button
 var road_selector:OptionButton
 var road_kind=0
 var build_id=""
@@ -68,6 +69,8 @@ var detail_window:Window
 var detail_content:VBoxContainer
 var detail_type=""
 const DistrictReport=preload("res://scripts/district_report.gd")
+var zone_choice=0
+var zone_highlight=-1
 var living_tab="District"
 var day_profile=[0,0,0,0]
 var detail_text:RichTextLabel
@@ -95,9 +98,9 @@ var font_bold=preload("res://assets/Inter_700Bold.ttf")
 func _ready():
 	sim=Civilization.new()
 	if "--preview-profile" in OS.get_cmdline_user_args():
-		sim.save_path="user://v015_preview.json"
-		preference_path="user://v015_preview.cfg"
-		diagnostic_path="user://v015_preview_diagnostics.json"
+		sim.save_path="user://v016_preview.json"
+		preference_path="user://v016_preview.cfg"
+		diagnostic_path="user://v016_preview_diagnostics.json"
 	director=AutoDirector.new(sim)
 	make_theme()
 	test_mode=Array(OS.get_cmdline_user_args()).any(func(a):return str(a).ends_with("smoke-test"))
@@ -241,7 +244,7 @@ func create_ui():
 	var titlebar=row(layout,12)
 	var names=column(titlebar,1)
 	label(names,"THE RACE TO FEED THE WORLD",24,TEXT,true)
-	label(names,"INFINITE SPACE TECHNOLOGIES   /   v0.15.0",10,ACCENT,true)
+	label(names,"INFINITE SPACE TECHNOLOGIES   /   v0.16.0",10,ACCENT,true)
 	spacer(titlebar)
 	time_label=label(titlebar,"DAY 001",15,GOLD,true)
 	for kv in [[0,"Pause"],[1,"1×"],[4,"4×"],[20,"20×"]]:
@@ -321,6 +324,8 @@ func create_ui():
 		refresh_build_detail())
 	left.add_child(road_selector)
 	road_selector.hide()
+	diamond_button=button(left,"Diamond interchange",confirm_diamond)
+	diamond_button.hide()
 	var project_tools=row(left,4)
 	button(project_tools,"Inspect",func():choose_category(category))
 	button(project_tools,"Move",begin_move)
@@ -360,6 +365,10 @@ func create_ui():
 	map.setup(sim)
 	viewport_container.gui_input.connect(map_input)
 	map.parcel_clicked.connect(on_parcel)
+	map.block_selected.connect(func(number):
+		zone_highlight=number
+		living_tab="Zones"
+		open_detail("living"))
 	preview=AssetFoundry.box(map,Vector3(1.89,.22,1.89),Vector3.ZERO,Color.WHITE)
 	preview.material_override=StandardMaterial3D.new()
 	preview.material_override.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -507,6 +516,7 @@ func code_factor()->float:
 
 func refresh_build_detail():
 	road_selector.visible=build_id=="road"
+	diamond_button.visible=road_selector.visible
 	if build_id=="road":level_control.select(0)
 	if build_id=="":
 		build_detail.text="[color=#a1bab7]Inspect mode. Choose a project above to see its costs and requirements.[/color]"
@@ -514,7 +524,7 @@ func refresh_build_detail():
 	var d=sim.catalog[build_id]
 	var level=mini(level_control.get_selected_id(),sim.maximum_scale(build_id))
 	level_control.select(level-1)
-	var facts="[b]%s[/b]  •  [color=#e7c379]$%.0fM[/color]\n%s\n%d days · %s jobs"%[d.name,sim.construction_cost(region,build_id,level,code_factor()),d.desc,maxi(1,int(d.days*sqrt(level)*(1-.05*sim.outlook.civic.level(9)))),sim.fmt(d.jobs*level)]
+	var facts="[b]%s[/b]  •  [color=#e7c379]$%.0fM[/color]\n%s\n%d days · %s jobs"%[d.name,sim.construction_cost(region,build_id,level,code_factor()),d.desc,maxi(1,int(d.days*sqrt(level)*(1-.05*sim.outlook.civic.level(9)-.01*sim.outlook.civic.bonus(9)))),sim.fmt(d.jobs*level)]
 	var materials=[]
 	for g in d.materials: materials.append("%s %st"%[g,sim.fmt(d.materials[g]*level*code_factor())])
 	facts+="\nPower %.1f  ·  Water %.1f  ·  Base demand"%[d.power*level,d.water*level]
@@ -827,6 +837,7 @@ func _input(event:InputEvent):
 
 func perform_action(action:String,shift:bool=false):
 	match action:
+		"zones":living_tab="Zones";open_detail("living")
 		"pause":set_speed(0 if speed>0 else resume_speed)
 		"save":set_toast(PlayerSave.write(sim))
 		"load":confirm_load()
@@ -858,6 +869,10 @@ func perform_action(action:String,shift:bool=false):
 			choose_category(sim.catalog[t.id].category)
 			level_control.select(clampi(int(t.level)-1,0,9))
 			choose_build(t.id)
+			if t.id=="road":
+				road_kind=sim.Roads.profile(t)
+				road_selector.select(road_kind)
+				refresh_build_detail()
 			orientation=t.get("orientation",0)
 		"rotate_site":
 			if build_id!="" and build_id!="road":
@@ -1196,11 +1211,14 @@ func scenario_panel():
 	var c=detail_scroll()
 	if sim.scenario_id!="standard":
 		resource_line(c,"Active scenario",sim.scenario_id,"End day "+str(sim.scenario_until))
-		resource_line(c,"Objective value","%.3f"%sim.scenario_value(),sim.scenario_result)
+		resource_line(c,"Objective value","%.3f / %.3f"%[sim.scenario_value(),sim.scenario_data.threshold],sim.scenario_result)
+		var active=sim.scenario_data
+		if active.get("mode","")=="average":resource_line(c,"Running average","%.4f"%(active.get("sum",0)/maxf(1,active.get("samples",0))))
+		if active.get("mode","")=="hold":resource_line(c,"Continuous days","%d / %d"%[active.get("streak",0),active.hold_days])
 	for item in sim.scenarios:
 		var id=str(item.id)
 		label(c,item.name,17,TEXT,true)
-		var body=label(c,item.description+" • "+str(int(item.days)/365)+" years",12,MUTED);body.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		var body=label(c,item.description+" • "+item.get("mode","deadline").capitalize()+" • "+str(item.days)+" days",12,MUTED);body.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 		button(c,"Start "+item.name,func():confirm_scenario(id))
 		rule(c)
 
@@ -1615,7 +1633,7 @@ WASD / arrows or swipe to pan • Pinch or wheel to zoom • Q/E rotate • Shif
 		set_toast("New mission started."))
 
 func menu_panel():
-	subheading(detail_content,"THE RACE TO FEED THE WORLD","Eight billion people. Finite resources. One future.  •  v0.15.0")
+	subheading(detail_content,"THE RACE TO FEED THE WORLD","Eight billion people. Finite resources. One future.  •  v0.16.0")
 	label(detail_content,"CHOOSE YOUR MISSION",12,GOLD,true)
 	var menu_items=detail_scroll()
 	button(menu_items,"Continue current world",func():detail_window.hide())
@@ -1880,15 +1898,16 @@ func autoplay_panel():
 	var controls=row(detail_content)
 	label(controls,"Test length (days)",13,MUTED)
 	auto_days=SpinBox.new()
-	auto_days.min_value=30;auto_days.max_value=365000;auto_days.step=1;auto_days.value=365
+	auto_days.min_value=30;auto_days.max_value=3650000;auto_days.step=1;auto_days.value=365
 	controls.add_child(auto_days)
 	button(controls,"100 years",func():auto_days.value=36500;auto_victory=false)
 	button(controls,"Victory test (220y)",func():auto_days.value=80300;auto_victory=true)
 	var long_controls=row(detail_content)
 	button(long_controls,"500 years",func():auto_days.value=182500;auto_victory=false)
 	button(long_controls,"1,000 years",func():auto_days.value=365000;auto_victory=false)
+	button(long_controls,"10,000 years",func():auto_days.value=3650000;auto_victory=false)
 	var options=OptionButton.new()
-	for strategy in ["Balanced","Industrialist","Environmentalist","Economist","Humanitarian","Urban planner","Survivalist"]:
+	for strategy in ["Balanced","Resilience","Industrialist","Environmentalist","Economist","Humanitarian","Urban planner","Survivalist"]:
 		options.add_item(strategy)
 		if strategy==director.strategy:options.select(options.item_count-1)
 	options.item_selected.connect(func(i):director.strategy=options.get_item_text(i))
@@ -1994,9 +2013,9 @@ func smoke_test():
 	diagnostic_path="user://v012_smoke_diagnostics.json"
 	assert(export_diagnostics().begins_with("Diagnostics saved"))
 	var info=JSON.parse_string(FileAccess.get_file_as_string(diagnostic_path))
-	assert(info.game_version=="0.15.0" and info.regions==8 and info.public_ledger_balanced and not info.has("user"))
+	assert(info.game_version=="0.16.0" and info.regions==8 and info.public_ledger_balanced and not info.has("user"))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(diagnostic_path))
-	for page in ["News","Residents","Environment","District","Food","Atlas","Research","Council","History","Planning"]:
+	for page in ["Zones","Goals","Recovery","Lines","Families","Labs","News","Residents","Environment","District","Food","Atlas","Research","Council","History","Planning"]:
 		living_tab=page
 		open_detail("living")
 		await get_tree().process_frame
@@ -2007,7 +2026,7 @@ func smoke_test():
 	assert(batch_quote([[Vector2i.ZERO,"road",1,0],[Vector2i.ZERO,"road",1,0]],Vector2i(1,1),1.0).error!="")
 	for overlay in ["Traffic","Housing","Food","Education","Healthcare","Employment","Flood risk","Soil","Terrain"]:map.update_overlay(overlay)
 	assert(maintenance_quote(false).items.size()<=10)
-	print("V015 living panels OK")
+	print("V016 living panels OK")
 	print("V013 settings round trip and diagnostic export OK")
 	# Complete the actual in-game onboarding workflow against a fresh starter.
 	sim.reset(false);start_tutorial()
@@ -2223,6 +2242,29 @@ func route_quote(start:Vector2i,end:Vector2i,code:float,include_start:bool,x_fir
 	if plan.points.is_empty():plan.error="No new road parcels."
 	return plan
 
+func confirm_diamond():
+	if selected.x<0 or director.running:
+		set_toast("Pause autoplay and inspect a clear center parcel first.")
+		return
+	var index=region
+	var p=selected
+	var quote=map.Interchange.plan(sim,index,p)
+	if quote.error!="":set_toast(quote.error);return
+	var dialog=ConfirmationDialog.new()
+	dialog.title="Build grade-separated diamond?"
+	dialog.dialog_text="Center %s • 13 parcels • $%.2fM • %.0f t asphalt\nFour one-way ramps link a raised east–west highway to the local road. Changing an interchange tile returns the roads to ground level."%[str(p),quote.cost,quote.asphalt]
+	dialog.confirmed.connect(func():
+		dialog.queue_free()
+		if region!=index or director.running:return
+		bulk_update=true
+		var result=map.Interchange.build(sim,index,p,quote)
+		bulk_update=false
+		update_all(true)
+		set_toast(result))
+	dialog.canceled.connect(dialog.queue_free)
+	root.add_child(dialog)
+	dialog.popup_centered()
+
 func confirm_rebuild(index:int,p:Vector2i,kind:int):
 	var quote=sim.Roads.rebuild(sim,index,p,kind,false)
 	if not quote.begins_with("Rebuild as"):
@@ -2350,10 +2392,15 @@ func living_panel():
 	for tab in ["District","Food","Atlas","Research","Council","History","Planning"]:
 		button(nav,tab,func():living_tab=tab;populate_detail())
 	var local=row(detail_content,3)
-	for tab in ["News","Residents","Environment"]:
+	for tab in ["News","Residents","Environment","Zones","Goals","Recovery","Lines"]:
 		button(local,tab,func():living_tab=tab;populate_detail())
+	var extra=row(detail_content,3)
+	for tab in ["Families","Labs"]:
+		button(extra,tab,func():living_tab=tab;populate_detail())
 	var c=detail_scroll()
 	match living_tab:
+		"Zones","Recovery","Goals","Families","Labs","Lines":
+			preload("res://scripts/recovery_panel.gd").show(self,c,living_tab)
 		"News":DistrictReport.newspaper(self,c)
 		"Residents":DistrictReport.residents(self,c)
 		"Environment":DistrictReport.environment(self,c)

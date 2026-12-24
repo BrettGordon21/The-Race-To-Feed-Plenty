@@ -37,3 +37,5 @@ fi
 if [[ -f game/data/actual_v015_checkpoint.json ]]; then
   "$GODOT" --headless --path game -- --v015-checkpoint-smoke-test
 fi
+"$GODOT" --headless --path game --script res://tests/recovery_v016.gd
+"$GODOT" --headless --path game --script res://tests/transport_v016.gd

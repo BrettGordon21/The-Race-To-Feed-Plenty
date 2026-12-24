@@ -16,4 +16,4 @@ case "$("$engine" --version)" in
   4.8.*) ;;
   *) echo "This preview requires Godot 4.8."; exit 1 ;;
 esac
-exec "$engine" --main-pack "$PWD/FeedWorld-v0.15.0.pck" -- --preview-profile
+exec "$engine" --main-pack "$PWD/FeedWorld-v0.16.0.pck" -- --preview-profile

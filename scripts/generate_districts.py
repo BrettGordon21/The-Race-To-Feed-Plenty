@@ -106,7 +106,7 @@ def vehicle(kind,v):
             for z in range(20):box(0,.139,-.115+z*.02,.154,.125 if v%3==0 else .084,.004,steel)
             box(0,.136,.275,.006,.081,.005,dark)
     else:
-        body=v//8
+        body=v//8%3
         rear=[.063,.096,.032][body]
         h=[.138,.153,.128][body]
         shell([(-.087,.065,.077,.097),(-.033,.056,.078,h),(rear,.055,.079,h),(.115,.063,.077,.097)],glass)
@@ -125,9 +125,33 @@ def vehicle(kind,v):
     box(0,.058,-l,.057,.023,.006,black)
     for j in range(3):box(0,.051+j*.007,-l-.004,.055,.002,.002,steel)
     box(0,.042,l,.032,.011,.004,'e9d6a0')
+    if bus and v>=8:
+        # Roof air conditioning, route stripes and a second door package.
+        for side in [-1,1]:
+            box(side*.073,.083,0,.003,.012,.454,paint[(v+3)%8])
+        for n in range(v//8):
+            box(0,.175,-.16+n*.116,.101,.019,.075,trim)
+            barrel(0,.187,-.16+n*.116,.029,.009,dark)
+    if truck and v>=8:
+        box(0,.203,-.224,.104,.016,.042,steel)
+        for j in range(v//8):
+            box(0,.086,-.094+j*.094,.158,.009,.013,'e3ac44')
+        if v>=24:
+            for side in [-1,1]:
+                box(side*.069,.183,-.164,.01,.102,.012,steel)
+    if not truck and not bus and v>=24:
+        # Estate roof rails, expedition racks and taxi roof signs.
+        if v<32:
+            for side in [-1,1]:box(side*.037,h+.008,.012,.006,.013,.104,steel)
+        elif v<40:
+            box(0,h+.017,.03,.091,.03,.126,dark)
+            box(0,h+.034,.03,.086,.009,.12,steel)
+        else:
+            box(0,h+.012,0,.052,.019,.024,'f9b934')
+            box(0,h+.01,-.013,.039,.009,.003,dark)
     write('%s_%02d'%(kind,v))
 
-for kind,n in [('compact_car',24),('cargo_truck',8),('transit_bus',8)]:
+for kind,n in [('compact_car',48),('cargo_truck',40),('transit_bus',32)]:
     for i in range(n):vehicle(kind,i)
 
 # Modular district families, each with a distinct site program and facade.
@@ -146,6 +170,14 @@ def building(kind,v):
     wall=['d4cdba','af8068','b9bcb5','c6ae95','d5d6d3'][v%5]
     green='779459'
     box(0,.021,0,1.78,.042,1.78,green if kind in ['wheat','produce','park','solar','res_low'] else '9e9e95')
+    extra=v>=original[kind]
+    if extra:
+        box(0,.053,.786,1.65,.021,.102,'b5afa1')
+        # Recessed landscaped edges and low retaining walls.
+        for side in [-1,1]:
+            box(.842*side,.094,-.094,.051,.102,1.412,wall)
+            for n in range(2+v%4):
+                barrel(.815*side,.151,.46-n*.23,.06,.09,'648755')
     if kind=='park':
         box(0,.048,0,.22,.014,1.78,'d0be9e')
         box(0,.049,0,1.78,.014,.19,'d0be9e')
@@ -194,6 +226,13 @@ def building(kind,v):
         step=.41 if depot else .235
         w=1.18+.075*(v%4)
         d=.87+.075*((v//2)%4)
+        if extra:
+            d-=.08*(1+v%3)
+            w-=.06*(v%5)
+            if not depot and kind!='res_low':
+                floors+=v%4
+            elif depot:
+                step+=.014*(v%6)
         height=step*floors
         for j in range(floors):
             y=.05+j*step
@@ -224,6 +263,15 @@ def building(kind,v):
                 box(x,height+.125,-.28,.175,.108,.219,steel)
                 barrel(x,height+.183,-.28,.062,.015,dark)
             box(.38,height+.155,.102,.272,.183,.249,wall)
+        if extra and kind!='res_low':
+            for j in range(3+v%4):
+                box(-.38+.14*j,height+.083,.017,.127,.027,.168,'35516a')
+            if depot:
+                for n in range(1+v%3):
+                    box(-.6+n*.22,.13,.52,.178,.14,.24,paint[(v+n)%8])
+            else:
+                for side in [-1,1]:
+                    box(side*(w*.5+.013),height*.5+.05,-.104,.032,height,.058,accent)
         if not depot:
             box(0,.165,d*.5-.08,.24,.243,.045,glass)
             box(0,.298,d*.5+.021,.46,.037,.245,accent)
@@ -237,12 +285,52 @@ def building(kind,v):
             else:tree(s*.706,.599,.401+.04*(v%4))
     write('%s_%02d'%(kind,v))
 
-assert sum(families.values())==187
+# Infill lots use setbacks, different roof and equipment layouts, secondary
+# structures and front gardens. Preserve the original 187 mesh exports.
+original=families.copy()
+families.update(res_low=30,res_mid=35,res_tower=35,market=40,bank_branch=35,
+    goods=40,electronics=35,wheat=20,produce=20,agro_cooperative=20,
+    solar=20,substation=20,waterworks=15,sewage=15,fire=15,shelter=15,
+    hospital=20,school=20,freight=30,bus=30,park=40)
+assert sum(families.values())==550
 for name,count in families.items():
     for index in range(count):building(name,index)
+# Vegetation and five street furniture kits with 30 variants each.
+for i in range(100):
+    h=.36+.014*(i%20)
+    barrel(0,h*.29,0,.014+.002*(i%4),h*.58,'705538')
+    shades=['4b7648','74944e','9c814d','9e6535','557965']
+    for j in range(4+i//20):
+        angle=tau*j/5+i*.233
+        x,z=cos(angle)*h*.105,sin(angle)*h*.105
+        barrel(x,h*(.49+.057*j),z,h*(.164-.008*j),h*.246,shades[(i//20+j%2)%5])
+    write('canopy_%02d'%i)
+for i in range(150):
+    k,v=divmod(i,30)
+    c=paint[v%8]
+    h=.23+.015*v
+    if k==0:
+        barrel(0,h*.5,0,.012,h,steel)
+        box(.044,h,0,.122,.026,.042,c)
+        box(.078,h-.015,0,.054,.01,.039,'ffe8ad')
+    elif k==1:
+        for j in [-1,1]:box(j*h*.28,.046,0,.021,.092,.085,steel)
+        box(0,.098,0,h,.019,.11,c)
+        box(0,.152,.05,h,.084,.018,c)
+    elif k==2:
+        barrel(0,h*.22,0,.061,h*.44,c)
+        barrel(0,h*.44,0,.068,.023,dark)
+    elif k==3:
+        for j in [-1,1]:box(j*h*.4,.123,0,.014,.246,.014,steel)
+        box(0,.245,0,h,.02,.168,c)
+        box(0,.132,.077,h,.202,.009,glass)
+    else:
+        box(0,.062,0,h,.124,.137,c)
+        for j in range(3):barrel((j-1)*h*.31,.156,0,.054,.09,'64944a')
+    write('street_%03d'%i)
 Path('game/scripts/district_models.gd').write_text('''# Generated by scripts/generate_districts.py
 extends RefCounted
-const COUNTS='''+json.dumps(dict(families,compact_car=24,cargo_truck=8,transit_bus=8),indent=2)+'''
+const COUNTS='''+json.dumps(dict(families,compact_car=48,cargo_truck=40,transit_bus=32),indent=2)+'''
 
 static func instance(id:String,serial:int)->Node3D:
 	var path="res://assets/districts/%s_%02d.glb"%[id,posmod(serial,COUNTS[id])]

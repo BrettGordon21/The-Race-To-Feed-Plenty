@@ -1,9 +1,14 @@
 class_name RegionalMap
 extends Node3D
+const Annex=preload("res://scripts/annex.gd")
+var annex_root:Node3D
+var annex_stamp=""
+signal block_selected(number:int)
 signal parcel_clicked(p:Vector2i)
 signal parcel_hovered(p:Vector2i)
 var sim:Civilization
 const DistrictModels=preload("res://scripts/district_models.gd")
+const Interchange=preload("res://scripts/interchange.gd")
 const Highway=preload("res://scripts/highway_geometry.gd")
 var region=0
 var camera:Camera3D
@@ -129,6 +134,8 @@ void sky(){vec3 dir=normalize(EYEDIR);float y=max(0.0,dir.y);vec3 top=mix(vec3(.
 	position_camera()
 	map_root=Node3D.new()
 	add_child(map_root)
+	annex_root=Node3D.new()
+	add_child(annex_root)
 	site_root=Node3D.new()
 	add_child(site_root)
 	site_batch_root=Node3D.new()
@@ -168,7 +175,7 @@ func zoom_at(pixel:Vector2,factor:float):
 		clamp_target()
 
 func clamp_target():
-	target.x=clampf(target.x,-26,26)
+	target.x=clampf(target.x,-26,62 if sim.regions[region].has("district") else 26)
 	target.z=clampf(target.z,-26,26)
 	position_camera()
 
@@ -595,6 +602,8 @@ func construction_stage(t:Dictionary)->int:
 
 func refresh_sites():
 	var r=sim.regions[region]
+	Annex.refresh(self,r)
+	var layout=Interchange.active(sim,r)
 	var reset_context=rendered_region!=region or rendered_quality!=quality
 	var parts=PackedStringArray([str(region),str(quality)])
 	var shipments=sim.outlook.throughput(region)
@@ -614,10 +623,11 @@ func refresh_sites():
 		site_sig+=":"+str(t.get("orientation",0))+":"+str(sim.Roads.profile(t))
 		if t.id in ["res_low","res_mid","res_high","bank_branch","school","hospital"]:
 			site_sig+=":"+str(sim.outlook.tier)
+		if layout.members.has(k):site_sig+=":diamond"+layout.members[k]
 		new_signatures[k]=site_sig
 		parts.append(k+":"+site_sig)
 		occupancy.append(k)
-		traffic_parts.append(k+":"+str(t.id)+":"+str(ready)+":"+str(sim.Roads.profile(t)))
+		traffic_parts.append(layout.members.get(k,"")+":"+k+":"+str(t.id)+":"+str(ready)+":"+str(sim.Roads.profile(t)))
 	var modes=r.get("journey",{}).get("modes",{})
 	traffic_parts.append(str(float(modes.get("air",0))>0)+str(float(modes.get("ship",0))>0)+str(modes.is_empty()))
 	var foliage_sig="|".join(occupancy);var traffic_sig="|".join(traffic_parts)
@@ -648,7 +658,7 @@ func refresh_sites():
 		var serial=int(p.x*13+p.y*7+t.level)
 		var node:Node3D
 		if t.id=="road" and not construction:
-			node=road_parcel(r,p)
+			node=Node3D.new() if layout.members.has(k) else road_parcel(r,p)
 			if float(t.condition)<.55:AssetFoundry.box(node,Vector3(.21,.12,.21),Vector3(.78,.12,.78),Color("c45443"))
 		elif quality==2 and DistrictModels.COUNTS.has(t.id) and not construction and t.condition>=.55:
 			node=DistrictModels.instance(t.id,serial+region*17)
@@ -941,6 +951,8 @@ func build_transport(preserve_roads:bool=false):
 	clear_children(transport_root)
 	vehicles.clear();road_graph.clear();road_count=0;pedestrian_count=0;transit_count=0;vehicle_serial=serial_start
 	var r=sim.regions[region]
+	var interchange=Interchange.active(sim,r)
+	for centerpoint in interchange.centers:Interchange.render(self,centerpoint)
 	for key in r.tiles:
 		var t=r.tiles[key]
 		if t.remaining>0 and not t.get("upgrade_pending",false):continue
@@ -957,6 +969,7 @@ func build_transport(preserve_roads:bool=false):
 			var road_b=other.id=="road"
 			var lift=Vector3(0,.095,0)
 			if road_a and road_b:
+				if interchange.members.has(key) and interchange.members.get(sim.key(q),"")==interchange.members[key]:continue
 				# Match the local flat junction cap elevations at BOTH ends.
 				# One continuous inclined deck connects the caps rather than
 				# overlaying the flat asphalt arms and producing dark seams.
@@ -1181,7 +1194,11 @@ func input_event(event:InputEvent):
 		zoom_at(event.position,1.0/maxf(.1,event.factor))
 	elif event is InputEventPanGesture:
 		controls.stop()
-		pan_by(event.delta*controls.options.pan*(24 if controls.options.invert_swipe else -24))
+		if event.alt_pressed or event.shift_pressed:
+			if event.alt_pressed:pitch=clampf(pitch-event.delta.y*.053*controls.options.rotation,.18,1.48)
+			else:yaw-=event.delta.x*.053*controls.options.rotation
+			position_camera()
+		else:pan_by(event.delta*controls.options.pan*(24 if controls.options.invert_swipe else -24))
 	elif event is InputEventMouseButton:
 		if event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN] and event.pressed:
 			var amount=event.factor if event.factor>0 else 1.0
@@ -1191,6 +1208,11 @@ func input_event(event:InputEvent):
 			dragging=event.pressed
 			last=event.position
 		elif event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
+			if sim.regions[region].has("district"):
+				var number=Annex.block_at(camera,event.position)
+				if number>=0:
+					block_selected.emit(number)
+					return
 			var p=pick(event.position)
 			if p.x>=0:
 				select(p)
@@ -1415,7 +1437,7 @@ func animate_street(delta:float):
 				if int(sc.axis)!=int(v.axis) or int(sc.next)>=0:step=maxf(0,.82-float(v.phase))
 			if (v.get("bus",false) or v.get("truck",false)) and v.phase<.56 and v.phase+step>=.56:
 				var stops=["bus","intermodal_terminal"] if v.get("bus",false) else ["port","freight","intermodal_terminal"]
-				if road_service_near(sim.regions[region],sim.coords(v.junction),stops):
+				if not str(v.junction).ends_with(":upper") and road_service_near(sim.regions[region],sim.coords(v.junction),stops):
 					step=.56-v.phase
 					v.stop_time=1.6 if v.get("bus",false) else 2.2
 			var next_phase=minf(1.0,float(v.phase)+step)
@@ -1424,7 +1446,7 @@ func animate_street(delta:float):
 			if next_phase>=1.0 and not turning.has(v.junction):
 				var edge=next_road(v)
 				if not edge.is_empty() and lane_gap(v,edge,0.0,distances)>.06:
-					var control=map_position(sim.coords(v.junction))+Vector3(0,.112,0)
+					var control=(v.b+edge.a)*.5 if str(v.junction).ends_with(":upper") else map_position(sim.coords(v.junction))+Vector3(0,.112,0)
 					if (v.b-v.a).normalized().dot((edge.b-edge.a).normalized())>.9:
 						control=(v.b+edge.a)*.5
 					# Preserve lane offsets at the connector endpoints, including at dead-end U-turns.

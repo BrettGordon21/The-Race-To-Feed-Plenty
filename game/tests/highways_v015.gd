@@ -16,8 +16,8 @@ func run():
 			var mesh=Models.instance(id,n)
 			if mesh.get_child_count()>0:models+=1
 			mesh.free()
-	check(models==227,"227 district and fleet glTF scenes load")
-	check(s.scenarios.size()==40,"40 campaigns")
+	check(models==670,"670 district and fleet glTF scenes load")
+	check(s.scenarios.size()==60,"60 campaigns")
 	check(s.FoodSecurity.admission(r,.8,1,1,false)==0,"shortage stops arrivals")
 	s.FoodSecurity.observe(s,r,.05,120,1)
 	check(r.hunger>0,"hunger persists")
