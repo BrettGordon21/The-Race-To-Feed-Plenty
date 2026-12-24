@@ -121,7 +121,7 @@ func _ready():
 	set_toast("Welcome, Director. Select a parcel or choose a construction type. Time is paused.")
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		call_deferred("smoke_test")
-	elif "--benchmark-smoke-test" in OS.get_cmdline_user_args() or "--extended-smoke-test" in OS.get_cmdline_user_args() or "--long-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v010-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v011-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v015-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v014-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v013-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v012-checkpoint-smoke-test" in OS.get_cmdline_user_args():
+	elif "--benchmark-smoke-test" in OS.get_cmdline_user_args() or "--extended-smoke-test" in OS.get_cmdline_user_args() or "--long-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v010-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v011-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v016-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--eternal-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v015-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v014-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v013-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v012-checkpoint-smoke-test" in OS.get_cmdline_user_args():
 		call_deferred("benchmark_smoke_test")
 	else: call_deferred("open_detail","menu")
 
@@ -1652,6 +1652,9 @@ func menu_panel():
 		button(menu_items,"Explore v0.5 extended test world",func():confirm_benchmark("res://data/extended_world.json"))
 	if FileAccess.file_exists("res://data/actual_v010_checkpoint.json"):
 		button(menu_items,"Explore v0.10 endurance checkpoint",func():confirm_benchmark("res://data/actual_v010_checkpoint.json"))
+	if FileAccess.file_exists("res://data/actual_eternal_checkpoint.json"):
+		button(menu_items,"Explore 10,000 years • day 4,100,580",func():confirm_benchmark("res://data/actual_eternal_checkpoint.json"))
+	button(menu_items,"Explore v0.16 • day 3,370,580",func():confirm_benchmark("res://data/actual_v016_checkpoint.json"))
 	if FileAccess.file_exists("res://data/actual_v015_checkpoint.json"):
 		button(menu_items,"Explore v0.15 • day 3,005,580",func():confirm_benchmark("res://data/actual_v015_checkpoint.json"))
 	if FileAccess.file_exists("res://data/actual_v014_checkpoint.json"):
@@ -2053,13 +2056,17 @@ func benchmark_smoke_test():
 	var local_path=sim.save_path
 	var args=OS.get_cmdline_user_args()
 	sim.save_path="res://data/extended_world.json" if "--extended-smoke-test" in args else "res://data/victory_world.json"
-	for version in ["long","v010","v011","v012","v013","v014","v015"]:
+	for version in ["long","v010","v011","v012","v013","v014","v015","v016","eternal"]:
 		if ("--%s-checkpoint-smoke-test"%version) in args:
 			sim.save_path="res://data/actual_%s_checkpoint.json"%("1000" if version=="long" else version)
 			break
 	var result=sim.load_game()
 	sim.save_path=local_path
 	assert(result.begins_with("Local"))
+	if "--v016-checkpoint-smoke-test" in args:
+		assert(sim.day==3370580 and sim.regions.size()==8)
+	if "--eternal-checkpoint-smoke-test" in args:
+		assert(sim.day==4100580 and sim.regions.size()==8)
 	if "--v015-checkpoint-smoke-test" in args:
 		assert(sim.day==3005580 and sim.regions.size()==8)
 		assert(sim.outlook.civic.state.history.size()==2000)
