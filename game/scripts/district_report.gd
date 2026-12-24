@@ -59,6 +59,11 @@ static func residents(ui,c):
 	ui.resource_line(c,"Average trip","%.1f min"%trips.get("mean_minutes",0))
 	ui.resource_line(c,"Traffic delay","%.1f min"%trips.get("traffic_delay_minutes",0))
 	for mode in trips.get("modes",{}):ui.resource_line(c,mode.capitalize(),sim.fmt(trips.modes[mode]))
+	var modes=ui.row(c)
+	for mode in ["Car","Truck","Bus","Pedestrian"]:
+		ui.button(modes,"Follow "+mode,func():
+			if ui.map.controls.follow(ui.map,mode=="Pedestrian",mode):ui.detail_window.hide()
+			else:ui.set_toast("No matching vehicle or pedestrian nearby."))
 	ui.button(c,"Review regional routes",func():ui.open_detail("routes"))
 
 static func environment(ui,c):

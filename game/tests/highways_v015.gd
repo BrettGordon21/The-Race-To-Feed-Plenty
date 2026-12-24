@@ -29,11 +29,15 @@ func run():
 		var t=s.tile("road",0)
 		t.road_class=i
 		r.tiles[s.key(p+Vector2i(i,0))]=t
+	var side=s.tile("road",0)
+	side.road_class=3
+	r.tiles[s.key(p+Vector2i(6,-1))]=side
 	var m=RegionalMap.new()
 	root.add_child(m)
 	m.setup(s)
 	m.set_quality(2)
 	m.set_process(false)
+	check(m.visual_signals.has(s.key(p+Vector2i(6,0))),"wide junctions keep signal control")
 	check(m.road_graph.has(s.key(p)),"mixed road classes connected")
 	var lane=m.road_graph[s.key(p+Vector2i(7,0))][0]
 	check(absf(lane.a.z-m.map_position(p).z)>.6,"motorway vehicles follow the outer lane")
@@ -47,5 +51,10 @@ func run():
 	m.refresh_sites()
 	for n in range(240):m._process(.06)
 	check(m.vehicles.any(func(v):return v.get("turns",0)>0),"traffic continues across mixed roads")
+	var mixer=preload("res://scripts/city_audio.gd").new()
+	root.add_child(mixer)
+	mixer.update_mix(m,-25,.1)
+	check(is_finite(mixer.motorway.volume_db),"road audio mix is finite")
+	mixer.free()
 	m.free()
 	quit(failures)

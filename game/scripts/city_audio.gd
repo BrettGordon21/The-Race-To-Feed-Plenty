@@ -2,6 +2,7 @@ extends Node
 
 # Short, loopable ambient beds. Private seed keeps audio independent of the world.
 const RATE=16000
+var motorway:AudioStreamPlayer
 var rain:AudioStreamPlayer
 var traffic:AudioStreamPlayer
 var chime:AudioStreamPlayer
@@ -51,6 +52,12 @@ func layer(kind:String)->AudioStreamPlayer:
 			value=.16*sin(TAU*(440 if t<.28 else 330)*t)*exp(-8*fmod(t,.28)) if t<.56 else 0.0
 		elif kind=="works":
 			value=(.35*sin(TAU*145*t)+.42*noise)*exp(-22*fmod(t,.6))
+		elif kind=="motorway":
+			# Approaching engine pitch drops after the closest point.
+			var travel=t-1.5
+			var range_to_car=sqrt(.08+travel*travel)
+			var phase=TAU*115*(t-.14*range_to_car)
+			value=(.055*sin(phase)+.032*sin(phase*2)+.14*low+.035*noise)*.28/range_to_car
 		elif kind=="traffic":
 			value=(low+.12*sin(TAU*76*t)+.05*sin(TAU*93*t))*(.53-.35*cos(TAU*t/duration))
 		elif kind=="confirm":
@@ -74,6 +81,7 @@ func _ready():
 	alert=layer("alert")
 	rain=layer("rain")
 	traffic=layer("traffic")
+	motorway=layer("motorway")
 	chime=layer("confirm")
 	surf=layer("surf")
 	works=layer("works")
@@ -86,6 +94,13 @@ func update_mix(world,db:float,delta:float):
 	var factor=1-exp(-3*delta)
 	rain.volume_db=lerpf(rain.volume_db,maxf(-80,db+linear_to_db(world.weather_amount)),factor)
 	traffic.volume_db=lerpf(traffic.volume_db,maxf(-80,traffic_db+linear_to_db(near*density) if traffic_db>-60 else -80),factor)
+	var highway_mix=0.0
+	if near>0 and traffic_db>-60:
+		for v in world.vehicles:
+			if v.get("lane",0)<1:continue
+			var dist=world.target.distance_to(v.node.position)
+			highway_mix=maxf(highway_mix,near*(1.0-smoothstep(1.0,7.0,dist))*clampf(v.get("velocity",0)*3.0,0,1))
+	motorway.volume_db=lerpf(motorway.volume_db,maxf(-80,traffic_db+linear_to_db(highway_mix)),factor)
 	chime.volume_db=ui_db if ui_db>-60 else -80
 	var region=world.sim.regions[world.region]
 	var risk=1.0 if region.hazard!="" else clampf((1.0-minf(region.stats.food,minf(region.stats.water,region.stats.power)))*12,0,1)
@@ -101,6 +116,6 @@ func update_mix(world,db:float,delta:float):
 	works.volume_db=lerpf(works.volume_db,db-3 if active and near>.3 else -80.0,factor)
 
 func _exit_tree():
-	for player in [rain,traffic,chime,calm,urgent,surf,works,alert]:
+	for player in [motorway,rain,traffic,chime,calm,urgent,surf,works,alert]:
 		player.stop()
 		player.stream=null

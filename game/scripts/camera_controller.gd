@@ -92,11 +92,14 @@ func preset(m,level:int):
 		for key in initial:m.set(key,initial[key])
 		m.position_camera()
 
-func follow(m,walking:bool=false)->bool:
+func follow(m,walking:bool=false,category:String="")->bool:
 	var closest=INF
 	stop()
 	for actor in m.vehicles:
 		if walking and actor.get("kind","")!="walk":continue
+		if category=="Bus" and not actor.get("bus",false):continue
+		if category=="Truck" and not actor.get("truck",false):continue
+		if category=="Car" and (not actor.get("road",false) or actor.get("bus",false) or actor.get("truck",false)):continue
 		if not is_instance_valid(actor.node):continue
 		var distance=m.target.distance_squared_to(actor.node.global_position)
 		if distance<closest:

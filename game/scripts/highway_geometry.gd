@@ -9,18 +9,46 @@ static func junction(r,p,sim):
 	var own=R.profile(r.tiles[sim.key(p)])
 	var wx=.48
 	var wz=.48
-	var count=0
+	var exits=[]
 	for d in [Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
 		var t=r.tiles.get(sim.key(p+d),{})
 		if t.get("id","")!="road" or t.remaining>0:continue
 		var width=maxf(R.WIDTH[own],R.WIDTH[R.profile(t)])
 		if d.x==0:wx=maxf(wx,width)
 		else:wz=maxf(wz,width)
-		count+=1
-	if count==0:wx=R.WIDTH[own]
+		exits.append(d)
+	if exits.is_empty():wx=R.WIDTH[own]
 	var size=Vector3(wx,.124,wz)
 	if own==1:AssetFoundry.box(node,size,Vector3.UP*.062,Color("968574"))
 	else:AssetFoundry.surface_box(node,size,Vector3.UP*.062,"asphalt")
+	if exits.size()>=3:
+		for d in exits:
+			var axis=Vector3(d.x,0,d.y)
+			var side=Vector3(-d.y,0,d.x)
+			var width=wz if d.x!=0 else wx
+			var depth=wx if d.x!=0 else wz
+			var pole=axis*(depth*.5+.065)+side*(width*.5+.045)
+			AssetFoundry.cyl(node,.014,.45,pole+Vector3.UP*.235,STEEL)
+			var head=AssetFoundry.box(node,Vector3(.055,.149,.041),pole+Vector3.UP*.46,Color("2a3338"))
+			head.basis=Basis.looking_at(axis,Vector3.UP)
+			for j in range(3):
+				var light=AssetFoundry.ball(node,.014,pole+axis*.023+Vector3.UP*(.417+.043*j),Color("515a50"))
+				light.name="SignalLamp"
+				light.set_meta("axis",0 if d.x!=0 else 1)
+				light.set_meta("lamp",j)
+				light.set_meta("junction",sim.key(p))
+			var stop=AssetFoundry.box(node,Vector3(width*.44,.006,.022),axis*(depth*.5-.037)-side*width*.25+Vector3.UP*.128,WHITE)
+			stop.basis=head.basis
+	elif exits.size()==2 and exits[0]==-exits[1] and own>=3:
+		var dir=Vector3(exits[0].x,0,exits[0].y)
+		var side=Vector3(-dir.z,0,dir.x)
+		var divided=own in [4,5,6,7]
+		if divided:
+			var median=AssetFoundry.box(node,Vector3(.103,.068,.48),Vector3.UP*.145,Color("668649") if own==4 else STEEL)
+			median.basis=Basis.looking_at(dir,Vector3.UP)
+		for sign_dir in [-1,1]:
+			var line=AssetFoundry.box(node,Vector3(.009,.005,.48),Vector3.UP*.128+side*sign_dir*(.084 if divided else .009),GOLD)
+			line.basis=Basis.looking_at(dir,Vector3.UP)
 	return node
 
 static func deck(view,a:Vector3,b:Vector3,k:int,p:Vector2i):
@@ -73,10 +101,18 @@ static func deck(view,a:Vector3,b:Vector3,k:int,p:Vector2i):
 		var center=(a+b)*.5
 		for s in [-1,1]:
 			AssetFoundry.box(view.transport_root,Vector3(.029,.53,.029),center+up*.265+side*s*w*.49,STEEL)
-		view.route_strip(center-side*w*.5+up*.53,center+side*w*.5+up*.53,.04,.037,STEEL)
-		var board=AssetFoundry.box(view.transport_root,Vector3(minf(.74,w*.94),.19,.028),center+up*.54,Color("135b44"))
+		view.route_strip(center-side*w*.5+up*.467,center+side*w*.5+up*.467,.04,.037,STEEL)
+		var board=AssetFoundry.box(view.transport_root,Vector3(minf(.74,w*.94),.19,.028),center+up*.58,Color("135b44"))
 		board.basis=Basis.looking_at(Vector3(b.x-a.x,0,b.z-a.z),up)
 		for s in [-1,1]:
+			var cap=Vector3(0,.077,.016*s)
+			AssetFoundry.box(board,Vector3(minf(.71,w*.9),.008,.004),cap,WHITE)
+			for arrow in [-1,1]:
+				var centerline=Vector3(arrow*minf(.31,w*.388),0,.017*s)
+				AssetFoundry.box(board,Vector3(.014,.095,.004),centerline,WHITE)
+				for arm in [-1,1]:
+					var mark=AssetFoundry.box(board,Vector3(.014,.057,.004),centerline+Vector3(arm*.018,.027,0),WHITE)
+					mark.rotation.z=arm*.75
 			var label=Label3D.new()
 			label.font_size=44
 			label.pixel_size=.00145
