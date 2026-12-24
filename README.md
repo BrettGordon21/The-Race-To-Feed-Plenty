@@ -28,6 +28,8 @@ Use **Settings → High detail / imported models** and **Transport → Regional 
 
 **Explore v0.15 • day 3,005,580** opens the [audited continuation](docs/ACTUAL_V015_AUDIT.txt). The development preview keeps its own save and preferences. The simulation uses representative visual traffic with aggregate passenger and freight accounting. The imported models are original modular variants. Regenerate them from the repository root with `python3 scripts/generate_districts.py`.
 
+See [the 10,000-year results and implementation limits](docs/TEST_RESULTS_V015.md).
+
 ### Developer checks
 
 Use a standard Godot 4.8 executable on PATH or set GODOT_BIN. Run `bash scripts/test_game.sh` and optionally `bash scripts/build_rust.sh` with a recent Rust toolchain. Run `bash scripts/package_preview.sh` for the separate Mac launcher and pack.

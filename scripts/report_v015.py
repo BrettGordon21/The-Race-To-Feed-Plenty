@@ -30,11 +30,13 @@ anchor=json.loads(Path('game/data/actual_v014_checkpoint.json').read_bytes())
 for i,world in enumerate(worlds):
     if i:
         read=lambda name:gzip.decompress((base/world/(name+'.gz')).read_bytes())
+        run=json.loads(read('report'))
         save=json.loads(read('report.save.json'))
         log=read('engine.log').decode()
     else:
         save=json.loads(Path('game/data/actual_v015_checkpoint.json').read_bytes())
         log=(base/'SEGMENT_01.log').read_text()
+        run=json.loads((base/'SEGMENT_01.json').read_bytes())
     v=meta['results'][world]
     rows=[]
     for line in log.splitlines():
@@ -44,6 +46,8 @@ for i,world in enumerate(worlds):
     assert len(rows)==v['years']
     civic=save['outlook']['civic']
     data.append(dict(label=labels[i],desc=descriptions[i],rows=rows,days=v['threshold_failure_days'],
+        low=v['minimum_population'],high=v['peak_population'],target={'growth12':12,'growth15':15}.get(world),
+        arrivals=v['arrivals'],poverty=run['maximum_poverty']*100,waste=run['worst_waste']*100,
         research=v['research'],farms=v['farm_districts'],shipments=v['shipments'],losses=v['lost'],
         imports=v['imports_t']-(0 if i==1 else anchor['outlook']['civic']['total_imports']),
         sites=v['constructed'],upgrades=v['upgrade_orders'],blocked=v['blocked'],

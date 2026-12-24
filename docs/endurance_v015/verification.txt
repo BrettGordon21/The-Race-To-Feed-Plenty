@@ -1,0 +1,19 @@
+continuation 1000 years 8080000000 residents 0 nonqualifying days
+fresh 1000 years 8080000000 residents 15492 nonqualifying days
+food_ban 500 years 8080000000 residents 6550 nonqualifying days
+trade_ban 500 years 8080000000 residents 173289 nonqualifying days
+independence 500 years 8080000000 residents 1839 nonqualifying days
+renewable 500 years 8666038069 residents 0 nonqualifying days
+water 500 years 8666038069 residents 0 nonqualifying days
+climate 500 years 8647546348 residents 0 nonqualifying days
+hazards 500 years 8230286865 residents 0 nonqualifying days
+depression 500 years 8666125087 residents 182390 nonqualifying days
+debt 500 years 8666024215 residents 0 nonqualifying days
+growth12 500 years 11999999999 residents 64489 nonqualifying days
+growth15 500 years 12479603224 residents 22698 nonqualifying days
+containment 500 years 8666038069 residents 0 nonqualifying days
+aging 500 years 8080000000 residents 0 nonqualifying days
+closed 500 years 8666038069 residents 0 nonqualifying days
+logistics 500 years 8676115580 residents 0 nonqualifying days
+combined 500 years 8079999999 residents 0 nonqualifying days
+560e62994237b8f0dfa2949bc3aca375e914f26c 3650000 daily steps verified

@@ -17,6 +17,9 @@
 <h2>Service reliability</h2>
 <p>Minimum coverage uses every simulated day. A nonqualifying day misses one or more extended victory requirements. That count includes population growth during founding.</p>
 <div class="scroll"><table><thead><tr><th>World</th><th>Years</th><th>End pop.</th><th>Food min.</th><th>Water min.</th><th>Power min.</th><th>Nonqualifying days</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Growth and recovery</h2>
+<p>Population figures are in billions. Days below the extended goal include shortages, poverty, waste and population shortfalls. The target column shows each growth trial’s policy objective. All worlds share the same eight-billion victory requirement.</p>
+<div class="scroll"><table><thead><tr><th>World</th><th>Lowest</th><th>Peak</th><th>Target</th><th>Arrivals</th><th>Peak poverty</th><th>Peak waste pressure</th></tr></thead><tbody id="growth"></tbody></table></div>
 <h2>Infrastructure and reserves</h2>
 <p>Each row reports new orders and events during the run, followed by final reserve levels in billions of model units.</p>
 <div class="scroll"><table><thead><tr><th>World</th><th>New sites</th><th>Upgrades</th><th>Blocked</th><th>Hazards</th><th>Surface</th><th>Aquifers</th></tr></thead><tbody id="infra"></tbody></table></div>
@@ -30,13 +33,13 @@ const data=__DATA__, $=id=>document.getElementById(id), world=$('world'), metric
 data.forEach((d,i)=>{
  world.add(new Option(d.label,i));
  const name='<td><button onclick="choose('+i+')">'+d.label+'</button></td>';
- for(const [id,values] of [['policy',[bil(d.imports),d.farms,fmt(d.shipments),d.research,d.losses]],['rows',[d.rows.length,d.rows.at(-1)[0].toFixed(3)+'B',...d.minima.map(n=>n.toFixed(2)+'%'),fmt(d.days)]],['infra',[... [d.sites,d.upgrades,d.blocked,d.hazard].map(fmt),bil(d.surface),bil(d.aquifer)]]]){
+ for(const [id,values] of [['growth',[bil(d.low),bil(d.high),d.target||'—',bil(d.arrivals),d.poverty.toFixed(2)+'%',d.waste.toFixed(2)+'%']],['policy',[bil(d.imports),d.farms,fmt(d.shipments),d.research,d.losses]],['rows',[d.rows.length,d.rows.at(-1)[0].toFixed(3)+'B',...d.minima.map(n=>n.toFixed(2)+'%'),fmt(d.days)]],['infra',[... [d.sites,d.upgrades,d.blocked,d.hazard].map(fmt),bil(d.surface),bil(d.aquifer)]]]){
  $(id).innerHTML+='<tr>'+name+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
  }
 });
 function choose(i){
  world.selectedIndex=i;slider.max=data[i].rows.length;slider.value=slider.max;
- for(const id of ['rows','infra'])Array.from($(id).children).forEach((r,j)=>r.classList.toggle('active',i===j));
+ for(const id of ['rows','infra','policy','growth'])Array.from($(id).children).forEach((r,j)=>r.classList.toggle('active',i===j));
  render();
 }
 function render(){
@@ -46,7 +49,7 @@ function render(){
  const grid=[0,.5,1].map(t=>'<path stroke="#36575a" d="M75 '+(174-150*t)+'h725"/><text fill="#c0d9cd" x="2" y="'+(179-150*t)+'">'+(lo+t*(hi-lo)).toFixed(3)+'</text>').join('');
  document.querySelector('svg').innerHTML=grid+'<polyline stroke="#72d8b2" fill="none" stroke-width="2.5" points="'+v.map((_,k)=>x(k)+','+y(k)).join(' ')+'"/><path stroke="#efbd6d" d="M'+x(n)+' 16v168"/><circle r="5" fill="#efbd6d" cx="'+x(n)+'" cy="'+y(n)+'"/><text x="75" y="205" fill="#bfd4d0">Year 1</text><text x="800" y="205" text-anchor="end" fill="#bfd4d0">Year '+v.length+'</text>';
  $('point').textContent='Year '+(n+1)+'　•　'+metric.selectedOptions[0].text+'　'+v[n].toFixed(4);
- $('detail').textContent='Final hazardous material in interim containment: '+bil(d.waiting)+' billion tonnes. Permanently isolated: '+bil(d.sealed)+' billion tonnes.';
+ $('detail').textContent='Interim containment holds '+bil(d.waiting)+' billion tonnes. Permanent storage holds '+bil(d.sealed)+' billion tonnes.';
 }
 world.onchange=()=>choose(world.selectedIndex);metric.onchange=slider.oninput=render;choose(0);
 </script></html>
