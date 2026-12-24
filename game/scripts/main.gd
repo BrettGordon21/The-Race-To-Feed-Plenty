@@ -38,6 +38,8 @@ var preview:MeshInstance3D
 var map:RegionalMap
 var region=0
 var selected=Vector2i(-1,-1)
+var road_selector:OptionButton
+var road_kind=0
 var build_id=""
 var category="Housing"
 var speed=0
@@ -65,7 +67,9 @@ var code_control:OptionButton
 var detail_window:Window
 var detail_content:VBoxContainer
 var detail_type=""
+const DistrictReport=preload("res://scripts/district_report.gd")
 var living_tab="District"
+var day_profile=[0,0,0,0]
 var detail_text:RichTextLabel
 var commodity:OptionButton
 var amount_edit:SpinBox
@@ -91,9 +95,9 @@ var font_bold=preload("res://assets/Inter_700Bold.ttf")
 func _ready():
 	sim=Civilization.new()
 	if "--preview-profile" in OS.get_cmdline_user_args():
-		sim.save_path="user://v014_preview.json"
-		preference_path="user://v014_preview.cfg"
-		diagnostic_path="user://v014_preview_diagnostics.json"
+		sim.save_path="user://v015_preview.json"
+		preference_path="user://v015_preview.cfg"
+		diagnostic_path="user://v015_preview_diagnostics.json"
 	director=AutoDirector.new(sim)
 	make_theme()
 	test_mode=Array(OS.get_cmdline_user_args()).any(func(a):return str(a).ends_with("smoke-test"))
@@ -114,7 +118,7 @@ func _ready():
 	set_toast("Welcome, Director. Select a parcel or choose a construction type. Time is paused.")
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		call_deferred("smoke_test")
-	elif "--benchmark-smoke-test" in OS.get_cmdline_user_args() or "--extended-smoke-test" in OS.get_cmdline_user_args() or "--long-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v010-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v011-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v014-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v013-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v012-checkpoint-smoke-test" in OS.get_cmdline_user_args():
+	elif "--benchmark-smoke-test" in OS.get_cmdline_user_args() or "--extended-smoke-test" in OS.get_cmdline_user_args() or "--long-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v010-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v011-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v015-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v014-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v013-checkpoint-smoke-test" in OS.get_cmdline_user_args() or "--v012-checkpoint-smoke-test" in OS.get_cmdline_user_args():
 		call_deferred("benchmark_smoke_test")
 	else: call_deferred("open_detail","menu")
 
@@ -237,7 +241,7 @@ func create_ui():
 	var titlebar=row(layout,12)
 	var names=column(titlebar,1)
 	label(names,"THE RACE TO FEED THE WORLD",24,TEXT,true)
-	label(names,"INFINITE SPACE TECHNOLOGIES   /   v0.14.0",10,ACCENT,true)
+	label(names,"INFINITE SPACE TECHNOLOGIES   /   v0.15.0",10,ACCENT,true)
 	spacer(titlebar)
 	time_label=label(titlebar,"DAY 001",15,GOLD,true)
 	for kv in [[0,"Pause"],[1,"1×"],[4,"4×"],[20,"20×"]]:
@@ -309,6 +313,14 @@ func create_ui():
 	code_control.add_item("Economy")
 	code_control.item_selected.connect(func(_i): refresh_build_detail())
 	scales.add_child(code_control)
+	road_selector=OptionButton.new()
+	for kind in range(sim.Roads.NAMES.size()):
+		road_selector.add_item(sim.Roads.NAMES[kind])
+	road_selector.item_selected.connect(func(kind):
+		road_kind=kind
+		refresh_build_detail())
+	left.add_child(road_selector)
+	road_selector.hide()
 	var project_tools=row(left,4)
 	button(project_tools,"Inspect",func():choose_category(category))
 	button(project_tools,"Move",begin_move)
@@ -491,9 +503,11 @@ func choose_build(id:String):
 	set_toast("Build mode: %s. Click a valid, vacant parcel."%sim.catalog[id].name)
 
 func code_factor()->float:
-	return [1.0,1.2,.82][code_control.selected]
+	return [1.0,1.2,.82][code_control.selected]*(sim.Roads.PRICE[road_kind] if build_id=="road" else 1.0)
 
 func refresh_build_detail():
+	road_selector.visible=build_id=="road"
+	if build_id=="road":level_control.select(0)
 	if build_id=="":
 		build_detail.text="[color=#a1bab7]Inspect mode. Choose a project above to see its costs and requirements.[/color]"
 		return
@@ -505,6 +519,8 @@ func refresh_build_detail():
 	for g in d.materials: materials.append("%s %st"%[g,sim.fmt(d.materials[g]*level*code_factor())])
 	facts+="\nPower %.1f  ·  Water %.1f  ·  Base demand"%[d.power*level,d.water*level]
 	facts+="\n[color=#a1bab7]Build: "+", ".join(materials)+"[/color]"
+	if build_id=="road":
+		facts+="\n%d lanes • %.2f× trips • %.2f× freight\nClick a road to rebuild. Drag to extend."%[sim.Roads.LANES[road_kind],sim.Roads.TRIPS[road_kind],sim.Roads.FREIGHT[road_kind]]
 	build_detail.text=facts
 
 func update_map_labels():
@@ -526,8 +542,11 @@ func on_parcel(p:Vector2i):
 		if build_id=="road" and road_start.x>=0 and sim.get_tile(region,road_start).get("id","")=="road" and Input.is_key_pressed(KEY_SHIFT):
 			confirm_road(road_start,p)
 			return
+		if build_id=="road" and sim.get_tile(region,p).get("id","")=="road":
+			confirm_rebuild(region,p,road_kind)
+			return
 		var order=projects.begin(sim,region)
-		var result=sim.build(region,p,build_id,level_control.get_selected_id(),code_factor(),orientation)
+		var result=sim.build(region,p,build_id,level_control.get_selected_id(),code_factor(),orientation,road_kind if build_id=="road" else 0)
 		if result.begins_with("Construction queued"):
 			projects.record(sim,order,p)
 			if is_instance_valid(city_audio):city_audio.chime.play()
@@ -557,6 +576,10 @@ func update_inspector():
 		op=stage+" · "+str(int(t.remaining))+" days remaining"
 		if t.has("refit_to"):op="Refit to "+sim.catalog[t.refit_to].name+" · "+str(int(t.remaining))+" days"
 	inspector.text="[b]%s[/b]  ×%d\n%s\nCondition [color=#8cd4af]%.1f%%[/color] · code %.0f%%\nJobs %s  ·  age %d days\n%s"%[d.name,int(t.level),op,t.condition*100,t.code*100,sim.fmt(d.jobs*t.level),int(t.age),d.desc]
+
+	if t.id=="road":
+		var kind=sim.Roads.profile(t)
+		inspector.text="[b]"+sim.Roads.NAMES[kind]+"[/b]\n"+op+"\n%d lanes • %.2f× trips • %.2f× freight\nSelect Road and click this parcel to change its profile."%[sim.Roads.LANES[kind],sim.Roads.TRIPS[kind],sim.Roads.FREIGHT[kind]]
 
 func metric(parent:Node,name:String,value:float):
 	var h=row(parent,8)
@@ -681,9 +704,16 @@ func advance(days:int,refresh_visual:bool=true):
 	bulk_update=true
 	for x in range(days):
 		var was_running=director.running
+		var start=Time.get_ticks_usec()
 		director.before_day()
+		var planned=Time.get_ticks_usec()
 		sim.simulate_day()
+		var advanced=Time.get_ticks_usec()
 		director.after_day()
+		day_profile[0]+=planned-start
+		day_profile[1]+=advanced-planned
+		day_profile[2]+=Time.get_ticks_usec()-advanced
+		day_profile[3]+=1
 		if was_running and not director.running:
 			set_speed(0)
 			break
@@ -1585,7 +1615,7 @@ WASD / arrows or swipe to pan • Pinch or wheel to zoom • Q/E rotate • Shif
 		set_toast("New mission started."))
 
 func menu_panel():
-	subheading(detail_content,"THE RACE TO FEED THE WORLD","Eight billion people. Finite resources. One future.  •  v0.14.0")
+	subheading(detail_content,"THE RACE TO FEED THE WORLD","Eight billion people. Finite resources. One future.  •  v0.15.0")
 	label(detail_content,"CHOOSE YOUR MISSION",12,GOLD,true)
 	var menu_items=detail_scroll()
 	button(menu_items,"Continue current world",func():detail_window.hide())
@@ -1604,6 +1634,8 @@ func menu_panel():
 		button(menu_items,"Explore v0.5 extended test world",func():confirm_benchmark("res://data/extended_world.json"))
 	if FileAccess.file_exists("res://data/actual_v010_checkpoint.json"):
 		button(menu_items,"Explore v0.10 endurance checkpoint",func():confirm_benchmark("res://data/actual_v010_checkpoint.json"))
+	if FileAccess.file_exists("res://data/actual_v015_checkpoint.json"):
+		button(menu_items,"Explore v0.15 • day 3,005,580",func():confirm_benchmark("res://data/actual_v015_checkpoint.json"))
 	if FileAccess.file_exists("res://data/actual_v014_checkpoint.json"):
 		button(menu_items,"Explore v0.14 • day 2,640,580",func():confirm_benchmark("res://data/actual_v014_checkpoint.json"))
 	if FileAccess.file_exists("res://data/actual_v013_checkpoint.json"):
@@ -1795,7 +1827,7 @@ func load_preferences()->bool:
 	blueprint=[]
 	if saved is Array and saved.size()<=400:
 		for item in saved:
-			if item is Array and item.size()==4 and item[0] is Vector2i and item[1] is String and sim.catalog.has(item[1]) and item[2] is int and item[3] is int:blueprint.append(item)
+			if item is Array and (item.size()==4 or (item.size()==5 and item[4] is int and item[4]>=0 and item[4]<sim.Roads.NAMES.size())) and item[0] is Vector2i and item[1] is String and sim.catalog.has(item[1]) and item[2] is int and item[3] is int:blueprint.append(item)
 	for key in ["favorites","recent"]:
 		var ids=f.get_value("catalog",key,[])
 		if ids is Array:set(key,ids.filter(func(id):return id is String and sim.catalog.has(id)))
@@ -1812,7 +1844,7 @@ func save_preferences()->bool:
 	return f.save(preference_path)==OK
 
 func diagnostic_summary()->Dictionary:
-	return {"game_version":ProjectSettings.get_setting("application/config/version"),"engine_version":Engine.get_version_info()["string"],"os_family":OS.get_name(),"renderer":RenderingServer.get_current_rendering_method(),"day":sim.day,"region":region,"regions":sim.regions.size(),"visual_quality":map.quality,"visual_motion":map.animate,"daylight_cycle":map.daylight,"representative_road_actors":map.road_count,"representative_pedestrians":map.pedestrian_count,"dispatch_audit":sim.dispatch_invariant() if sim.regions[0].has("power_dispatch") and sim.utility_flow.has("power") else null,"public_ledger_balanced":sim.fixed_ledger.audit(sim.accounts,sim.cash),"auto_invariant_issue_count":director.issues.size()}
+	return {"profile_us":day_profile,"game_version":ProjectSettings.get_setting("application/config/version"),"engine_version":Engine.get_version_info()["string"],"os_family":OS.get_name(),"renderer":RenderingServer.get_current_rendering_method(),"day":sim.day,"region":region,"regions":sim.regions.size(),"visual_quality":map.quality,"visual_motion":map.animate,"daylight_cycle":map.daylight,"representative_road_actors":map.road_count,"representative_pedestrians":map.pedestrian_count,"dispatch_audit":sim.dispatch_invariant() if sim.regions[0].has("power_dispatch") and sim.utility_flow.has("power") else null,"public_ledger_balanced":sim.fixed_ledger.audit(sim.accounts,sim.cash),"auto_invariant_issue_count":director.issues.size()}
 
 func export_diagnostics()->String:
 	var f=FileAccess.open(diagnostic_path,FileAccess.WRITE)
@@ -1962,9 +1994,9 @@ func smoke_test():
 	diagnostic_path="user://v012_smoke_diagnostics.json"
 	assert(export_diagnostics().begins_with("Diagnostics saved"))
 	var info=JSON.parse_string(FileAccess.get_file_as_string(diagnostic_path))
-	assert(info.game_version=="0.14.0" and info.regions==8 and info.public_ledger_balanced and not info.has("user"))
+	assert(info.game_version=="0.15.0" and info.regions==8 and info.public_ledger_balanced and not info.has("user"))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(diagnostic_path))
-	for page in ["District","Atlas","Research","Council","History","Planning"]:
+	for page in ["News","Residents","Environment","District","Food","Atlas","Research","Council","History","Planning"]:
 		living_tab=page
 		open_detail("living")
 		await get_tree().process_frame
@@ -1975,7 +2007,7 @@ func smoke_test():
 	assert(batch_quote([[Vector2i.ZERO,"road",1,0],[Vector2i.ZERO,"road",1,0]],Vector2i(1,1),1.0).error!="")
 	for overlay in ["Traffic","Housing","Food","Education","Healthcare","Employment","Flood risk","Soil","Terrain"]:map.update_overlay(overlay)
 	assert(maintenance_quote(false).items.size()<=10)
-	print("V014 living panels OK")
+	print("V015 living panels OK")
 	print("V013 settings round trip and diagnostic export OK")
 	# Complete the actual in-game onboarding workflow against a fresh starter.
 	sim.reset(false);start_tutorial()
@@ -2002,13 +2034,20 @@ func benchmark_smoke_test():
 	var local_path=sim.save_path
 	var args=OS.get_cmdline_user_args()
 	sim.save_path="res://data/extended_world.json" if "--extended-smoke-test" in args else "res://data/victory_world.json"
-	for version in ["long","v010","v011","v012","v013","v014"]:
+	for version in ["long","v010","v011","v012","v013","v014","v015"]:
 		if ("--%s-checkpoint-smoke-test"%version) in args:
 			sim.save_path="res://data/actual_%s_checkpoint.json"%("1000" if version=="long" else version)
 			break
 	var result=sim.load_game()
 	sim.save_path=local_path
 	assert(result.begins_with("Local"))
+	if "--v015-checkpoint-smoke-test" in args:
+		assert(sim.day==3005580 and sim.regions.size()==8)
+		assert(sim.outlook.civic.state.history.size()==2000)
+		living_tab="Food"
+		open_detail("living")
+		await get_tree().process_frame
+		detail_window.hide()
 	if "--v014-checkpoint-smoke-test" in args:
 		assert(sim.day==2640580 and sim.regions.size()==8)
 		assert(sim.outlook.civic.state.history.size()==1000)
@@ -2048,7 +2087,7 @@ func _exit_tree():
 		ambience.stream=null
 
 func research_panel(c:VBoxContainer):
-	button(c,"Applied research • 60 projects",func():living_tab="Research";open_detail("living"))
+	button(c,"Applied research • 120 projects",func():living_tab="Research";open_detail("living"))
 	label(c,"RESEARCH & TECHNOLOGY",12,GOLD,true)
 	for tech in sim.research:
 		var name=tech
@@ -2155,12 +2194,19 @@ func confirm_upgrade():
 	dialog.popup_centered()
 
 func road_plan(start:Vector2i,end:Vector2i,code:float,include_start:bool=false)->Dictionary:
-	var plan={"points":[],"cost":0.0,"error":""}
+	var horizontal=route_quote(start,end,code,include_start,true)
+	if start.x==end.x or start.y==end.y:return horizontal
+	var vertical=route_quote(start,end,code,include_start,false)
+	if vertical.error=="" and (horizontal.error!="" or vertical.cost<horizontal.cost):return vertical
+	return horizontal
+
+func route_quote(start:Vector2i,end:Vector2i,code:float,include_start:bool,x_first:bool)->Dictionary:
+	var plan={"points":[],"cost":0.0,"error":"","axis":"east–west first" if x_first else "north–south first"}
 	var point=start
 	var required={}
 	while point!=end or include_start:
 		if include_start:include_start=false
-		elif point.x!=end.x:point.x+=signi(end.x-point.x)
+		elif point.x!=end.x and (x_first or point.y==end.y):point.x+=signi(end.x-point.x)
 		else:point.y+=signi(end.y-point.y)
 		if sim.get_tile(region,point).get("id","")=="road":continue
 		plan.error=sim.placement_error(region,point,"road",1,code)
@@ -2177,15 +2223,35 @@ func road_plan(start:Vector2i,end:Vector2i,code:float,include_start:bool=false)-
 	if plan.points.is_empty():plan.error="No new road parcels."
 	return plan
 
+func confirm_rebuild(index:int,p:Vector2i,kind:int):
+	var quote=sim.Roads.rebuild(sim,index,p,kind,false)
+	if not quote.begins_with("Rebuild as"):
+		set_toast(quote)
+		return
+	var dialog=ConfirmationDialog.new()
+	dialog.title="Rebuild road"
+	dialog.dialog_text=quote
+	dialog.confirmed.connect(func():
+		dialog.queue_free()
+		if region!=index or director.running or sim.Roads.rebuild(sim,index,p,kind,false)!=quote:
+			set_toast("Conditions changed. Review the quote again.")
+			return
+		set_toast(sim.Roads.rebuild(sim,index,p,kind,true))
+		update_all(true))
+	dialog.canceled.connect(dialog.queue_free)
+	add_child(dialog)
+	dialog.popup_centered()
+
 func confirm_road(start:Vector2i,end:Vector2i,include_start:bool=false):
+	var kind=road_kind if build_id=="road" else 0
 	var code=code_factor()
 	var plan=road_plan(start,end,code,include_start)
 	if plan.error!="":
 		set_toast(plan.error)
 		return
 	var dialog=ConfirmationDialog.new()
-	dialog.title="Build connected roads?"
-	dialog.dialog_text="%d new parcels • horizontal first, then vertical • $%.2fM"%[plan.points.size(),plan.cost]
+	dialog.title=sim.Roads.NAMES[kind]
+	dialog.dialog_text="%d new parcels • %s • $%.2fM"%[plan.points.size(),plan.axis,plan.cost]
 	var index=region
 	dialog.confirmed.connect(func():
 		dialog.queue_free()
@@ -2197,7 +2263,7 @@ func confirm_road(start:Vector2i,end:Vector2i,include_start:bool=false):
 		var count=0
 		var order=projects.begin(sim,region)
 		for parcel in current.points:
-			var result=sim.build(region,parcel,"road",1,code)
+			var result=sim.build(region,parcel,"road",1,code,0,kind)
 			if not result.begins_with("Construction queued"):break
 			projects.record(sim,order,parcel)
 			count+=1
@@ -2261,7 +2327,10 @@ func routes_panel():
 	var c=detail_scroll()
 	if sim.outlook.contracts.is_empty():label(c,"No daily contracts. Schedule a shipment in Regional exchange.",13,MUTED)
 	for cargo in sim.outlook.transit:
-		resource_line(c,cargo.good.capitalize()+" → "+sim.geography[cargo.dst].name,sim.fmt(cargo.tonnes)+" t","Due day "+str(cargo.due))
+		resource_line(c,"#%d  %s"%[cargo.get("number",0),cargo.good.capitalize()],sim.fmt(cargo.tonnes)+" t","Due day "+str(cargo.due))
+		var ports=row(c)
+		for stop in [cargo.src,cargo.dst]:
+			button(ports,("From " if stop==cargo.src else "To ")+sim.geography[stop].name,func():switch_region(stop);detail_window.hide())
 	for order in sim.outlook.contracts:
 		var line=row(c)
 		label(line,sim.geography[order.src].name+" → "+sim.geography[order.dst].name+"  ·  "+order.good.capitalize(),14,TEXT,true)
@@ -2278,10 +2347,32 @@ func living_panel():
 	subheading(detail_content,"Living civilization",sim.geography[region].name+"   •   Day "+str(sim.day))
 	var nav=row(detail_content,3)
 	button(nav,"↻",populate_detail)
-	for tab in ["District","Atlas","Research","Council","History","Planning"]:
+	for tab in ["District","Food","Atlas","Research","Council","History","Planning"]:
 		button(nav,tab,func():living_tab=tab;populate_detail())
+	var local=row(detail_content,3)
+	for tab in ["News","Residents","Environment"]:
+		button(local,tab,func():living_tab=tab;populate_detail())
 	var c=detail_scroll()
 	match living_tab:
+		"News":DistrictReport.newspaper(self,c)
+		"Residents":DistrictReport.residents(self,c)
+		"Environment":DistrictReport.environment(self,c)
+		"Food":
+			var sec=st.security
+			subheading(c,"Food security","Local harvest and emergency storage")
+			resource_line(c,"Hunger burden","%.1f%%"%(100*r.get("hunger",0)))
+			resource_line(c,"Food coverage","%.1f%%"%(100*r.stats.get("food",0)))
+			resource_line(c,"Farm districts","%d / 64 • %.0f t today"%[r.get("farm_count",0),r.get("farm_output",0)])
+			resource_line(c,"Emergency reserve","%.1f days"%sim.reserve_days(r))
+			resource_line(c,"Water available","%.1f days"%r.stats.get("water_reserve_days",0))
+			button(c,"Fund a farm district • $8,500M • 90 days",func():set_toast(sim.FoodSecurity.expand(sim,r));populate_detail())
+			subheading(c,"National policy","Reserve purchases depend on storage, trade and cash.")
+			var settings=row(c,3)
+			for days in [0,7,30,90,180,365]:
+				button(settings,("✓ " if sec.reserve_days==days else "")+("Local" if days==0 else str(days)+"d"),func():sec.reserve_days=days;populate_detail())
+			button(c,"Open immigration" if sec.closed else "Close immigration",func():sec.closed=not sec.closed;populate_detail())
+			for metric in ["births","deaths","arrivals","displaced","shortage_region_days","shipments","shipped","harvest"]:
+				resource_line(c,metric.capitalize()+(" (t)" if metric in ["shipped","harvest"] else ""),sim.fmt(sec[metric]))
 		"Atlas":
 			var atlas=preload("res://scripts/region_atlas.gd").new()
 			atlas.world=sim
@@ -2326,8 +2417,8 @@ func living_panel():
 			var effects=["Crop yield +3%","Transit spoilage −10%","Generation +2%","Drinking demand −2%","Factory throughput +2%","Freight capacity +5%","Isolation +2,000 t/day","Medical coverage +2%","Study speed +10%","Build time −5%","Study speed +5%","Crop yield +1%"]
 			for i in range(office.BRANCHES.size()):
 				var n=office.level(i)
-				resource_line(c,office.BRANCHES[i]+"   "+str(n)+"/5",effects[i])
-				if n<5:
+				resource_line(c,office.BRANCHES[i]+"   "+str(n)+"/10",effects[i])
+				if n<10:
 					var topic=office.PROJECTS[i].split("|")[n]
 					var active=st.focus==i
 					button(c,("Pause • " if active else "Study • ")+topic+"   %d / %d"%[st.progress if active else 0,365*(n+1)],func():
@@ -2380,6 +2471,9 @@ func living_panel():
 			var actions=row(c)
 			button(actions,"Review repairs",func():maintenance_dialog(false)).disabled=director.running
 			button(actions,"Review upgrades",func():maintenance_dialog(true)).disabled=director.running
+			if day_profile[3]>0:
+				var count=day_profile[3]*1000.0
+				resource_line(c,"Mean time per day • %d days"%day_profile[3],"%.2f ms planning • %.2f ms simulation • %.2f ms audit"%[day_profile[0]/count,day_profile[1]/count,day_profile[2]/count])
 			resource_line(c,"Director • blocked decisions",str(director.blocked))
 			for reason in director.reasons:
 				resource_line(c,reason,str(director.reasons[reason]))
@@ -2421,7 +2515,7 @@ func map_input(event):
 					if build_id=="":
 						var t=sim.get_tile(region,point)
 						if t.is_empty():continue
-						batch.append([point-origin,t.id,mini(t.level,sim.maximum_scale(t.id)),t.get("orientation",0)])
+						batch.append([point-origin,t.id,mini(t.level,sim.maximum_scale(t.id)),t.get("orientation",0),sim.Roads.profile(t)])
 					else:batch.append([point-origin,build_id,level_control.get_selected_id(),orientation])
 			if batch.is_empty():set_toast("Empty selection.");return
 			if build_id=="":
@@ -2432,10 +2526,11 @@ func map_input(event):
 			return
 	map.input_event(event)
 
-func batch_quote(batch:Array,origin:Vector2i,code:float)->Dictionary:
+func batch_quote(batch:Array,origin:Vector2i,base_code:float)->Dictionary:
 	var quote={"cost":0.0,"goods":{},"error":""}
 	var seen={}
 	for item in batch:
+		var code=base_code*(sim.Roads.PRICE[item[4]] if item.size()>4 and item[1]=="road" else 1.0)
 		var p=origin+item[0]
 		if seen.has(p):quote.error="Overlapping sites.";return quote
 		seen[p]=true
@@ -2454,7 +2549,7 @@ func confirm_batch(batch:Array,origin:Vector2i):
 		set_toast("Stop autoplay, save a blueprint and select its new origin.")
 		return
 	var index=region
-	var factor=code_factor()
+	var factor=[1.0,1.2,.82][code_control.selected]
 	var quote=batch_quote(batch,origin,factor)
 	if quote.error!="":set_toast(quote.error);return
 	var dialog=ConfirmationDialog.new()
@@ -2470,7 +2565,8 @@ func confirm_batch(batch:Array,origin:Vector2i):
 		var order=projects.begin(sim,index)
 		for item in batch:
 			var p=origin+item[0]
-			var result=sim.build(index,p,item[1],item[2],factor,item[3])
+			var kind=item[4] if item.size()>4 and item[1]=="road" else 0
+			var result=sim.build(index,p,item[1],item[2],factor*sim.Roads.PRICE[kind],item[3],kind)
 			if not result.begins_with("Construction queued"):break
 			projects.record(sim,order,p)
 		bulk_update=false

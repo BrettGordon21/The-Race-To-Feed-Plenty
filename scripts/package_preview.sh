@@ -2,15 +2,15 @@
 set -eu
 cd "$(dirname "$0")/.."
 engine="${GODOT_BIN:-godot}"
-dest="${1:-$PWD/dist/preview-v014}"
+dest="${1:-$PWD/dist/preview-v015}"
 mkdir -p "$dest"
 dest="$(cd "$dest" && pwd)"
-pack="FeedWorld-v0.14.0.pck"
+pack="FeedWorld-v0.15.0.pck"
 "$engine" --headless --path game --editor --import --quit
 "$engine" --headless --path game --export-pack macOS "$dest/$pack"
 "$engine" --headless --main-pack "$dest/$pack" -- --preview-profile --smoke-test
 cp scripts/play_preview_mac.command "$dest/PLAY_MAC.command"
-cp docs/CONTROLS_V014.md "$dest/README.md"
+cp docs/CONTROLS_V015.md "$dest/README.md"
 cd "$dest"
-python3 -m zipfile -c FeedWorld-v0.14.0-Mac.zip PLAY_MAC.command "$pack" README.md
-python3 -m zipfile -t FeedWorld-v0.14.0-Mac.zip
+python3 -m zipfile -c FeedWorld-v0.15.0-Mac.zip PLAY_MAC.command "$pack" README.md
+python3 -m zipfile -t FeedWorld-v0.15.0-Mac.zip

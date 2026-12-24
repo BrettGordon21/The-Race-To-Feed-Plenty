@@ -7,6 +7,7 @@ from pathlib import Path
 if not __debug__:
  raise SystemExit("Enable assertions for the endurance audit")
 P=argparse.ArgumentParser()
+P.add_argument('--v015',action='store_true',help='Audit from day 2,640,580')
 P.add_argument('--v014',action='store_true',help='Audit from day 2,275,580')
 P.add_argument('--v013',action='store_true',help="Audit the continuation from day 1,910,580")
 P.add_argument('--release-dir',type=Path,default=None)
@@ -14,6 +15,11 @@ P.add_argument('--anchor',type=Path,default=None)
 P.add_argument('--require-complete',action='store_true')
 P.add_argument('--manifest',type=Path)
 a=P.parse_args()
+if a.v015:
+ if a.v013 or a.v014:P.error('Choose one continuation')
+ a.release_dir=a.release_dir or Path('docs/endurance_v015')
+ a.anchor=a.anchor or Path('game/data/actual_v014_checkpoint.json')
+ a.v013=True
 if a.v014:
  if a.v013:P.error('Choose one continuation')
  a.release_dir=a.release_dir or Path('docs/endurance_v014')
@@ -25,10 +31,11 @@ def load(p):return json.loads(p.read_text())
 def hashfile(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def close(a,b,abs_tol=.001,rel_tol=1e-9):return math.isclose(a,b,abs_tol=abs_tol,rel_tol=rel_tol)
 anchor=load(a.anchor)
-origin=2275580 if a.v014 else 1910580 if a.v013 else 1545580
+origin=2640580 if a.v015 else 2275580 if a.v014 else 1910580 if a.v013 else 1545580
 assert int(anchor['day'])==origin
 expected_anchor="fa8b946c060af70325d141cf54ea25490484531e1765e8ed0e8b421e9158262d" if a.v013 else "2a8df70902ada3bb87453e09896bc14cb2e2e2dd4015d98fbd8159f9df4f41a6"
 if a.v014:expected_anchor="6321b4c6e3bc9be7a32d14fef8f67b5897217962cb1902b31982464c979970fb"
+if a.v015:expected_anchor="3b19e0d390fafb861d0dab289d8cb0b452d14355a1487eabf014bd127f308a35"
 assert hashfile(a.anchor)==expected_anchor,"immutable anchor differs"
 target=origin+365000;end=origin;initial_streak=int(anchor['extended_goal_days']);previous=anchor
 minimums={str(i):dict(food=1.0,water=1.0,power=1.0) for i in range(8)}
@@ -43,7 +50,7 @@ for rp in a.release_dir.glob('*.json'):
  if not rp.name.startswith(('SEGMENT_', 'run.') if a.v013 else ('SEGMENT_', 'LOCAL_ACTUAL_5000')):continue
  sp=rp.with_name(rp.name.removesuffix('.json')+'.save.json')
  if a.v013 and rp.name=="SEGMENT_01.json" and not sp.is_file():
-  sp=Path("game/data/actual_v014_checkpoint.json" if a.v014 else "game/data/actual_v013_checkpoint.json")
+  sp=Path("game/data/actual_v015_checkpoint.json" if a.v015 else "game/data/actual_v014_checkpoint.json" if a.v014 else "game/data/actual_v013_checkpoint.json")
  if not sp.is_file():continue
  try:
   r=load(rp);s=load(sp)

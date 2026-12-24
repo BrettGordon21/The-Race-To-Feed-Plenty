@@ -1,0 +1,86 @@
+extends RefCounted
+const R=preload("res://scripts/road_catalog.gd")
+const WHITE=Color("ebede3")
+const GOLD=Color("edb841")
+const STEEL=Color("a2abb1")
+
+static func junction(r,p,sim):
+	var node=Node3D.new()
+	var own=R.profile(r.tiles[sim.key(p)])
+	var wx=.48
+	var wz=.48
+	var count=0
+	for d in [Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
+		var t=r.tiles.get(sim.key(p+d),{})
+		if t.get("id","")!="road" or t.remaining>0:continue
+		var width=maxf(R.WIDTH[own],R.WIDTH[R.profile(t)])
+		if d.x==0:wx=maxf(wx,width)
+		else:wz=maxf(wz,width)
+		count+=1
+	if count==0:wx=R.WIDTH[own]
+	var size=Vector3(wx,.124,wz)
+	if own==1:AssetFoundry.box(node,size,Vector3.UP*.062,Color("968574"))
+	else:AssetFoundry.surface_box(node,size,Vector3.UP*.062,"asphalt")
+	return node
+
+static func deck(view,a:Vector3,b:Vector3,k:int,p:Vector2i):
+	var w=R.WIDTH[k]
+	var side=(b-a).cross(Vector3.UP).normalized()
+	var up=Vector3.UP
+	var divided=k in [4,5,6,7]
+	var inner=.075 if divided else .0
+	var outer=w*.5-(.055 if divided else .03)
+	var lanes=int(R.LANES[k]/2)
+	view.route_foundation(a,b,w+.015)
+	var deck_mesh=view.route_strip(a,b,w,.045,Color("968574") if k==1 else Color.WHITE,"" if k==1 else "asphalt")
+	deck_mesh.set_meta("road_class",k)
+	deck_mesh.set_meta("grade_start",a)
+	deck_mesh.set_meta("grade_end",b)
+	if k==1:
+		for n in [-3,-1,1,3]:
+			var rut=side*n*.047+up*.024
+			view.route_strip(a+rut,b+rut,.032,.003,Color("857561"))
+		return
+	if divided:
+		view.route_strip(a+up*.044,b+up*.044,.103,.068,Color("668649") if k==4 else STEEL)
+		if k==4:
+			for f in [.24,.76]:
+				var center=a.lerp(b,f)
+				AssetFoundry.box(view.transport_root,Vector3(.028,.21,.028),center+up*.16,Color("68513a"))
+				AssetFoundry.box(view.transport_root,Vector3(.16,.195,.16),center+up*.31,Color("447545"))
+	for sign_dir in [-1,1]:
+		var lateral=side*sign_dir
+		var edge=lateral*outer+up*.026
+		view.route_strip(a+edge,b+edge,.012,.005,WHITE)
+		var mid=lateral*(inner+.009)+up*.026
+		view.route_strip(a+mid,b+mid,.009,.005,GOLD)
+		for n in range(1,lanes):
+			var lane=lateral*lerpf(inner,outer,float(n)/lanes)+up*.026
+			for f in [.12,.37,.62,.87]:
+				view.route_strip(a.lerp(b,f)+lane,a.lerp(b,f+.105)+lane,.011,.005,WHITE)
+		if k>=5:
+			var rail=lateral*(w*.5-.012)
+			view.route_strip(a+rail+up*.093,b+rail+up*.093,.015,.034,STEEL)
+			for f in [.08,.36,.64,.92]:
+				var base=a.lerp(b,f)+rail
+				AssetFoundry.box(view.transport_root,Vector3(.014,.069,.014),base+up*.055,STEEL)
+				AssetFoundry.box(view.transport_root,Vector3(.017,.009,.017),base+up*.113,GOLD)
+		elif k in [2,3,4]:
+			var walk=lateral*(w*.5+.068)+up*.01
+			view.route_strip(a+walk,b+walk,.136,.069,Color.WHITE,"paving")
+			if view.quality>0:view.pedestrian(a+walk+up*.035,b+walk+up*.035,view.vehicles.size()+1)
+	if k>=5 and (p.x+p.y)%4==0:
+		var center=(a+b)*.5
+		for s in [-1,1]:
+			AssetFoundry.box(view.transport_root,Vector3(.029,.53,.029),center+up*.265+side*s*w*.49,STEEL)
+		view.route_strip(center-side*w*.5+up*.53,center+side*w*.5+up*.53,.04,.037,STEEL)
+		var board=AssetFoundry.box(view.transport_root,Vector3(minf(.74,w*.94),.19,.028),center+up*.54,Color("135b44"))
+		board.basis=Basis.looking_at(Vector3(b.x-a.x,0,b.z-a.z),up)
+		for s in [-1,1]:
+			var label=Label3D.new()
+			label.font_size=44
+			label.pixel_size=.00145
+			label.text="CARGO ↑" if k==8 else "M%d   ↑   %d lanes"%[k,lanes]
+			label.position.z=.016*s
+			if s<0:label.rotation.y=PI
+			board.add_child(label)

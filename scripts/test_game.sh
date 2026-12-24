@@ -33,3 +33,7 @@ GODOT="${GODOT_BIN:-godot}"
 if [[ -f game/data/actual_v014_checkpoint.json ]]; then
   "$GODOT" --headless --path game -- --v014-checkpoint-smoke-test
 fi
+"$GODOT" --headless --path game --script res://tests/highways_v015.gd
+if [[ -f game/data/actual_v015_checkpoint.json ]]; then
+  "$GODOT" --headless --path game -- --v015-checkpoint-smoke-test
+fi

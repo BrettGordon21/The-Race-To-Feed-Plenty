@@ -3,6 +3,8 @@ extends Node3D
 signal parcel_clicked(p:Vector2i)
 signal parcel_hovered(p:Vector2i)
 var sim:Civilization
+const DistrictModels=preload("res://scripts/district_models.gd")
+const Highway=preload("res://scripts/highway_geometry.gd")
 var region=0
 var camera:Camera3D
 var map_root:Node3D
@@ -511,6 +513,9 @@ void fragment(){
 # A road parcel is now formed from its connected arms, not a full asphalt
 # square at every tile. Junctions have curbs, lane markings and signal heads.
 func road_parcel(r:Dictionary,p:Vector2i)->Node3D:
+	if sim.Roads.profile(r.tiles[sim.key(p)])>0:return Highway.junction(r,p,sim)
+	for d in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+		if sim.Roads.profile(r.tiles.get(sim.key(p+d),{}))>0:return Highway.junction(r,p,sim)
 	var node=Node3D.new()
 	# Separate paved corners from the graded road corridor; a full flat
 	# slab would intersect the sloping asphalt at junctions.
@@ -605,14 +610,14 @@ func refresh_sites():
 			# Road geometry changes when a neighbor commissions or is demolished.
 			for nk in sim.neighbor_keys.get(k,[]):
 				var other=r.tiles.get(nk,{})
-				site_sig+=":"+str(other.id) if not other.is_empty() and (other.remaining<=0 or other.get("upgrade_pending",false)) else ":-"
-		site_sig+=":"+str(t.get("orientation",0))
+				site_sig+=":"+str(other.id)+str(sim.Roads.profile(other)) if not other.is_empty() and (other.remaining<=0 or other.get("upgrade_pending",false)) else ":-"
+		site_sig+=":"+str(t.get("orientation",0))+":"+str(sim.Roads.profile(t))
 		if t.id in ["res_low","res_mid","res_high","bank_branch","school","hospital"]:
 			site_sig+=":"+str(sim.outlook.tier)
 		new_signatures[k]=site_sig
 		parts.append(k+":"+site_sig)
 		occupancy.append(k)
-		traffic_parts.append(k+":"+str(t.id)+":"+str(ready))
+		traffic_parts.append(k+":"+str(t.id)+":"+str(ready)+":"+str(sim.Roads.profile(t)))
 	var modes=r.get("journey",{}).get("modes",{})
 	traffic_parts.append(str(float(modes.get("air",0))>0)+str(float(modes.get("ship",0))>0)+str(modes.is_empty()))
 	var foliage_sig="|".join(occupancy);var traffic_sig="|".join(traffic_parts)
@@ -645,8 +650,9 @@ func refresh_sites():
 		if t.id=="road" and not construction:
 			node=road_parcel(r,p)
 			if float(t.condition)<.55:AssetFoundry.box(node,Vector3(.21,.12,.21),Vector3(.78,.12,.78),Color("c45443"))
-		elif quality==2 and Models.MODELS.has(t.id) and not construction and t.level==1 and t.condition>=.55:
-			node=Models.instance(t.id)
+		elif quality==2 and DistrictModels.COUNTS.has(t.id) and not construction and t.condition>=.55:
+			node=DistrictModels.instance(t.id,serial+region*17)
+			node.scale.y=1+.075*(t.level-1)
 		elif quality==0:node=AssetFoundry.low_detail_site(visual,serial,int(t.level),construction,float(t.condition))
 		else:node=AssetFoundry.site(visual,serial,int(t.level),construction,float(t.condition))
 		if construction:
@@ -772,15 +778,29 @@ func road_service_near(r:Dictionary,point:Vector2i,ids:Array)->bool:
 		if not t.is_empty() and t.id in ids and (t.remaining<=0 or t.get("upgrade_pending",false)):return true
 	return false
 
-func register_road(a:Vector3,b:Vector3,from_key:String,to_key:String,bus:bool):
+func register_road(a:Vector3,b:Vector3,from_key:String,to_key:String,bus:bool,kind:int=0):
 	var direction=Vector3(b.x-a.x,0,b.z-a.z).normalized()
-	var lane=Vector3(-direction.z,0,direction.x).normalized()*.12
+	var inner=.075 if kind in [4,5,6,7] else 0.0
+	var outside=sim.Roads.WIDTH[kind]*.5-(.055 if inner>0 else .03)
+	var offset=outside-(outside-inner)/sim.Roads.LANES[kind]
+	var lane=Vector3(-direction.z,0,direction.x).normalized()*(.12 if kind==0 else offset)
 	var entry=a+direction*.24+lane
 	var exit=b-direction*.24+lane
 	if not road_graph.has(from_key):road_graph[from_key]=[]
-	road_graph[from_key].append({"a":entry,"b":exit,"from":from_key,"to":to_key,"junction":to_key,"axis":0 if absf(b.x-a.x)>absf(b.z-a.z) else 1,"bus":bus})
+	road_graph[from_key].append({"a":entry,"b":exit,"from":from_key,"to":to_key,"junction":to_key,"axis":0 if absf(b.x-a.x)>absf(b.z-a.z) else 1,"bus":bus,"kind":kind,"lane":0,"pitch":Vector3(-direction.z,0,direction.x)*2*(outside-inner)/sim.Roads.LANES[kind]})
 
-func road_vehicle(a:Vector3,b:Vector3,bus:bool,serial:int,from_key:String="",to_key:String="",truck:bool=false):
+# The graph remains one link per direction. Lane zero is the outside lane.
+func lane_edge(edge:Dictionary,requested:int)->Dictionary:
+	if requested<=0 or edge.get("kind",0)==0:return edge
+	var lane=mini(requested,int(sim.Roads.LANES[edge.kind]/2)-1)
+	if lane==0:return edge
+	var shifted=edge.duplicate()
+	shifted.lane=lane
+	shifted.a-=lane*edge.pitch
+	shifted.b-=lane*edge.pitch
+	return shifted
+
+func road_vehicle(a:Vector3,b:Vector3,bus:bool,serial:int,from_key:String="",to_key:String="",truck:bool=false,lane:int=0):
 	if road_count>=MAX_ROAD_AGENTS:return
 	road_count+=1
 	var node=Node3D.new()
@@ -790,7 +810,7 @@ func road_vehicle(a:Vector3,b:Vector3,bus:bool,serial:int,from_key:String="",to_
 	var body=palette[serial%palette.size()]
 	node.name=("TransitBus" if bus else "CargoTruck" if truck else "PassengerCar")+str(serial)
 	if quality==2:
-		node.add_child(Models.instance("transit_bus" if bus else "cargo_truck" if truck else "compact_car"))
+		node.add_child(DistrictModels.instance("transit_bus" if bus else "cargo_truck" if truck else "compact_car",serial))
 	else:
 		procedural_vehicle(node,bus,truck,body,length)
 	node.basis=Basis.looking_at(b-a,Vector3.UP)
@@ -800,7 +820,7 @@ func road_vehicle(a:Vector3,b:Vector3,bus:bool,serial:int,from_key:String="",to_
 	var origin=Vector2i(roundi(a.x/TILE+9.5),roundi(a.z/TILE+9.5))
 	var axis=0 if absf(b.x-a.x)>absf(b.z-a.z) else 1
 	vehicle_serial+=1
-	vehicles.append({"node":node,"a":a,"b":b,"phase":phase,"speed":.15 if bus else .13 if truck else .22,"road":true,"junction":to_key if to_key!="" else sim.key(destination),"from":from_key if from_key!="" else sim.key(origin),"axis":axis,"serial":vehicle_serial,"turns":0,"turn":{},"bus":bus,"truck":truck,"velocity":0.0,"length":length})
+	vehicles.append({"lane":lane,"node":node,"a":a,"b":b,"phase":phase,"speed":.15 if bus else .13 if truck else .22,"road":true,"junction":to_key if to_key!="" else sim.key(destination),"from":from_key if from_key!="" else sim.key(origin),"axis":axis,"serial":vehicle_serial,"turns":0,"turn":{},"bus":bus,"truck":truck,"velocity":0.0,"length":length})
 
 func pedestrian(a:Vector3,b:Vector3,serial:int):
 	if pedestrian_count>=MAX_PEDESTRIANS:return
@@ -912,7 +932,7 @@ func build_transport(preserve_roads:bool=false):
 	var serial_start=0
 	if preserve_roads:
 		for from_key in road_graph:
-			for edge in road_graph[from_key]:prior_graph[from_key+">"+edge.to]=true
+			for edge in road_graph[from_key]:prior_graph[from_key+">"+edge.to]=edge
 		serial_start=vehicle_serial
 		for v in vehicles:
 			if v.get("road",false) and is_instance_valid(v.node):
@@ -943,36 +963,46 @@ func build_transport(preserve_roads:bool=false):
 				var horizontal=Vector3(along.x,0,along.z).normalized()
 				var road_start=start+horizontal*.238+Vector3(0,.101,0)
 				var road_end=finish-horizontal*.238+Vector3(0,.101,0)
-				route_foundation(road_start,road_end,.49)
-				var deck=route_strip(road_start,road_end,.48,.045,Color.WHITE,"asphalt")
-				deck.name="GradedRoadDeck"
-				deck.set_meta("grade_start",road_start);deck.set_meta("grade_end",road_end)
-				for j in range(4):
-					var f=(j+.5)/4.0
-					var a=road_start.lerp(road_end,f-.055)+Vector3(0,.029,0)
-					var b=road_start.lerp(road_end,f+.055)+Vector3(0,.029,0)
-					route_strip(a,b,.022,.009,Color("e5d29a"))
-				for side in [-1,1]:
-					var curb_offset=across*.261*side+Vector3(0,.021,0)
-					route_strip(road_start+curb_offset,road_end+curb_offset,.045,.035,Color("bfc0b0"))
-					var offset=across*.34*side
-					route_foundation(road_start+offset,road_end+offset,.15)
-					route_strip(road_start+offset,road_end+offset,.15,.058,Color.WHITE,"paving")
-					if quality>0:
-						var lamp=center+offset+across*.065*side
-						AssetFoundry.cyl(transport_root,.012,.31,lamp+Vector3(0,.25,0),Color("4d5757"))
-						var light_head=AssetFoundry.box(transport_root,Vector3(.075,.022,.045),lamp+Vector3(0,.41,0),Color("e4d9b8"))
-						light_head.name="StreetLamp";light_head.material_override=AssetFoundry.lamp_material()
-						if (p.x+p.y+side)%3==0:
-							pedestrian(road_start+offset+Vector3(0,.032,0),road_end+offset+Vector3(0,.032,0),vehicles.size()+1)
+				var kind=sim.Roads.profile(t)
+				var next_kind=sim.Roads.profile(other)
+				if sim.Roads.WIDTH[next_kind]>sim.Roads.WIDTH[kind]:kind=next_kind
+				if kind!=0:Highway.deck(self,road_start,road_end,kind,p)
+				else:
+					route_foundation(road_start,road_end,.49)
+					var deck=route_strip(road_start,road_end,.48,.045,Color.WHITE,"asphalt")
+					deck.name="GradedRoadDeck"
+					deck.set_meta("grade_start",road_start);deck.set_meta("grade_end",road_end)
+					for j in range(4):
+						var f=(j+.5)/4.0
+						var a=road_start.lerp(road_end,f-.055)+Vector3(0,.029,0)
+						var b=road_start.lerp(road_end,f+.055)+Vector3(0,.029,0)
+						route_strip(a,b,.022,.009,Color("e5d29a"))
+					for side in [-1,1]:
+						var curb_offset=across*.261*side+Vector3(0,.021,0)
+						route_strip(road_start+curb_offset,road_end+curb_offset,.045,.035,Color("bfc0b0"))
+						var offset=across*.34*side
+						route_foundation(road_start+offset,road_end+offset,.15)
+						route_strip(road_start+offset,road_end+offset,.15,.058,Color.WHITE,"paving")
+						if quality>0:
+							var lamp=center+offset+across*.065*side
+							AssetFoundry.cyl(transport_root,.012,.31,lamp+Vector3(0,.25,0),Color("4d5757"))
+							var light_head=AssetFoundry.box(transport_root,Vector3(.075,.022,.045),lamp+Vector3(0,.41,0),Color("e4d9b8"))
+							light_head.name="StreetLamp";light_head.material_override=AssetFoundry.lamp_material()
+							if (p.x+p.y+side)%3==0:
+								pedestrian(road_start+offset+Vector3(0,.032,0),road_end+offset+Vector3(0,.032,0),vehicles.size()+1)
 				var bus=road_service_near(r,p,["bus"]) or road_service_near(r,q,["bus"])
 				var from_key=sim.key(p);var to_key=sim.key(q)
 				var truck=not bus and (sim.outlook.throughput(region)>0 or road_service_near(r,p,["freight","port"]) or road_service_near(r,q,["freight","port"]))
-				register_road(start+Vector3(0,.112,0),finish+Vector3(0,.112,0),from_key,to_key,bus)
-				register_road(finish+Vector3(0,.112,0),start+Vector3(0,.112,0),to_key,from_key,bus)
+				register_road(start+Vector3(0,.112,0),finish+Vector3(0,.112,0),from_key,to_key,bus,kind)
+				register_road(finish+Vector3(0,.112,0),start+Vector3(0,.112,0),to_key,from_key,bus,kind)
 				var forward=road_graph[from_key][-1];var reverse=road_graph[to_key][-1]
 				road_vehicle(forward.a,forward.b,bus,vehicles.size()+1,from_key,to_key,truck)
 				if quality>0:road_vehicle(reverse.a,reverse.b,false,vehicles.size()+4,to_key,from_key,false)
+				if quality>0:
+					for lane in range(1,int(sim.Roads.LANES[kind]/2)):
+						for edge in [forward,reverse]:
+							var inner=lane_edge(edge,lane)
+							road_vehicle(inner.a,inner.b,false,vehicles.size()+lane,inner.from,inner.to,false,lane)
 			elif road_a or road_b:
 				# A driveway stops at the parcel edge instead of driving through the building.
 				var road_center=start if road_a else finish
@@ -1060,11 +1090,12 @@ func build_transport(preserve_roads:bool=false):
 			var k=str(v.from)+">"+str(v.junction)
 			var valid=current_edges.has(k)
 			if valid:
-				var now=current_edges[k]
-				valid=now.a.distance_to(v.a)<.0001 and now.b.distance_to(v.b)<.0001
+				var now=lane_edge(current_edges[k],v.get("lane",0))
+				valid=now.lane==v.get("lane",0) and now.a.distance_to(v.a)<.0001 and now.b.distance_to(v.b)<.0001
 			if valid and not v.turn.is_empty():
 				var target=v.turn.edge
-				valid=current_edges.has(str(target.from)+">"+str(target.to))
+				var target_key=str(target.from)+">"+str(target.to)
+				valid=current_edges.has(target_key) and lane_edge(current_edges[target_key],target.get("lane",0)).a.distance_to(target.a)<.0001
 			if valid:
 				survivors.append(v)
 			else:v.node.queue_free()
@@ -1073,7 +1104,7 @@ func build_transport(preserve_roads:bool=false):
 			for v in vehicles:
 				if not v.get("road",false):keep.append(v);continue
 				var k=str(v.from)+">"+str(v.junction)
-				if not prior_graph.has(k) and survivors.size()<MAX_ROAD_AGENTS:
+				if (not prior_graph.has(k) or prior_graph[k].a.distance_to(v.a)>.0001) and survivors.size()<MAX_ROAD_AGENTS:
 					survivors.append(v)
 				else:
 					transport_root.remove_child(v.node)
@@ -1328,10 +1359,10 @@ func next_road(v:Dictionary)->Dictionary:
 	for link in links:
 		if link.to!=v.from:options.append(link)
 	if options.is_empty():options=links
-	return options[(int(v.serial)+int(v.turns))%options.size()]
+	return lane_edge(options[(int(v.serial)+int(v.turns))%options.size()],v.get("lane",0))
 
 func lane_gap(v:Dictionary,edge:Dictionary,phase:float,distances:Dictionary)->float:
-	var key=str(edge.from)+">"+str(edge.junction if edge.has("junction") else edge.to)
+	var key=str(edge.from)+">"+str(edge.junction if edge.has("junction") else edge.to)+":"+str(edge.get("lane",0))
 	var gap=INF
 	for row in distances.get(key,[]):
 		if row[0]==v.serial:continue
@@ -1345,7 +1376,7 @@ func animate_street(delta:float):
 	var distances={}
 	for v in vehicles:
 		if not v.get("road",false) or not v.turn.is_empty():continue
-		var key=str(v.from)+">"+str(v.junction)
+		var key=str(v.from)+">"+str(v.junction)+":"+str(v.get("lane",0))
 		if not distances.has(key):distances[key]=[]
 		distances[key].append([v.serial,v.phase,v.length])
 	# Only one representative turn per junction at once, separate from the daily aggregate model.
@@ -1365,7 +1396,7 @@ func animate_street(delta:float):
 				if movement.length_squared()>1e-8:node.basis=Basis.looking_at(movement,Vector3.UP)
 				if t>=1.0:
 					var edge:Dictionary=turn.edge
-					v.a=edge.a;v.b=edge.b;v.from=edge.from;v.junction=edge.to;v.axis=edge.axis;v.phase=0.0
+					v.lane=edge.get("lane",0);v.a=edge.a;v.b=edge.b;v.from=edge.from;v.junction=edge.to;v.axis=edge.axis;v.phase=0.0
 					v.turn={};v.turns+=1
 					node.basis=Basis.looking_at(v.b-v.a,Vector3.UP)
 				continue
@@ -1375,6 +1406,7 @@ func animate_street(delta:float):
 				v.velocity=0.0
 				continue
 			var step=dt*float(v.get("speed",.22))
+			step*=sim.Roads.SPEED[sim.Roads.profile(sim.regions[region].tiles.get(v.from,{}))]
 			var seg_length=maxf(.001,v.a.distance_to(v.b))
 			var gap=lane_gap(v,v,float(v.phase),distances)
 			step=minf(step,maxf(0,gap-.045)/seg_length)
@@ -1393,6 +1425,8 @@ func animate_street(delta:float):
 				var edge=next_road(v)
 				if not edge.is_empty() and lane_gap(v,edge,0.0,distances)>.06:
 					var control=map_position(sim.coords(v.junction))+Vector3(0,.112,0)
+					if (v.b-v.a).normalized().dot((edge.b-edge.a).normalized())>.9:
+						control=(v.b+edge.a)*.5
 					# Preserve lane offsets at the connector endpoints, including at dead-end U-turns.
 					v.turn={"a":v.b,"b":edge.a,"control":control,"edge":edge,"t":0.0,"distance":v.b.distance_to(control)+control.distance_to(edge.a)}
 					turning[v.junction]=true
