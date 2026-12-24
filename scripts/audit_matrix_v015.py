@@ -1,5 +1,5 @@
 """Validate the 18 worlds and optionally archive a complete matrix."""
-import gzip, hashlib, json, math, pathlib, re, sys
+import os, subprocess, gzip, hashlib, json, math, pathlib, re, sys
 from matrix_v015 import worlds
 P=pathlib.Path
 if not __debug__:
@@ -56,6 +56,15 @@ for name in worlds:
     assert math.isclose(info['population'],sum(r['pop'] for r in state['regions']))
     civic=state['outlook']['civic']
     sec=civic['security']
+    assert report['security'].keys()==sec.keys()
+    assert all(math.isclose(report['security'][k],v,rel_tol=1e-14,abs_tol=1e-9) for k,v in sec.items())
+    counts=[report['initial_population'],sec['births'],sec['arrivals'],sec['deaths'],sec['displaced'],info['population']]
+    assert all(math.isfinite(v) and v>=0 for v in counts)
+    residual=counts[-1]-(counts[0]+counts[1]+counts[2]-counts[3]-counts[4])
+    assert abs(residual)<1,(name,residual)
+    if os.getenv('RACE_FEED_RUST'):
+        native=subprocess.check_output([os.environ['RACE_FEED_RUST'],'population',','.join(map(str,counts))],text=True)
+        assert abs(float(native)-residual)<1e-6
     assert len(civic['history'])==years+(1000 if start else 0)
     extra=dict(research=sum(civic['levels']),shipments=sec['shipments'],harvest=sec['harvest'],skipped=sec['skipped'],arrivals=sec['arrivals'],low_kcal=sec['lowest_kcal'],farm_districts=sum(r.get('farm_count',0) for r in state['regions']),lost=state['elections_held']-state['elections_won'])
     assert all(info[k]==v for k,v in extra.items())

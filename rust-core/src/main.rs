@@ -4,6 +4,18 @@ use std::{env, process};
 fn run() -> Result<(), String> {
     let mut args = env::args().skip(1);
     match args.next().as_deref() {
+        Some("population") => {
+            let mut checked = 0;
+            for arg in args {
+                let values: Vec<f64> = arg.split(',').map(str::parse).collect::<Result<_,_>>()
+                    .map_err(|e: std::num::ParseFloatError| e.to_string())?;
+                let counts = values.try_into().map_err(|_| "expected six counts")?;
+                println!("{:.9}", race_feed_core::population_residual(counts)?);
+                checked += 1;
+            }
+            if checked == 0 { return Err("missing population counts".into()); }
+            Ok(())
+        }
         Some("summary") => {
             let mut regions = Vec::new();
             for arg in args {
@@ -46,7 +58,7 @@ fn run() -> Result<(), String> {
             Ok(())
         }
         Some("version") => { println!("race-feed-core 0.3.0"); Ok(()) }
-        _ => Err("Usage: race-feed-core summary POP,FOOD,WATER,POWER,HEALTH,POVERTY,EMPLOYMENT,SANITATION,HOUSING,JOBS [region...] | transport DEMAND,WALK,METRO,BUS,ROAD [region...] | competition SCARCITY,QUOTE,QUALITY,SHARE,INACTIVE,...".into())
+        _ => Err("Usage: race-feed-core population INITIAL,BIRTHS,ARRIVALS,DEATHS,DISPLACED,FINAL | summary POP,FOOD,WATER,POWER,HEALTH,POVERTY,EMPLOYMENT,SANITATION,HOUSING,JOBS [region...] | transport DEMAND,WALK,METRO,BUS,ROAD [region...] | competition SCARCITY,QUOTE,QUALITY,SHARE,INACTIVE,...".into())
     }
 }
 

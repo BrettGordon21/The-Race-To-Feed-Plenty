@@ -296,3 +296,33 @@ mod competition_tests{
         assert!(competition(f64::NAN,&[[1.0,1.0,0.3,0.0];3]).is_err());
     }
 }
+
+/// Reconcile the entire population over a trial. Interregional moves cancel.
+/// Fractions of a person are retained until reporting.
+pub fn population_residual(counts: [f64; 6]) -> Result<f64, &'static str> {
+    if counts.iter().any(|n| !n.is_finite() || *n < 0.0) {
+        return Err("invalid demographic count");
+    }
+    let [opening, births, arrivals, deaths, displaced, closing] = counts;
+    let residual = closing - (opening + births + arrivals - deaths - displaced);
+    if !residual.is_finite() || residual.abs() >= 1.0 {
+        return Err("population discrepancy of one resident or more");
+    }
+    Ok(residual)
+}
+
+#[cfg(test)]
+mod demographic_tests {
+    use super::population_residual;
+    #[test]
+    fn reconciles_migration_and_natural_change() {
+        assert_eq!(population_residual([200., 10., 15., 3., 11., 211.]), Ok(0.));
+        assert!(population_residual([200., 10., 15., 3., 11., 212.]).is_err());
+    }
+    #[test]
+    fn rejects_invalid_flows() {
+        assert!(population_residual([0., 0., -1., 0., 0., 0.]).is_err());
+        assert!(population_residual([f64::NAN; 6]).is_err());
+        assert!(population_residual([f64::MAX; 6]).is_err());
+    }
+}

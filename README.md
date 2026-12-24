@@ -1,4 +1,4 @@
-# The Race to Feed the World — v0.14.0
+# The Race to Feed the World — v0.15.0
 **Eight billion people. Finite resources. One future.**  
 Infinite Space Technologies
 
@@ -12,13 +12,42 @@ Original playable 3D civilization-management game with eight interconnected fict
 
 ![Agricultural, emergency depot and circular manufacturing models](assets/Resilience_Facilities_Preview.png)
 
-## Play v0.14.0
+## Play v0.15.0
+
+![Eight-lane motorway and new district kit rendered offline from Godot geometry](assets/Motorway_v015.png)
+
+Install standard Godot 4.8 in Applications on macOS. From a fresh Terminal window, run
+
+```bash
+git clone --branch feature/v015-resilience https://github.com/BrettGordon21/The-Race-To-Feed-Plenty.git FeedWorld-v015
+cd FeedWorld-v015
+bash PLAY_MAC.command --preview-profile
+```
+
+Use **Settings → High detail / imported models** and **Transport → Regional road**. Choose a road profile and drag a route, or click a completed road to see a rebuild quote. **F8** opens the food, resident, environment and civic reports. See the [controls and capacity table](docs/CONTROLS_V015.md).
+
+**Explore v0.15 • day 3,005,580** opens the [audited continuation](docs/ACTUAL_V015_AUDIT.txt). The development preview keeps its own save and preferences. The simulation uses representative visual traffic with aggregate passenger and freight accounting. The imported models are original modular variants. Regenerate them from the repository root with `python3 scripts/generate_districts.py`.
+
+### Developer checks
+
+Use a standard Godot 4.8 executable on PATH or set GODOT_BIN. Run `bash scripts/test_game.sh` and optionally `bash scripts/build_rust.sh` with a recent Rust toolchain. Run `bash scripts/package_preview.sh` for the separate Mac launcher and pack.
+
+The endurance program runs two 1,000-year and sixteen 500-year worlds. Use an empty output directory for each run. The live monitor is optional and runs in a second terminal.
+
+```bash
+python3 scripts/matrix_v015.py dist/my_v015_run
+python3 scripts/live_endurance_v015.py dist/my_v015_run dist/progress.html
+```
+
+The independent archive audit reads the checked-in results by default. Supply an output directory only when intentionally replacing the archived evidence with a completed run. To enable an additional native population reconciliation after building Rust, set `RACE_FEED_RUST="$PWD/rust-core/target/release/race-feed-core"` for the audit.
+
+## v0.14 historical baseline
 
 From the repository root run `bash PLAY_MAC.command --preview-profile` with standard Godot 4.8 installed. The new preview profile keeps v0.13 saves separate. Open **Menu → Living civilization** or press **F8**. See the [v0.14 controls](docs/CONTROLS_V014.md).
 
 The new version adds district reinforcement and land preparation, measured nutrition, scheduled freight in transit, public grants and reserves, research branches, a regional atlas, history charts, election pledges, blueprints, and ten campaigns. The founding world and standard starter support selectable difficulty.
 
-Open **Explore v0.14 • day 2,640,580** to play the latest continuation. Read the [4,000-year results and limitations](docs/TEST_RESULTS_V014.md). Verify the ten archived worlds with `python3 scripts/audit_matrix_v014.py`.
+Open **Explore v0.14 • day 2,640,580** to play the previous continuation. Read the [4,000-year results and limitations](docs/TEST_RESULTS_V014.md). Verify the ten archived worlds with `python3 scripts/audit_matrix_v014.py`.
 
 Run `python3 scripts/matrix_v014.py dist/my_run` to test ten independent worlds. Set GODOT_BIN to a Godot 4.8 executable and use a new directory for each run. The full matrix takes hours. The active test data is separate from the archived v0.13 evidence below.
 
@@ -37,7 +66,7 @@ bash scripts/package_preview.sh
 bash scripts/endurance_v013.sh
 ```
 
-The packaging script writes a Mac launcher and portable pack under dist/preview-v014. Endurance is a long, optional daily simulation. Its matched checkpoints in dist/endurance_v013 allow the same command to resume. Keep that directory across sessions. The earlier audit only verifies the historical baseline.
+The packaging script writes a Mac launcher and portable pack under dist/preview-v015. Endurance is a long, optional daily simulation. Its matched checkpoints in dist/endurance_v013 allow the same command to resume. Keep that directory across sessions. The earlier audit only verifies the historical baseline.
 
 ## Play on Mac or Windows
 1. Extract the ZIP to a new folder; keep earlier releases and back up your local save.
