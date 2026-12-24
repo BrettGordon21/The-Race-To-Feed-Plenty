@@ -17,7 +17,7 @@ func cap_for(sim,r:Dictionary)->Dictionary:
 			var effective=float(t.effective)
 			match str(t.id):
 				"road":
-					cap.car+=400000*effective
+					cap.car+=float(sim.cache[i].get("road_trips",400000*effective))
 				"bus":
 					cap.bus+=float(d.passengers)*minf(effective,float(t.activity)*float(t.level))
 				"metro":
@@ -37,6 +37,9 @@ func cap_for(sim,r:Dictionary)->Dictionary:
 					cap.bus+=350000*fueled
 	# Dense developed districts contain their own local pedestrian connections;
 	# the housing/access proxy is a bounded aggregate sidewalk carrying capacity.
+	for mode in r.get("lines",{}):
+		var line=r.lines[mode]
+		if line.active:cap[mode]*=1.0+3.0/line.minutes
 	cap.walk=minf(pop*.15,float(r.stats.housing)*.12*access+cap.car*.40)
 	cap.car*=access
 	cap.bus*=access

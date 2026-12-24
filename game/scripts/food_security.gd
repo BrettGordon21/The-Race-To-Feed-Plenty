@@ -16,13 +16,13 @@ static func expand(sim,r)->String:
 	return "New farm district opens in 90 days."
 
 static func capacity(r,day:int)->float:
-	return FEEDS*maxf(0,r.get("farm_count",0)-(1 if r.get("commission_day",0)>day else 0))
+	return r.get("extra_services",{}).get("farm",0)+FEEDS*maxf(0,r.get("farm_count",0)-(1 if r.get("commission_day",0)>day else 0))
 
 static func harvest(sim,r,capacity_today:float,power:float,labor:float):
 	var inventory=r.inventory
 	var weather=.62 if r.hazard=="Drought" else .85 if r.hazard=="Flood" else 1.0
 	var yield_factor=(.85+.15*r.soil)*(.92+.08*r.skills)*(.94+.06*float(r.get("season",0)))
-	var potential=minf(capacity_today,r.pop*1.12)*power*weather*yield_factor*(1+.03*sim.outlook.civic.level(0))*(.65+.35*labor)
+	var potential=minf(capacity_today,r.pop*1.12)*power*weather*yield_factor*(1+.03*sim.outlook.civic.level(0)+.01*sim.outlook.civic.bonus(0)+.005*sim.outlook.civic.bonus(11))*(.65+.35*labor)
 	# Preserve household drinking water first. Each district employs local workers.
 	var available=maxf(0,inventory.water-r.pop*.15)
 	var actual=minf(potential,minf(available/INPUT_WATER,maxf(0,sim.cash)*1e6/.22))

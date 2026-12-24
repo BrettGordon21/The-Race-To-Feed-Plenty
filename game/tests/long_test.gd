@@ -42,6 +42,10 @@ func _initialize():
 		sim.save_path=source
 		if not sim.load_game().begins_with("Local"):
 			push_error("Start snapshot cannot be loaded.");quit(2);return
+	var eternal=OS.get_environment("V016_ETERNAL")=="1"
+	if eternal:
+		if not sim.start_scenario("resilience_39").begins_with("Scenario started"):quit(5);return
+		print("ETERNAL ",sim.scenario_started," ",sim.scenario_until)
 	var target=OS.get_environment("AUTOPLAY_TARGET_DAY")
 	if not target.is_empty():duration=int(target)-sim.day
 	if duration<=0:
@@ -50,7 +54,9 @@ func _initialize():
 	if out.is_empty():out=ProjectSettings.globalize_path("user://race_long_test")
 	var director=AutoDirector.new(sim)
 	director.strategy=OS.get_environment("AUTOPLAY_STRATEGY") if not OS.get_environment("AUTOPLAY_STRATEGY").is_empty() else "Balanced"
-	director.start(source.is_empty(),duration)
+	director.start(source.is_empty() and not eternal,duration)
+	director.max_samples=128
+	if OS.has_environment("V016_SEED"):sim.rng.seed=int(OS.get_environment("V016_SEED"))
 	var trial=OS.get_environment("V015_TRIAL")
 	if trial!="":
 		if not trial in sim.Trials.TRIALS:quit(4);return

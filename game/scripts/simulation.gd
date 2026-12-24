@@ -2,6 +2,8 @@ class_name Civilization
 extends RefCounted
 
 signal changed
+const Recovery=preload("res://scripts/recovery.gd")
+const Objectives=preload("res://scripts/objectives.gd")
 const FoodSecurity=preload("res://scripts/food_security.gd")
 const Roads=preload("res://scripts/road_catalog.gd")
 const Trials=preload("res://scripts/resilience_trials.gd")
@@ -646,7 +648,7 @@ func build(i:int,p:Vector2i,id:String,level:int=1,code:float=1.0,orientation:int
 	var cost=construction_cost(i,id,level,code)
 	for g in d.materials: r.inventory[g] = maxf(0,float(r.inventory[g])-float(d.materials[g])*level*code)
 	post("Construction assets","Cash",cost,"%s — %s"%[geography[i].name,d.name])
-	var nd = tile(id,maxi(1,int(d.days*sqrt(level)*(1-.05*outlook.civic.level(9)))),level)
+	var nd = tile(id,maxi(1,int(d.days*sqrt(level)*(1-.05*outlook.civic.level(9)-.01*outlook.civic.bonus(9)))),level)
 	nd.code = clampf(float(d.get("code",.78))*code,.42,1.0)
 	nd.component_day=day
 	if id=="road":nd.road_class=clampi(road_class,0,Roads.NAMES.size()-1)
@@ -1007,7 +1009,7 @@ func rebuild_cache(r:Dictionary,age_tick:bool=false):
 		if not ready or condition<=.10:continue
 		var physical:float=float(t.level)
 		var level:float=physical*condition*(.92 if renewal else 1.0)
-		if meta.road:road_trips+=400000*level*Roads.TRIPS[Roads.profile(t)]
+		if meta.road:road_trips+=400000*level*(1+.01*outlook.civic.bonus(5))*Roads.TRIPS[Roads.profile(t)]
 		if meta.passenger_hub:hub_positions.append(parcel_coords[k] if parcel_coords.has(k) else coords(k))
 		if meta.housing>0 and covered.has(parcel_coords[k] if parcel_coords.has(k) else coords(k)):accessible+=float(meta.housing)*level
 		if not grouped.has(id):grouped[id]={"id":id,"level":0.0,"effective":0.0,"condition":1.0,"activity":1.0}
@@ -1042,7 +1044,7 @@ func rebuild_cache(r:Dictionary,age_tick:bool=false):
 		var level:float=t.effective
 		jobs+=float(d.jobs)*level
 		for k in cap_fields[t.id]:cap[k]+=float(d.get(k,0))*(float(t.level) if k in ["landfill","reserve_storage"] else level)
-		demand+=float(d.power)*level
+		demand+=float(d.power)*level*(1-.005*outlook.civic.bonus(2))
 		industry_water+=float(process_requirements[t.id].get("water",0))*level
 		upkeep+=float(d.cost)*float(t.level)*.000046
 		if t.id in ["res_tower","res_lux"]:highrise+=float(d.housing)*level
@@ -1056,6 +1058,16 @@ func rebuild_cache(r:Dictionary,age_tick:bool=false):
 	var generators=[]
 	for id in ["solar","wind","hybrid_renewables","hydro","geothermal","deep_geothermal","waste_energy","closed_cycle","nuclear","gasplant","coalplant"]:
 		if grouped.has(id):generators.append(grouped[id])
+	if r.has("district"):
+		var district=Recovery.capacity(r,day)
+		cap.housing+=district.homes
+		jobs+=district.jobs
+		nonprocess_jobs+=district.jobs
+		demand+=district.power
+		freight+=district.freight
+		cap.park+=district.green
+		r.extra_services=district
+		upkeep+=district.homes*.0000002+district.jobs*.0000001
 	r.stats.housing=cap.housing
 	r.stats.jobs=jobs
 	if access.is_empty() or access.hubs!=hub_positions:
@@ -1077,6 +1089,7 @@ func rebuild_cache(r:Dictionary,age_tick:bool=false):
 			if housing>0 and covered.has(parcel_coords[k] if parcel_coords.has(k) else coords(k)):
 				var level=float(t.level)*float(t.condition)*(.92 if int(t.get("renewal_days",0))>0 else 1.0)
 				accessible+=housing*level
+	if r.has("district") and not hub_positions.is_empty():accessible+=r.extra_services.homes
 	r.mobility_access=accessible/maxf(1,float(cap.housing))
 	cache[r.id]={"tile_count":tiles.size(),"queue":building_queue,"replacement_queue":replacement_queue,"generators":generators,"sites":grouped.values(),"producers":producers,"water_sites":water_sites,"nonprocess_jobs":nonprocess_jobs,"waste_processing":waste_processing,"cap":cap,"demand":demand,"industry_water":industry_water,"nonprocess_water":nonprocess_water,"road_trips":road_trips,"upkeep":upkeep,"highrise":highrise,"freight":freight}
 
@@ -1150,12 +1163,14 @@ func simulate_day():
 	if cache.size()!=8:cache.resize(8)
 	migrants=migration_target-float(stats.get("pop",0))
 	for r in regions:
+		if r.has("lines"):Recovery.operate(self,r)
 		r.imports=0.0
 		r.exports=0.0
 		resilience.tick_supplies(r)
 		r.hazard_days=maxi(0,int(r.hazard_days)-1)
 		if r.hazard_days==0:r.hazard=""
 		var geo=geography[r.id]
+		if r.has("district") and r.district.values().any(func(b):return b.ready==day):cache[r.id]=null
 		var refresh=cache[r.id]==null or day%7==1
 		if not refresh and int(cache[r.id].get("tile_count",r.tiles.size()))!=r.tiles.size():refresh=true
 		if disasters_enabled and rng.randf()<.004:
@@ -1339,19 +1354,27 @@ func simulate_day():
 		election_history.append({"day":day,"approval":policy_approval,"turnout":last_turnout,"mandate":won})
 		if election_history.size()>256:election_history.pop_front()
 	recompute_global()
+	if day%30==0:
+		for area in regions:
+			Recovery.households(self,area)
+			var water_total=area.aquifer+area.reserves.freshwater
+			area.net_water=water_total-area.get("last_water",water_total)
+			area.last_water=water_total
+	Recovery.research(self,outlook.civic.state)
 	outlook.civic.tick(self)
 	outlook.observe(self)
-	if stats.pop>=TARGET and stats.food>=.999 and stats.water>=.999 and stats.power>=.999 and stats.poverty<.03:
+	var failed=Objectives.observe(self)
+	if failed.is_empty() or (failed.size()==1 and failed[0]==5):
 		goal_days+=1
 		longest_goal_days=maxi(longest_goal_days,goal_days)
 		if goal_days==36500:notice("VICTORY • Eight billion lives sustained for 100 years.")
 	else:
 		if goal_days>0:interruption={"day":day,"streak":goal_days,"population":stats.pop,"food":stats.food,"water":stats.water,"power":stats.power,"poverty":stats.poverty,"regions":regions.map(func(r):return {"id":r.id,"water":r.stats.water,"power":r.stats.power,"food":r.stats.food,"hazard":r.hazard,"pressure":r.stats.get("pressure_coverage",0),"stock":r.inventory.water})}
 		goal_days=0
-	if stats.pop>=TARGET and stats.food>=.999 and stats.water>=.999 and stats.power>=.999 and stats.poverty<.03 and stats.get("waste_pressure",1)<.1:
+	if failed.is_empty():
 		extended_goal_days+=1;longest_extended=maxi(longest_extended,extended_goal_days)
 	else:extended_goal_days=0
-	if scenario_id!="standard" and scenario_until==day:finish_scenario()
+	if scenario_id!="standard":finish_scenario()
 	if day%30==0:notice("Month-end: %s residents · food %.1f%% · treasury $%.0fM."%[fmt(stats.pop),stats.food*100,cash])
 	in_daily_tick=false
 	if ledger.size()>1000:ledger=ledger.slice(-1000)
@@ -1391,7 +1414,10 @@ func sim_region(r:Dictionary,v:Dictionary):
 	var labor=(1-.45*r.get("hunger",0))*clampf((pop*workforce_fraction(r)*float(r.skills)+40000)/maxf(1,s.jobs),.05,1)
 	var water_supply=v.water_supply
 	var sewage=v.sewage
-	var water_need=pop*.15*(1-.02*outlook.civic.level(3))
+	var water_need=pop*.15*(1-.02*outlook.civic.level(3)-.005*outlook.civic.bonus(3))
+	if Recovery.policy(r,"Water conservation") and cash>pop*.0000001:
+		post("Water efficiency","Cash",pop*.0000001,"Leak detection and low-flow fixtures")
+		water_need*=.90
 	var highrise=minf(pop,c.highrise*pop/maxf(1,float(s.housing)))
 	var pressure_factor=clampf((float(cap.pressure)*power+maxf(0,pop-highrise))/maxf(1,pop),.0,1)
 	var drinking=consume(r,"water",water_need*pressure_factor)
@@ -1485,8 +1511,17 @@ func sim_region(r:Dictionary,v:Dictionary):
 	erosion=maxf(0,erosion-regenerative*.000004)
 	r.soil_erosion+=erosion
 	r.soil_organic=clampf(float(r.soil_organic)-erosion+(.000025 if rotation else .000002),.20,1)
-	if r.get("farm_count",0)>0:FoodSecurity.harvest(self,r,FoodSecurity.capacity(r,day),power,labor)
+	if r.get("farm_count",0)>0 or r.get("extra_services",{}).get("farm",0)>0:FoodSecurity.harvest(self,r,FoodSecurity.capacity(r,day),power,labor)
 	# Population consumption in tonnes/day. Nutrition is a fictional population coverage index.
+	if Recovery.policy(r,"Emergency meals") and cash>100:
+		var available=minf(r.inventory.grain,pop*.00045-r.inventory.staple)
+		var ration=minf(available,maxf(0,cash-100)*1e6/75)*power
+		if ration>0:
+			post("Emergency kitchens","Cash",ration*75/1e6,"Local milling and meal service")
+			r.inventory.grain-=ration
+			r.inventory.staple+=ration*.9
+			r.inventory.biowaste+=ration*.1
+			r.meals=r.get("meals",0)+ration*.9
 	var needs={"staple":pop*.00045,"produce":pop*.00030,"protein":pop*.00012,"food_oil":pop*.000035}
 	var diet=0.0
 	var kcal=0.0
@@ -1527,7 +1562,7 @@ func sim_region(r:Dictionary,v:Dictionary):
 	r.inventory.e_waste+=pop*.000015*(1-prevention)
 	# Recovered aggregate is consumed in the existing public infrastructure stock:
 	# modeled resurfacing, flood defenses and repair; do not import solely for this sink.
-	var fill_capacity=pop*.00055*power*water
+	var fill_capacity=pop*.00055*power*water*(1+.025*outlook.civic.bonus(4))
 	var rubble_fill=minf(float(r.inventory.rubble),fill_capacity)
 	r.inventory.rubble-=rubble_fill
 	var fill=minf(float(r.inventory.aggregate),fill_capacity-rubble_fill)
@@ -1543,12 +1578,20 @@ func sim_region(r:Dictionary,v:Dictionary):
 		r.inventory[waste]=float(r.inventory.get(waste,0))-removed
 		disposal-=removed
 		r.landfill_used=float(r.get("landfill_used",0))+removed
+	Recovery.circular(self,r,power,water)
 	var waste_pressure=clampf((r.inventory.solid_waste+r.inventory.residue+r.inventory.biowaste+r.inventory.tailings+r.inventory.e_waste+r.inventory.hazardous_waste)/maxf(1,pop*.00134*30),0,1)
 	var farm_jobs=float(c.nonprocess_jobs)*power*labor*service_water_ratio
-	var service_jobs=pop*.22*clampf(power*water*food,.05,1)*float(r.private.credit)
+	var credit=float(r.private.credit)
+	if Recovery.policy(r,"Credit guarantees") and credit<.9 and cash>pop*.00000025:
+		post("Credit support","Cash",pop*.00000025,"Business guarantee premiums")
+		credit=minf(.9,credit+.2)
+	var service_jobs=pop*.22*clampf(power*water*food,.05,1)*credit
+	if r.has("extra_services"):
+		actual_health+=r.extra_services.care*power*water
+		actual_education+=r.extra_services.school*power*water
 	var employment=clampf((total_actual_jobs+farm_jobs+service_jobs)/maxf(1,pop*workforce_fraction(r)*(.48/.52)),0,1)*float(r.macro.get("hiring",1))
-	var health=clampf(actual_health*(1+.02*outlook.civic.level(7))/maxf(1,pop),0,1)
-	var education=clampf(actual_education/maxf(1,pop),0,1)
+	var health=clampf(actual_health*(1+.02*outlook.civic.level(7)+.01*outlook.civic.bonus(7))/maxf(1,pop),0,1)
+	var education=clampf(actual_education*(1+.01*outlook.civic.bonus(8))/maxf(1,pop),0,1)
 	# Freight tonnage is never counted as passenger trips. District access is an approximate
 	# distance model; the detailed route/queue diagnostic is available in the mobility panel.
 	var transport=clampf((float(capacity.passengers)*power+float(c.road_trips))/maxf(1,pop*.75),.05,1)*clampf(float(r.mobility_access),.05,1)
@@ -1563,6 +1606,7 @@ func sim_region(r:Dictionary,v:Dictionary):
 	var poverty=household_support(r,market_poverty,minf(food,minf(water,power)),pop)
 	r.unrest=clampf(lerpf(float(r.unrest),poverty*.44+(1-food)*.30+(1-water)*.17+(1-transport)*.06,.10),0,1)
 	var suitability=pow(food*water*power*gas_heat,.25)*(.45+.55*employment)*(1-r.unrest*.7)
+	poverty=Recovery.relief(self,r,poverty,minf(food,minf(water,power)))
 	var free=maxf(0,s.housing-pop)
 	# Fertility is an aggregate working-age population rate, not a fixed per-capita addition.
 	var births=(1-.8*r.hunger)*float(r.cohorts.adults)*.000068*(.5+.5*food)
@@ -1769,11 +1813,7 @@ func scenario_value()->float:
 		_:return float(stats.get(scenario_data.goal,0))
 
 func finish_scenario():
-	var value=scenario_value()
-	var target=float(scenario_data.threshold)
-	var success=value<=target if scenario_data.goal in ["waste","green"] else value>=target
-	scenario_result="SUCCESS" if success else "OBJECTIVE MISSED"
-	notice(scenario_result+" — "+scenario_data.name)
+	Objectives.campaign(self)
 
 func reserve_deposit(amount:float)->String:
 	var n=minf(maxf(0,amount),maxf(0,cash))

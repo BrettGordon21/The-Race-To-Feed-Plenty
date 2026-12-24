@@ -16,7 +16,8 @@
     ],
     "interval": 90,
     "goal": "water",
-    "threshold": 0.995
+    "threshold": 0.995,
+    "mode": "deadline"
   },
   {
     "id": "famine",
@@ -35,7 +36,8 @@
     "market": "food",
     "multiplier": 0.65,
     "goal": "food",
-    "threshold": 0.97
+    "threshold": 0.97,
+    "mode": "deadline"
   },
   {
     "id": "blackout",
@@ -54,7 +56,8 @@
     ],
     "interval": 45,
     "goal": "power",
-    "threshold": 0.995
+    "threshold": 0.995,
+    "mode": "deadline"
   },
   {
     "id": "landfill",
@@ -63,7 +66,8 @@
     "days": 3650,
     "start": "benchmark",
     "goal": "waste",
-    "threshold": 0.1
+    "threshold": 0.1,
+    "mode": "deadline"
   },
   {
     "id": "trade",
@@ -74,7 +78,8 @@
     "market": "all",
     "multiplier": 0.6,
     "goal": "food",
-    "threshold": 0.97
+    "threshold": 0.97,
+    "mode": "deadline"
   },
   {
     "id": "green",
@@ -83,7 +88,8 @@
     "days": 7300,
     "start": "benchmark",
     "goal": "green",
-    "threshold": 0.15
+    "threshold": 0.15,
+    "mode": "deadline"
   },
   {
     "id": "depression",
@@ -93,7 +99,8 @@
     "start": "starter",
     "rate": 0.12,
     "goal": "employment",
-    "threshold": 0.9
+    "threshold": 0.9,
+    "mode": "deadline"
   },
   {
     "id": "housing",
@@ -102,7 +109,8 @@
     "days": 3650,
     "start": "starter",
     "goal": "housing",
-    "threshold": 1.1
+    "threshold": 1.1,
+    "mode": "deadline"
   },
   {
     "id": "pandemic",
@@ -125,7 +133,8 @@
     ],
     "interval": 60,
     "goal": "health",
-    "threshold": 0.95
+    "threshold": 0.95,
+    "mode": "deadline"
   },
   {
     "id": "oil",
@@ -136,7 +145,8 @@
     "market": "fuel",
     "multiplier": 0.2,
     "goal": "power",
-    "threshold": 0.995
+    "threshold": 0.995,
+    "mode": "deadline"
   },
   {
     "id": "quake",
@@ -153,7 +163,8 @@
     ],
     "interval": 180,
     "goal": "water",
-    "threshold": 0.99
+    "threshold": 0.99,
+    "mode": "deadline"
   },
   {
     "id": "centuries",
@@ -162,7 +173,8 @@
     "days": 182500,
     "start": "benchmark",
     "goal": "extended",
-    "threshold": 182500
+    "threshold": 182500,
+    "mode": "deadline"
   },
   {
     "id": "aquifer_crisis",
@@ -181,7 +193,8 @@
     ],
     "interval": 120,
     "goal": "water",
-    "threshold": 0.995
+    "threshold": 0.995,
+    "mode": "deadline"
   },
   {
     "id": "credit_crisis",
@@ -191,7 +204,8 @@
     "start": "mature",
     "rate": 0.09,
     "goal": "bank_capital",
-    "threshold": 0.125
+    "threshold": 0.125,
+    "mode": "deadline"
   },
   {
     "id": "soil_crisis",
@@ -200,7 +214,8 @@
     "days": 3650,
     "start": "mature",
     "goal": "soil_recovery",
-    "threshold": 0.9
+    "threshold": 0.9,
+    "mode": "deadline"
   },
   {
     "id": "millennium",
@@ -209,7 +224,8 @@
     "days": 365000,
     "start": "mature",
     "goal": "extended",
-    "threshold": 365000
+    "threshold": 365000,
+    "mode": "deadline"
   },
   {
     "id": "harvest14",
@@ -234,7 +250,8 @@
       6,
       7
     ],
-    "interval": 45
+    "interval": 45,
+    "mode": "deadline"
   },
   {
     "id": "closed14",
@@ -245,7 +262,8 @@
     "goal": "food",
     "threshold": 0.999,
     "market": "all",
-    "multiplier": 0
+    "multiplier": 0,
+    "mode": "deadline"
   },
   {
     "id": "blackout14",
@@ -269,7 +287,8 @@
       6,
       7
     ],
-    "interval": 45
+    "interval": 45,
+    "mode": "deadline"
   },
   {
     "id": "oil14",
@@ -280,7 +299,8 @@
     "goal": "power",
     "threshold": 0.999,
     "market": "fuel",
-    "multiplier": 0
+    "multiplier": 0,
+    "mode": "deadline"
   },
   {
     "id": "water14",
@@ -304,7 +324,8 @@
       6,
       7
     ],
-    "interval": 45
+    "interval": 45,
+    "mode": "deadline"
   },
   {
     "id": "circular14",
@@ -315,7 +336,8 @@
     "goal": "waste",
     "threshold": 0.02,
     "market": "all",
-    "multiplier": 0
+    "multiplier": 0,
+    "mode": "deadline"
   },
   {
     "id": "growth14",
@@ -324,7 +346,8 @@
     "days": 91250,
     "start": "mature",
     "goal": "pop",
-    "threshold": 10000000000.0
+    "threshold": 10000000000.0,
+    "mode": "reach"
   },
   {
     "id": "millennium14",
@@ -350,7 +373,8 @@
       6,
       7
     ],
-    "interval": 45
+    "interval": 45,
+    "mode": "deadline"
   },
   {
     "id": "depression14",
@@ -362,7 +386,8 @@
     "threshold": 0.9,
     "market": "all",
     "multiplier": 0.2,
-    "rate": 0.15
+    "rate": 0.15,
+    "mode": "deadline"
   },
   {
     "id": "green14",
@@ -371,7 +396,8 @@
     "days": 18250,
     "start": "mature",
     "goal": "green",
-    "threshold": 0.03
+    "threshold": 0.03,
+    "mode": "deadline"
   },
   {
     "id": "resilience_26",
@@ -381,7 +407,8 @@
     "goal": "self_supply",
     "threshold": 0.95,
     "start": "mature",
-    "trial": "independence"
+    "trial": "independence",
+    "mode": "deadline"
   },
   {
     "id": "resilience_27",
@@ -391,7 +418,8 @@
     "goal": "food",
     "threshold": 0.99,
     "start": "mature",
-    "trial": "food_ban"
+    "trial": "food_ban",
+    "mode": "deadline"
   },
   {
     "id": "resilience_28",
@@ -401,7 +429,8 @@
     "goal": "aquifer",
     "threshold": 0.35,
     "start": "mature",
-    "trial": "water"
+    "trial": "water",
+    "mode": "deadline"
   },
   {
     "id": "resilience_29",
@@ -411,7 +440,8 @@
     "goal": "housing",
     "threshold": 1.08,
     "start": "mature",
-    "trial": "growth12"
+    "trial": "growth12",
+    "mode": "deadline"
   },
   {
     "id": "resilience_30",
@@ -421,7 +451,8 @@
     "goal": "health",
     "threshold": 0.99,
     "start": "mature",
-    "trial": "aging"
+    "trial": "aging",
+    "mode": "deadline"
   },
   {
     "id": "resilience_31",
@@ -431,7 +462,8 @@
     "goal": "research_count",
     "threshold": 80,
     "start": "mature",
-    "trial": "logistics"
+    "trial": "logistics",
+    "mode": "reach"
   },
   {
     "id": "resilience_32",
@@ -441,7 +473,8 @@
     "goal": "power",
     "threshold": 0.999,
     "start": "mature",
-    "trial": "renewable"
+    "trial": "renewable",
+    "mode": "deadline"
   },
   {
     "id": "resilience_33",
@@ -451,7 +484,8 @@
     "goal": "debt_clear",
     "threshold": 1,
     "start": "mature",
-    "trial": "debt"
+    "trial": "debt",
+    "mode": "deadline"
   },
   {
     "id": "resilience_34",
@@ -461,7 +495,8 @@
     "goal": "research_count",
     "threshold": 50,
     "start": "mature",
-    "trial": "independence"
+    "trial": "independence",
+    "mode": "reach"
   },
   {
     "id": "resilience_35",
@@ -471,7 +506,8 @@
     "goal": "shipment_count",
     "threshold": 1000,
     "start": "mature",
-    "trial": "trade_ban"
+    "trial": "trade_ban",
+    "mode": "reach"
   },
   {
     "id": "resilience_36",
@@ -481,7 +517,8 @@
     "goal": "pop",
     "threshold": 12000000000.0,
     "start": "mature",
-    "trial": "growth12"
+    "trial": "growth12",
+    "mode": "reach"
   },
   {
     "id": "resilience_37",
@@ -491,7 +528,8 @@
     "goal": "pop",
     "threshold": 15000000000.0,
     "start": "mature",
-    "trial": "growth15"
+    "trial": "growth15",
+    "mode": "reach"
   },
   {
     "id": "resilience_38",
@@ -501,7 +539,8 @@
     "goal": "extended",
     "threshold": 365000,
     "start": "mature",
-    "trial": "climate"
+    "trial": "climate",
+    "mode": "deadline"
   },
   {
     "id": "resilience_39",
@@ -511,6 +550,7 @@
     "goal": "extended",
     "threshold": 36500,
     "start": "mature",
-    "trial": "combined"
+    "trial": "combined",
+    "mode": "deadline"
   }
 ]

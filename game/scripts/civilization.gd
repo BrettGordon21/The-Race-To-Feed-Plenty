@@ -16,6 +16,9 @@ const PROJECTS=[
 	"Remote sensing|Weather satellites|Soil mapping|Crop surveys|Orbital observatories|Infrared imaging|Land cover surveys|Drought forecasting|Agricultural telemetry|Water mapping"]
 var state={"security":{"births":0.0,"deaths":0.0,"arrivals":0.0,"displaced":0.0,"shortage_region_days":0,"lowest_kcal":1e6,"harvest":0.0,"shipments":0,"shipped":0.0,"skipped":0,"closed":false,"reserve_days":0},"production":0.0,"total_imports":0.0,"events":[],"recent":[],"difficulty":"Standard","progressive":false,"difficulty_locked":false,"levels":[0,0,0,0,0,0,0,0,0,0,0,0],"focus":-1,"progress":0,"repository":0.0,"sealed":0.0,"target":0.0,"history":[],"pledge":"","results":[],"stress":"","start":0,"imports":0.0,"food_days":0,"reserve":0.0,"delayed":0,"spoiled":0.0}
 
+func bonus(i:int)->int:
+	return state.labs.levels[i] if state.has("labs") else 0
+
 func level(i:int)->int:
 	return int(state.levels[i])
 
@@ -39,7 +42,7 @@ func tick(sim):
 	var i=int(state.focus)
 	if i>=0 and level(i)<10 and sim.cash>=10:
 		sim.post("Research expense","Cash",10,"Applied research "+BRANCHES[i])
-		state.progress+=1+.1*level(8)+.05*level(10)
+		state.progress+=1+.1*level(8)+.05*level(10)+.025*bonus(10)
 		if state.progress>=365*(level(i)+1):
 			state.levels[i]+=1
 			state.progress=0
@@ -47,7 +50,7 @@ func tick(sim):
 			sim.notice(BRANCHES[i]+" • research completed")
 			if level(i)==10:state.focus=-1
 	if state.repository>state.sealed and sim.hazardous_stored>0:
-		var tonnes=minf(minf(state.repository-state.sealed,sim.hazardous_stored),minf((10000+2000*level(6))*(4 if state.stress=="containment" else 1),maxf(0,sim.cash)*10000))
+		var tonnes=minf(minf(state.repository-state.sealed,sim.hazardous_stored),minf((10000+2000*level(6)+500*bonus(6))*(4 if state.stress=="containment" else 1),maxf(0,sim.cash)*10000))
 		if tonnes>=1:
 			sim.post("Waste expense","Cash",tonnes*.0001,"Permanent isolation")
 			sim.hazardous_stored-=tonnes

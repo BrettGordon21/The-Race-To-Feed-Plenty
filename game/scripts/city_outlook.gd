@@ -64,12 +64,16 @@ func dispatch(sim):
 	for load_item in transit.duplicate():
 		if load_item.due>sim.day:continue
 		var stock=sim.regions[load_item.dst].inventory
-		var loss=load_item.tonnes*.01*(load_item.due-load_item.day)*(1-.1*civic.level(1)) if load_item.good in ["produce","protein"] else 0.0
+		var loss=load_item.tonnes*.01*(load_item.due-load_item.day)*(1-.1*civic.level(1))*(1-.05*civic.bonus(1)) if load_item.good in ["produce","protein"] else 0.0
 		stock[load_item.good]+=load_item.tonnes-loss
 		stock.biowaste+=loss
 		civic.state.spoiled+=loss
 		transit.erase(load_item)
-	for order in contracts:
+	var ordered=contracts
+	if sim.regions.any(func(r):return sim.Recovery.policy(r,"Freight priority")):
+		ordered=contracts.duplicate()
+		ordered.sort_custom(func(a,b):return sim.RESERVE_RATES.has(a.good) and not sim.RESERVE_RATES.has(b.good))
+	for order in ordered:
 		var r=sim.regions[order.src]
 		var old=r.inventory[order.good]
 		# Household use and strategic stocks take priority over new daily orders.
