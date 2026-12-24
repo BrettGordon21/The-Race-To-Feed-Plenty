@@ -372,5 +372,145 @@
     "start": "mature",
     "goal": "green",
     "threshold": 0.03
+  },
+  {
+    "id": "resilience_26",
+    "name": "Food Independence",
+    "description": "Reach 95% farm share of district harvest plus external food purchases and 95% food coverage.",
+    "days": 18250,
+    "goal": "self_supply",
+    "threshold": 0.95,
+    "start": "mature",
+    "trial": "independence"
+  },
+  {
+    "id": "resilience_27",
+    "name": "The Great Famine",
+    "description": "Recover 99% food coverage with external food purchases suspended.",
+    "days": 7300,
+    "goal": "food",
+    "threshold": 0.99,
+    "start": "mature",
+    "trial": "food_ban"
+  },
+  {
+    "id": "resilience_28",
+    "name": "The Last Aquifer",
+    "description": "Keep 35% of total groundwater capacity.",
+    "days": 7300,
+    "goal": "aquifer",
+    "threshold": 0.35,
+    "start": "mature",
+    "trial": "water"
+  },
+  {
+    "id": "resilience_29",
+    "name": "The Housing Crisis",
+    "description": "Keep eight percent spare housing under migration pressure.",
+    "days": 21900,
+    "goal": "housing",
+    "threshold": 1.08,
+    "start": "mature",
+    "trial": "growth12"
+  },
+  {
+    "id": "resilience_30",
+    "name": "The Aging Civilization",
+    "description": "Maintain healthcare after a retirement wave.",
+    "days": 14600,
+    "goal": "health",
+    "threshold": 0.99,
+    "start": "mature",
+    "trial": "aging"
+  },
+  {
+    "id": "resilience_31",
+    "name": "The Industrial Revolution",
+    "description": "Fund eighty applied technology levels.",
+    "days": 54750,
+    "goal": "research_count",
+    "threshold": 80,
+    "start": "mature",
+    "trial": "logistics"
+  },
+  {
+    "id": "resilience_32",
+    "name": "The Renewable Republic",
+    "description": "Supply 99.9% of power from renewables.",
+    "days": 36500,
+    "goal": "power",
+    "threshold": 0.999,
+    "start": "mature",
+    "trial": "renewable"
+  },
+  {
+    "id": "resilience_33",
+    "name": "The Great Bankruptcy",
+    "description": "Retire public debt despite refinancing losses.",
+    "days": 9125,
+    "goal": "debt_clear",
+    "threshold": 1,
+    "start": "mature",
+    "trial": "debt"
+  },
+  {
+    "id": "resilience_34",
+    "name": "The Agricultural Revolution",
+    "description": "Complete fifty applied projects with restricted food supplies.",
+    "days": 36500,
+    "goal": "research_count",
+    "threshold": 50,
+    "start": "mature",
+    "trial": "independence"
+  },
+  {
+    "id": "resilience_35",
+    "name": "The Broken Supply Chain",
+    "description": "Dispatch one thousand scheduled cargoes with external purchases suspended.",
+    "days": 9125,
+    "goal": "shipment_count",
+    "threshold": 1000,
+    "start": "mature",
+    "trial": "trade_ban"
+  },
+  {
+    "id": "resilience_36",
+    "name": "Twelve Billion",
+    "description": "Reach twelve billion residents.",
+    "days": 182500,
+    "goal": "pop",
+    "threshold": 12000000000.0,
+    "start": "mature",
+    "trial": "growth12"
+  },
+  {
+    "id": "resilience_37",
+    "name": "Fifteen Billion",
+    "description": "Reach fifteen billion residents.",
+    "days": 182500,
+    "goal": "pop",
+    "threshold": 15000000000.0,
+    "start": "mature",
+    "trial": "growth15"
+  },
+  {
+    "id": "resilience_38",
+    "name": "The Sustainable Millennium",
+    "description": "Sustain the extended goal during rotating droughts and heat waves.",
+    "days": 365000,
+    "goal": "extended",
+    "threshold": 365000,
+    "start": "mature",
+    "trial": "climate"
+  },
+  {
+    "id": "resilience_39",
+    "name": "The Eternal Civilization",
+    "description": "Finish ten millennia of repeated shocks with a century of security.",
+    "days": 3650000,
+    "goal": "extended",
+    "threshold": 36500,
+    "start": "mature",
+    "trial": "combined"
   }
 ]

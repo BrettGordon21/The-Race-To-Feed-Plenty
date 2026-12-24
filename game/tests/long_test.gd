@@ -51,6 +51,12 @@ func _initialize():
 	var director=AutoDirector.new(sim)
 	director.strategy=OS.get_environment("AUTOPLAY_STRATEGY") if not OS.get_environment("AUTOPLAY_STRATEGY").is_empty() else "Balanced"
 	director.start(source.is_empty(),duration)
+	var trial=OS.get_environment("V015_TRIAL")
+	if trial!="":
+		if not trial in sim.Trials.TRIALS:quit(4);return
+		sim.Trials.configure(sim,trial)
+		director.max_samples=128
+		print("CONDITION ",trial)
 	var mode=OS.get_environment("V014_STRESS")
 	if mode!="":
 		sim.outlook.civic.state.stress=mode

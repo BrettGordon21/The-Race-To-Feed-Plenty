@@ -50,13 +50,13 @@ func forecast(key:String,index:int=-1)->Dictionary:
 	return {"span":span,"daily":change,"projected":current+30*change,
 		"empty_in":ceilf(current/-change) if change<0 and current>0 else -1.0}
 
-func schedule(sim,src:int,dst:int,good:String,tonnes:float,timed:bool=false)->String:
+func schedule(sim,src:int,dst:int,good:String,tonnes:float,timed:bool=false,managed:bool=false)->String:
 	if src==dst or src<0 or dst<0 or maxi(src,dst)>=sim.regions.size():return "Choose distinct regions."
 	if good=="water" or not good in sim.GOODS or not is_finite(tonnes) or tonnes<=0:return "Invalid freight order."
 	for order in contracts:
 		if order.src==src and order.dst==dst and order.good==good:return "This route already exists. Cancel it to change the quantity."
 	if contracts.size()>=24:return "Maximum 24 scheduled routes."
-	contracts.append({"timed":timed,"src":src,"dst":dst,"good":good,"requested":tonnes,"delivered":0.0,"total":0.0})
+	contracts.append({"managed":managed,"timed":timed,"src":src,"dst":dst,"good":good,"requested":tonnes,"delivered":0.0,"total":0.0})
 	return "Scheduled daily shipments from tomorrow."
 
 func dispatch(sim):
@@ -75,6 +75,8 @@ func dispatch(sim):
 		# Household use and strategic stocks take priority over new daily orders.
 		var floor_stock=maxf(float(r.get("protected",{}).get(order.good,0)),float(r.pop)*float(sim.RESERVE_RATES.get(order.good,0))*(.35 if order.good in ["produce","protein"] else 2))
 		var quantity=minf(order.requested,maxf(0,old-floor_stock))
+		if order.get("managed",false) and not sim.RESERVE_RATES.has(order.good):
+			quantity=minf(quantity,minf(maxf(0,old-100000),maxf(0,100000-sim.regions[order.dst].inventory[order.good])))
 		order.delivered=0.0
 		if quantity>0:
 			sim.transfer(order.src,order.dst,order.good,quantity)
@@ -82,9 +84,11 @@ func dispatch(sim):
 			order.total+=order.delivered
 		if order.delivered<order.requested:civic.state.delayed+=1
 		if order.delivered>0 and order.get("timed",false):
+			civic.state.security.shipments+=1
+			civic.state.security.shipped+=order.delivered
 			sim.regions[order.dst].inventory[order.good]-=order.delivered
 			var days=maxi(1,sim.network.route(order.src,order.dst).size()-1)
-			transit.append({"day":sim.day,"due":sim.day+days,"src":order.src,"dst":order.dst,"good":order.good,"tonnes":order.delivered})
+			transit.append({"number":civic.state.security.shipments,"day":sim.day,"due":sim.day+days,"src":order.src,"dst":order.dst,"good":order.good,"tonnes":order.delivered})
 		if order.delivered>0:
 			deliveries.append({"src":order.src,"dst":order.dst,"good":order.good,"tonnes":order.delivered,"day":sim.day})
 

@@ -2,6 +2,9 @@ class_name Civilization
 extends RefCounted
 
 signal changed
+const FoodSecurity=preload("res://scripts/food_security.gd")
+const Roads=preload("res://scripts/road_catalog.gd")
+const Trials=preload("res://scripts/resilience_trials.gd")
 const SIZE = 20
 const DAYS_PER_YEAR = 365
 const TARGET = 8000000000.0
@@ -155,6 +158,10 @@ func market_take(g:String,amount:float)->float:
 		market_day=day
 		market_left=market_config.daily.duplicate()
 		for good in market_left:
+			var test=outlook.civic.state.stress
+			if test=="trade_ban" or (test=="food_ban" and good in FOOD_MARKET):market_left[good]=0
+			if test=="independence" and good in FOOD_MARKET:market_left[good]*=.05
+			if test=="combined" and day%365<90:market_left[good]*=.15
 			if outlook.civic.state.difficulty in ["Expert","Realistic"]:market_left[good]*=.75 if outlook.civic.state.difficulty=="Expert" else .5
 			if outlook.civic.state.stress=="trade":market_left[good]*=.1
 			if outlook.civic.state.stress=="food" and good in FOOD_MARKET:market_left[good]*=.1
@@ -631,7 +638,7 @@ func placement_error(i:int,p:Vector2i,id:String,level:int=1,code:float=1.0)->Str
 			return "Local material shortage: %s. Transfer or import materials first." % g.replace("_"," ")
 	return ""
 
-func build(i:int,p:Vector2i,id:String,level:int=1,code:float=1.0,orientation:int=0)->String:
+func build(i:int,p:Vector2i,id:String,level:int=1,code:float=1.0,orientation:int=0,road_class:int=0)->String:
 	var problem=placement_error(i,p,id,level,code)
 	if problem!="":return problem
 	var r=regions[i]
@@ -642,6 +649,7 @@ func build(i:int,p:Vector2i,id:String,level:int=1,code:float=1.0,orientation:int
 	var nd = tile(id,maxi(1,int(d.days*sqrt(level)*(1-.05*outlook.civic.level(9)))),level)
 	nd.code = clampf(float(d.get("code",.78))*code,.42,1.0)
 	nd.component_day=day
+	if id=="road":nd.road_class=clampi(road_class,0,Roads.NAMES.size()-1)
 	nd.build_code=code
 	if orientation!=0 and id!="road":nd.orientation=posmod(orientation,4)
 	r.tiles[key(p)] = nd
@@ -834,6 +842,7 @@ func available_trade(r:Dictionary)->float:
 			var neighbor=r.tiles.get(nk,{})
 			if not neighbor.is_empty() and neighbor.remaining<=0 and catalog[neighbor.id].get("capacity",0)>0:
 				connected=true;break
+		if t.id=="road":cap*=Roads.FREIGHT[Roads.profile(t)]
 		total+=cap*t.level*t.condition*(1.0 if connected else .82)
 	return total
 
@@ -991,13 +1000,14 @@ func rebuild_cache(r:Dictionary,age_tick:bool=false):
 		var id:String=t.id
 		var meta:Dictionary=site_metadata[id]
 		var transport_cap:float=meta.freight
+		if meta.road:transport_cap*=Roads.FREIGHT[Roads.profile(t)]
 		if transport_cap>0 and ready:
 			transport_sites.append([k,transport_cap,t])
 			transport_signature.append(k if remaining<=0 else k+"~")
 		if not ready or condition<=.10:continue
 		var physical:float=float(t.level)
 		var level:float=physical*condition*(.92 if renewal else 1.0)
-		if meta.road:road_trips+=400000*level
+		if meta.road:road_trips+=400000*level*Roads.TRIPS[Roads.profile(t)]
 		if meta.passenger_hub:hub_positions.append(parcel_coords[k] if parcel_coords.has(k) else coords(k))
 		if meta.housing>0 and covered.has(parcel_coords[k] if parcel_coords.has(k) else coords(k)):accessible+=float(meta.housing)*level
 		if not grouped.has(id):grouped[id]={"id":id,"level":0.0,"effective":0.0,"condition":1.0,"activity":1.0}
@@ -1125,6 +1135,7 @@ func simulate_day():
 	day+=1
 	scenario_tick()
 	var stress=outlook.civic.state.stress
+	if stress!="":Trials.shock(self,stress)
 	var difficulty=outlook.civic.state.difficulty
 	if difficulty in ["Hard","Expert","Realistic"] and day%(180 if difficulty=="Hard" else 90)==0:disaster(int(day/90)%8,"random")
 	if difficulty=="Sandbox" and cash<1000000:post("Cash","Sandbox subsidy",1000000,"Sandbox only")
@@ -1197,7 +1208,8 @@ func simulate_day():
 		var weather=1.0-float(r.hazard_intensity)*.35 if r.hazard_days>0 else 1.0
 		var season=sin(day*TAU/365.0+r.id*.35)
 		r.season=season
-		var demand=float(r.pop)*.00048*(1.0+float(r.heat)*.55)*(1.0-.20*gas_share)+c.demand
+		var farm_load=FoodSecurity.capacity(r,day)
+		var demand=farm_load*FoodSecurity.INPUT_POWER+float(r.pop)*.00048*(1.0+float(r.heat)*.55)*(1.0-.20*gas_share)+c.demand
 		var generation=0.0
 		var emissions=0.0
 		var generation_mix={}
@@ -1286,7 +1298,7 @@ func simulate_day():
 		v.reuse=minf(v.sewage*.82,cap.reclaim*scale)
 		v.water_supply=supply
 		v.water_stock=float(r.inventory.water)+supply+v.reuse
-		v.water_need=pop*.15+c.industry_water*scale
+		v.water_need=pop*.15+c.industry_water*scale+FoodSecurity.capacity(r,day)*FoodSecurity.INPUT_WATER
 		v.reserve_target=minf(maxf(5000000,pop*.30)+cap.reservoir,pop*.15*8.0)
 		v.pipe=cap.pipe*v.power*v.weather
 	utility_flow.water=network.share(states,"water_stock","water_need","pipe",.02,"reserve_target",day%8)
@@ -1376,7 +1388,7 @@ func sim_region(r:Dictionary,v:Dictionary):
 	var emissions=v.emissions
 	var power=v.power
 	ensure_cohorts(r)
-	var labor=clampf((pop*workforce_fraction(r)*float(r.skills)+40000)/maxf(1,s.jobs),.05,1)
+	var labor=(1-.45*r.get("hunger",0))*clampf((pop*workforce_fraction(r)*float(r.skills)+40000)/maxf(1,s.jobs),.05,1)
 	var water_supply=v.water_supply
 	var sewage=v.sewage
 	var water_need=pop*.15*(1-.02*outlook.civic.level(3))
@@ -1473,6 +1485,7 @@ func sim_region(r:Dictionary,v:Dictionary):
 	erosion=maxf(0,erosion-regenerative*.000004)
 	r.soil_erosion+=erosion
 	r.soil_organic=clampf(float(r.soil_organic)-erosion+(.000025 if rotation else .000002),.20,1)
+	if r.get("farm_count",0)>0:FoodSecurity.harvest(self,r,FoodSecurity.capacity(r,day),power,labor)
 	# Population consumption in tonnes/day. Nutrition is a fictional population coverage index.
 	var needs={"staple":pop*.00045,"produce":pop*.00030,"protein":pop*.00012,"food_oil":pop*.000035}
 	var diet=0.0
@@ -1497,6 +1510,7 @@ func sim_region(r:Dictionary,v:Dictionary):
 	s.protein_g=protein_g
 	s.diet_balance=min_food
 	var food=clampf(diet*.65+min_food*.35,0,1)
+	FoodSecurity.observe(self,r,food,kcal,protein_g)
 	var cold_coverage=clampf(float(capacity.cold)*power/maxf(1,r.inventory.produce+r.inventory.protein),0,1)
 	var spoil=.006+(1-cold_coverage)*.055
 	for g in ["produce","protein"]:
@@ -1551,13 +1565,19 @@ func sim_region(r:Dictionary,v:Dictionary):
 	var suitability=pow(food*water*power*gas_heat,.25)*(.45+.55*employment)*(1-r.unrest*.7)
 	var free=maxf(0,s.housing-pop)
 	# Fertility is an aggregate working-age population rate, not a fixed per-capita addition.
-	var births=float(r.cohorts.adults)*.000068*(.5+.5*food)
-	var mortality_risk=float(r.disease)*.00010+(1-food)*.00050+(1-water)*.00080
+	var births=(1-.8*r.hunger)*float(r.cohorts.adults)*.000068*(.5+.5*food)
+	var mortality_risk=.00055*r.hunger*r.hunger+float(r.disease)*.00010+(1-food)*.00050+(1-water)*.00080
 	var deaths=cohort_mortality(r,mortality_risk)
 	var displaced=maxf(0,pop-s.housing)*.008
 	# Signed admission headroom matters: when the world exceeds the admission target,
 	# natural losses do not magically create new external migrants until the gap closes.
-	var migration=admit_migrants(births-deaths-displaced,minf(free,maxf(0,free*.00185*suitability*migration_policy)))
+	var security=outlook.civic.state.security
+	var allowance=FoodSecurity.admission(r,food,water,power,security.closed)
+	var migration=admit_migrants(births-deaths-displaced,allowance*minf(free,maxf(0,free*.00185*suitability*migration_policy)))
+	security.births+=births
+	security.deaths+=deaths
+	security.arrivals+=migration
+	security.displaced+=displaced
 	r.pop=clampf(pop+births-deaths+migration-displaced,0,TARGET)
 	demographic_tick(r,births,deaths,migration,displaced,mortality_risk)
 	r.age=clampf(float(r.age)+.000001*(health-.5),.10,.35)
@@ -1629,7 +1649,8 @@ func replenish_preserved_food():
 		if float(r.stats.food)<.999:continue
 		var cap=float(cache[r.id].cap.reserve_storage)
 		if cap<=0:continue
-		var stock_days=minf(float(r.get("government",{}).get("reserve_target",92)),cap/maxf(1,float(r.pop)*.000905))
+		var target_days=outlook.civic.state.security.reserve_days
+		var stock_days=minf(target_days if target_days>0 else float(r.get("government",{}).get("reserve_target",92)),cap/maxf(1,float(r.pop)*.000905))
 		for g in RESERVE_RATES:
 			var daily=float(r.pop)*float(RESERVE_RATES[g])
 			var gap=maxf(0,daily*stock_days-float(r.emergency_food[g]))
@@ -1697,6 +1718,7 @@ func start_scenario(id:String)->String:
 	extended_goal_days=0
 	if selected.has("rate"):interest_rate=selected.rate
 	if id in ["green","oil"]:gas_share=0
+	if selected.has("trial"):Trials.configure(self,selected.trial)
 	if id=="housing":cash=maxf(0,cash);notice("Housing target: capacity 110% of population.")
 	if id=="aquifer_crisis":
 		for r in regions:r.aquifer*=.01;r.reserves.freshwater*=.10
@@ -1725,6 +1747,12 @@ func scenario_tick():
 func scenario_value()->float:
 	if scenario_data.is_empty():return 0
 	match str(scenario_data.goal):
+		"self_supply":return minf(float(stats.food),outlook.civic.state.security.harvest/maxf(1,outlook.civic.state.security.harvest+outlook.civic.state.total_imports))
+		"aquifer":return regions.reduce(func(a,r):return a+r.aquifer,0.0)/maxf(1,regions.reduce(func(a,r):return a+r.aquifer_capacity,0.0))
+		"shipment_count":return outlook.civic.state.security.shipments
+		"research_count":return outlook.civic.state.levels.reduce(func(a,n):return a+n,0)
+		"debt_clear":return 1 if debt<1 else 0
+
 		"housing":return float(stats.housing)/maxf(1,stats.pop)
 		"waste":return float(stats.get("waste_pressure",1))
 		"green":
@@ -1770,7 +1798,7 @@ func update_economy(advance_prices:bool=true):
 		jobs+=r.pop*float(r.stats.get("employment",0))*workforce_fraction(r)*(.48/.52)
 		value+=float(r.pop)*float(r.stats.get("employment",0))*float(r.get("wage",25))*2.2*365/1000000
 		need+=r.pop*(1-float(r.stats.get("food",0)))
-		approval+=r.pop*clampf(.18+.30*float(r.wealth)-.22*float(r.unrest)+.13*float(r.stats.get("water",0))+.13*float(r.stats.get("health",0))+.10*float(r.stats.get("education",0))+.08*float(r.pension_coverage)+.05*float(r.university_access)-.15*tax_rate-.02*business_tax_rate+.02*(float(r.get("firm_month",{}).get("payroll_coverage",1))-.5),0,1)
+		approval+=r.pop*clampf(-.55*(1-r.stats.food)-.3*r.get("hunger",0)+.18+.30*float(r.wealth)-.22*float(r.unrest)+.13*float(r.stats.get("water",0))+.13*float(r.stats.get("health",0))+.10*float(r.stats.get("education",0))+.08*float(r.pension_coverage)+.05*float(r.university_access)-.15*tax_rate-.02*business_tax_rate+.02*(float(r.get("firm_month",{}).get("payroll_coverage",1))-.5),0,1)
 	gdp_annual=value
 	inflation=clampf(.02+need/maxf(1,pop)*.24+(tax_rate-.20)*.1,-.02,.35)
 	if advance_prices:

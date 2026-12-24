@@ -87,7 +87,7 @@ func redo(sim,index:int)->String:
 	var order=begin(sim,index)
 	for item in o.items:
 		var t=item.original
-		var result=sim.build(index,item.point,t.id,t.level,t.build_code,t.get("orientation",0))
+		var result=sim.build(index,item.point,t.id,t.level,t.build_code,t.get("orientation",0),t.get("road_class",0))
 		if not result.begins_with("Construction queued"):return result
 		record(sim,order,item.point)
 	return "Construction restored."

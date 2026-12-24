@@ -2,19 +2,19 @@ extends RefCounted
 
 const BRANCHES=["Farming","Preservation","Energy","Water","Manufacturing","Transport","Recovery","Health","Education","Construction","Computing","Orbital research"]
 const PROJECTS=[
-	"Drip irrigation|Soil sensors|Precision planting|Robotic harvest|Vertical farms",
-	"Cold storage|Smart packaging|Flash freezing|Fermentation|Controlled atmospheres",
-	"Smart meters|Efficient turbines|Solar tracking|Thermal batteries|Fusion materials",
-	"Leak detection|Greywater|Membrane filters|Desalination|Closed loops",
-	"Machine tools|Process sensors|Robotics|Additive manufacturing|Adaptive factories",
-	"Route planning|Rail signalling|Smart ports|Electric freight|Autonomous fleets",
-	"Waste sorting|Leachate capture|Vitrification|Deep repositories|Remote inspections",
-	"Vaccination access|Mobile clinics|Preventive care|Telemedicine|Early diagnosis",
-	"Library networks|Digital classes|Trade schools|Research grants|Open science",
-	"Prefabrication|Modular floors|Recycled steel|Site robots|Printed structures",
-	"Data centres|Distributed control|Sensor fusion|Predictive logistics|Industrial AI",
-	"Remote sensing|Weather satellites|Soil mapping|Crop surveys|Orbital observatories"]
-var state={"production":0.0,"total_imports":0.0,"events":[],"recent":[],"difficulty":"Standard","progressive":false,"difficulty_locked":false,"levels":[0,0,0,0,0,0,0,0,0,0,0,0],"focus":-1,"progress":0,"repository":0.0,"sealed":0.0,"target":0.0,"history":[],"pledge":"","results":[],"stress":"","start":0,"imports":0.0,"food_days":0,"reserve":0.0,"delayed":0,"spoiled":0.0}
+	"Drip irrigation|Soil sensors|Precision planting|Robotic harvest|Vertical farms|Aquaponics|Seed vaults|Greenhouse recovery|Adaptive lighting|Orchard robotics",
+	"Cold storage|Smart packaging|Flash freezing|Fermentation|Controlled atmospheres|Fruit drying|Vacuum cooling|Solar cold rooms|Smart inventories|Closed cold chains",
+	"Smart meters|Efficient turbines|Solar tracking|Thermal batteries|Fusion materials|Load forecasts|Grid forming inverters|Ultra high voltage|Heat recovery|Seasonal storage",
+	"Leak detection|Greywater|Membrane filters|Desalination|Closed loops|Pipe relining|Smart valves|Managed recharge|Moisture recovery|Precision filtration",
+	"Machine tools|Process sensors|Robotics|Additive manufacturing|Adaptive factories|Optical inspection|Precision casting|Robot assemblers|Tool recycling|Industrial symbiosis",
+	"Route planning|Rail signalling|Smart ports|Electric freight|Autonomous fleets|Route consolidation|Smart junctions|Express corridors|Freight automation|Terminal optimization",
+	"Waste sorting|Leachate capture|Vitrification|Deep repositories|Remote inspections|Site remediation|Geological mapping|Containment robots|Long term monitoring|Resource parks",
+	"Vaccination access|Mobile clinics|Preventive care|Telemedicine|Early diagnosis|Community nursing|Screening centers|Emergency routing|Assistive robotics|Coordinated care",
+	"Library networks|Digital classes|Trade schools|Research grants|Open science|Technical institutes|Scholarships|Shared laboratories|Industry fellowships|Virtual campuses",
+	"Prefabrication|Modular floors|Recycled steel|Site robots|Printed structures|Lifting systems|New composites|Site prefabrication|Automated logistics|Modular utilities",
+	"Data centres|Distributed control|Sensor fusion|Predictive logistics|Industrial AI|Distributed planning|Efficient processors|Shared data|Forecast ensembles|Digital twins",
+	"Remote sensing|Weather satellites|Soil mapping|Crop surveys|Orbital observatories|Infrared imaging|Land cover surveys|Drought forecasting|Agricultural telemetry|Water mapping"]
+var state={"security":{"births":0.0,"deaths":0.0,"arrivals":0.0,"displaced":0.0,"shortage_region_days":0,"lowest_kcal":1e6,"harvest":0.0,"shipments":0,"shipped":0.0,"skipped":0,"closed":false,"reserve_days":0},"production":0.0,"total_imports":0.0,"events":[],"recent":[],"difficulty":"Standard","progressive":false,"difficulty_locked":false,"levels":[0,0,0,0,0,0,0,0,0,0,0,0],"focus":-1,"progress":0,"repository":0.0,"sealed":0.0,"target":0.0,"history":[],"pledge":"","results":[],"stress":"","start":0,"imports":0.0,"food_days":0,"reserve":0.0,"delayed":0,"spoiled":0.0}
 
 func level(i:int)->int:
 	return int(state.levels[i])
@@ -37,7 +37,7 @@ func mandate(sim)->float:
 
 func tick(sim):
 	var i=int(state.focus)
-	if i>=0 and level(i)<5 and sim.cash>=10:
+	if i>=0 and level(i)<10 and sim.cash>=10:
 		sim.post("Research expense","Cash",10,"Applied research "+BRANCHES[i])
 		state.progress+=1+.1*level(8)+.05*level(10)
 		if state.progress>=365*(level(i)+1):
@@ -45,9 +45,9 @@ func tick(sim):
 			state.progress=0
 			journal(sim.day,PROJECTS[i].split("|")[level(i)-1])
 			sim.notice(BRANCHES[i]+" • research completed")
-			if level(i)==5:state.focus=-1
+			if level(i)==10:state.focus=-1
 	if state.repository>state.sealed and sim.hazardous_stored>0:
-		var tonnes=minf(minf(state.repository-state.sealed,sim.hazardous_stored),minf(10000+2000*level(6),maxf(0,sim.cash)*10000))
+		var tonnes=minf(minf(state.repository-state.sealed,sim.hazardous_stored),minf((10000+2000*level(6))*(4 if state.stress=="containment" else 1),maxf(0,sim.cash)*10000))
 		if tonnes>=1:
 			sim.post("Waste expense","Cash",tonnes*.0001,"Permanent isolation")
 			sim.hazardous_stored-=tonnes

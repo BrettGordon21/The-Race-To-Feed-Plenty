@@ -156,6 +156,7 @@ func migrate(sim):
 		if spare<=0:continue
 		var pressure=maxf(0,pop-float(a.stats.housing)*.98)
 		if a.hazard_days>0:pressure+=pop*.004
+		pressure+=pop*float(a.get("hunger",0))*.01
 		var jobs_advantage=maxf(0,float(b.stats.employment)-float(a.stats.employment))
 		pressure+=pop*jobs_advantage*.001
 		var moved=minf(pressure*.12,minf(spare,minf(float(link.passengers)*30*.025,maxf(0,pop*.001-float(a.relocation.last_out)))))
