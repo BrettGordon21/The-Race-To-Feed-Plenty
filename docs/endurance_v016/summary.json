@@ -1,0 +1,2210 @@
+{
+  "aging_1601_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "2203a0fb925aa245501e2cf52fe51c7084e86f3c4788c9b0182d549e3753fabc",
+      "report": "ce970917f221884e35b6eaa02f5734498c259220a37733ced115227105dc8612",
+      "report.save.json": "afaebf00769f2734d25eae0d0c4a11b226247d952ce76396882e892bae458f75"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 8814380328.823036,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "aging",
+    "years": 50
+  },
+  "aging_1601_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "d749f22c3e2e0b6e2466d9f80fc8ef2b81fe198bffac3eb3c127bb28a23665c9",
+      "report": "9e7dbd67116969277a7e4e3237364dfdb4b41e769e35b07462b470fd1eda302f",
+      "report.save.json": "0e22ee1e0b1470641345c26f404d5868b41d7843d7181fcb6bcd99086e3bcdda"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 8762525763.04223,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "aging",
+    "years": 50
+  },
+  "aging_1602_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "3f53992cb3a62291cf8d308aa26f713ba7db759adcd7661edf9614df0319e8e1",
+      "report": "77444fd2dd5351ec316befee32a085d9461a8c34b84f3b1ee6e5b39edb7515a1",
+      "report.save.json": "7705f3627a5cd3791296882002692602b0f6f9666e71a066b3727e36a51f9657"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 8815799232.074863,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "aging",
+    "years": 50
+  },
+  "aging_1602_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "3064d5e48bd97b230414b91eabf75a60b33c829a8304dc80a88e13d84ac620ef",
+      "report": "12dafad09009bc1797e439db997a71cdaa3d66b84b659c6a948fc87c4201d623",
+      "report.save.json": "4ae754bcb9e789e64b461de3def430edca51768efc54c911aba704a31f287b94"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 8764134669.006502,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "aging",
+    "years": 50
+  },
+  "aging_1603_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "ba61ed5678ad9d913d258ad4581385d407b22802675a303142364b8429f6fedb",
+      "report": "7feb5a3dab16d73693e969c56b64caaa1606dc91515986bc53f008a0080ea597",
+      "report.save.json": "8345c5f5cb224abd819dfe68fd499be058bc39914df0f51d226c47dc525a53e7"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 8816541615.012196,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "aging",
+    "years": 50
+  },
+  "aging_1603_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "fa1535f35b7be9d0925f7d2b68099e980fc776077cae335a636653f280e3bfb5",
+      "report": "1aec3eecac056b9ca059f9cf459ab74da84a5023f6aee9ce888d83a3f6f6fe99",
+      "report.save.json": "b32da67ce3e066428d0fd3b29d125c933d15072df9228396ed9cddf51ce9b3a6"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 8764772580.289013,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "aging",
+    "years": 50
+  },
+  "climate_1601_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "26b3a4c8073ca92b744828e792bc7ff2b985e167f10016e0a7099a08795b59a0",
+      "report": "61e2ca855527fe9c09584b1953fcaff70a2a1e4a5cd1c5408a704aabf367f681",
+      "report.save.json": "d717d9404b8098a801a2048a1f9e659051cee382cd39cf661b72e4d9c1b1d2c6"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10847375242.595915,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "climate",
+    "years": 50
+  },
+  "climate_1601_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "4dada5590ed35d6e5e89937a0f241325855c0b27df7f73693d3a424698e1a3e6",
+      "report": "c7808064e103a4562ea2969a28f978cdbce05589829c5b8a9d9868d90e306e60",
+      "report.save.json": "d4f53e38e181e0f06535870286b4e7963bd030fda68160a48b8eb5c6bef05b25"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10786940559.598352,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "climate",
+    "years": 50
+  },
+  "climate_1602_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "95a7df6794ae4dc8f709991a87600c3fda8038a50889fe42446918fe5f53c7be",
+      "report": "079545f7008fbaedb37b30e3ae9eb3dc4e2c8e5a547deda25faaf835de6129a2",
+      "report.save.json": "3de1f21278957d7635819913c26cf67090a4192074ebda3c21b254969d764bcb"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10835241561.214798,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "climate",
+    "years": 50
+  },
+  "climate_1602_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "18d72e7dcaddd31bc7f6c6f38ef37d9fd87e6d6159baed8db7f8751fa5ca6161",
+      "report": "12a53e21b777dde20483697be763dff9c3c16ecea4108682c1d375bdc7180d8f",
+      "report.save.json": "721d124bf56d5383ad4f4fd68618f795687114992c8e5e5325bf6b8fab3b4333"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10775510509.092615,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "climate",
+    "years": 50
+  },
+  "climate_1603_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "1bafed3cbbc64d403973d453f2f0d62a6cd97a25da3f3fdcfbf447d63c7e492c",
+      "report": "8f470869b08f56668da2c650312817b6662968f0f1bcaa7d7ba769517437b26d",
+      "report.save.json": "d96b95a1d526e2a63a6b007ecb69be106ff551bd9b4aca2eb4dbea3cfa233612"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10828401460.962961,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "climate",
+    "years": 50
+  },
+  "climate_1603_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "9908e1c7ad1a01b4968355c2fa8b15dbe1ca13988b5ed9d798e57d060bfbd9c3",
+      "report": "79ed72c4b041616cc739125c77c60169c217de2608ad070aadc3a92249152284",
+      "report.save.json": "7be1e987730d123a8b19db322e3045f0935bb1d2194959298d39d3e712e92540"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10769836860.693367,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "climate",
+    "years": 50
+  },
+  "closed_1601_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "6e8c8ba2631d8f1bec3b297fdec2146f785e846168e6e104560b43054d7297ad",
+      "report": "7fa2287caa2b8eddded0dfe7df29bb90c73392aa7ad2384540f8c21d1deb2777",
+      "report.save.json": "b452fb6b35d39eaf4c5e6e25e899e1943f8c8731324a3350bb499c41601e5f34"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10832311479.397999,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "closed",
+    "years": 50
+  },
+  "closed_1601_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "6470a7df2003a9581f9a997c563b7f9127a17c8396f47bd79e2157ee84c1f3c7",
+      "report": "257816be086372cb21f6c22d1cd885a0a12db3aa1dd4132287d9e698f3c39472",
+      "report.save.json": "7f80245577457771dfedb2031bed8953d0eb9d1e8238cbbf0060362456b74640"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10773610401.248232,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "closed",
+    "years": 50
+  },
+  "closed_1602_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "1e8e2bdfd178a61496b940c2ef40a4d558efcdd5bce3ed6c524b6bfe7b87d58c",
+      "report": "67f6f300d8a1b37253c1cf4716c0df339e8762f2fd7117ea3cad6c58aa06ace4",
+      "report.save.json": "a2c6fc5138b1135cce7747cc3280de5c1f75bf495920520e5c28afa8c9ccf655"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10840210504.626312,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "closed",
+    "years": 50
+  },
+  "closed_1602_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "ef4ebc1f312db240268c01d8f6d6d709dab27f97946225dab1a424d5fe68a9ef",
+      "report": "e259d3dcc2c0df503d46587a3d5602e1fd8ac7f9bf358c0cc5b28794e3c5dc15",
+      "report.save.json": "39c150c6ac6f35ca7dbd6b52707be5ba06211141f0176f7c819565d333935518"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10780990165.434795,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "closed",
+    "years": 50
+  },
+  "closed_1603_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "a9ecd67be52c6e418d07e6a1996cea0f66e1f4885d1f705c7602983d89c10db1",
+      "report": "dd88e27aff3cee93d223aee385f8e2c01ff0aab16af2f047093b26e785b7b35d",
+      "report.save.json": "affe535551aef00790d5a1dbc5b7b4531c35aa14ea1d3994952b82afa5b42e1c"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10836240800.822693,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "closed",
+    "years": 50
+  },
+  "closed_1603_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "9a34e1230fadcdbc93d0b0afebfdb2d1d6afd9c3b2a0d144eb97ea476664f591",
+      "report": "c025f4ed696b0974ed54f5c9391b8fa450f0cc40b7ea929ccc2c723855f95d4e",
+      "report.save.json": "01585c79e4dcb97d25a2bc230eb1d7e143a8cc1f550a50947b1876b688aeb1c0"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10777198262.519217,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "closed",
+    "years": 50
+  },
+  "combined_1601_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "ed78b9dc7ae51083f3a6f1fdac2ee75d06ff90a8e2ee286b2361eff64906ea8a",
+      "report": "34fcf24d80bf6c13441be272d712f608900bad089a27f727ffe3562e3b33fdec",
+      "report.save.json": "6c930b5b1e4973d032a8349b579acb235205ed77478ab81b1e0705b3a62ab064"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10573056258.051239,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "combined",
+    "years": 50
+  },
+  "combined_1601_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "a65cbdce1bb94ea6d49697c1c4cd9ef5642c54978933ac2f3a72126e063a4052",
+      "report": "d6472d78f721f5da4ec42168a9cc6572d6aaf780093470863664ad5bd698fe61",
+      "report.save.json": "dbc0d6b6281f6e5b92240f5504e3005288e23777019d8d342efde7f9c0e31c6e"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10513681571.86802,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "combined",
+    "years": 50
+  },
+  "combined_1602_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "1c4e015a86187392bc6c69e571fd4346a725f551b940e9d97239728794afd573",
+      "report": "34fcf24d80bf6c13441be272d712f608900bad089a27f727ffe3562e3b33fdec",
+      "report.save.json": "6c930b5b1e4973d032a8349b579acb235205ed77478ab81b1e0705b3a62ab064"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10573056258.051239,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "combined",
+    "years": 50
+  },
+  "combined_1602_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "a7abb5b6ed09e4d6a88b028c3558d84f118efe6d32cb1d91b16e72e34e36d96c",
+      "report": "d6472d78f721f5da4ec42168a9cc6572d6aaf780093470863664ad5bd698fe61",
+      "report.save.json": "dbc0d6b6281f6e5b92240f5504e3005288e23777019d8d342efde7f9c0e31c6e"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10513681571.86802,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "combined",
+    "years": 50
+  },
+  "combined_1603_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "8c3fc8a1d644e47aa485c1380ce477a1bf3dd0681301fc8f0624c20eaa01cf51",
+      "report": "34fcf24d80bf6c13441be272d712f608900bad089a27f727ffe3562e3b33fdec",
+      "report.save.json": "6c930b5b1e4973d032a8349b579acb235205ed77478ab81b1e0705b3a62ab064"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10573056258.051239,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "combined",
+    "years": 50
+  },
+  "combined_1603_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "870b7255c0b1d8b05f15d5fb7e47d64225fa6edfe5e6355c7047f6b3dda9222d",
+      "report": "d6472d78f721f5da4ec42168a9cc6572d6aaf780093470863664ad5bd698fe61",
+      "report.save.json": "dbc0d6b6281f6e5b92240f5504e3005288e23777019d8d342efde7f9c0e31c6e"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10513681571.86802,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "combined",
+    "years": 50
+  },
+  "containment_1601_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "84825833bdedc81f52cee4fc1615809cb1ad2df1afe83651e22395ca58cc98ad",
+      "report": "3ebf8c4c09e47bb2cf7fe9b1d59e19d9340f217c893b9f1449222b3467d500dd",
+      "report.save.json": "528adbfb967e82e15a2a4db587567c3176d6a8e3d213d4cdba12780d7f6239c0"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10832311479.397999,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "containment",
+    "years": 50
+  },
+  "containment_1601_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "b0a6d3fdc62d028b5d70565fab5c9adf9830f0486f043dafac34e98efd6d861a",
+      "report": "e74ae070e01d31c2c73c91cfeb42807c1f23e1bc9561a67870d1b93729a8284e",
+      "report.save.json": "6baaab6b97ec53f13ce7b75845563ccd4483aa3975d67889e49dc3b41ec44371"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10773610401.248232,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "containment",
+    "years": 50
+  },
+  "containment_1602_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "547a53cada194c71c1706fc1ed2b53ef9ac9be9cebf2836fcb554fa6cfb1a317",
+      "report": "8e0be3ed236d34799970bbfbbfe25cca8d2c0c5712c7fdff67198ef312c68aed",
+      "report.save.json": "dae1ab4d92722b3bb876fff9300e94d3f7adf04601a5361aaa4b307ae4d90794"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10840210504.626312,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "containment",
+    "years": 50
+  },
+  "containment_1602_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "6243237a799b335b4f8a39d49b77696878f3cc26a8b93571064c610bd2c266fd",
+      "report": "872aa0f24a5a2967c2735307e81763b79669e2c7028e07b700013303d07c6b4d",
+      "report.save.json": "5ddb4aeb6e4b10b7b1b9036c7e7fe67598636dcd3e2fa21cdd6cd3373dc6d456"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10780990165.434795,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "containment",
+    "years": 50
+  },
+  "containment_1603_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "b8ac0a0450f4635b3e8b419f36cec6450e7773fdbc4e24d9a9a7be39e63b1638",
+      "report": "99881db98d5fbd3d38892c67d551ba46c7547aafd1f855b04f5e786f314fb5b6",
+      "report.save.json": "1b475d63f7b48121b6aa9f6213e01ab39f1bcf0bf04204cb176e08d4a587e1f0"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10836240800.822693,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "containment",
+    "years": 50
+  },
+  "containment_1603_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "045ca5104bc52927c567e3b82c166b6971d959c6a1d33e6122ead8d597c793aa",
+      "report": "3a9aa5ca9e3ab932804b30ea03d763f9396d64994b2ac8f27ce4f51a3fe3173c",
+      "report.save.json": "c3bd15487b37cd9edda02345fcbb5b7eaad6f723a285981618c00aaa882c5660"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10777198262.519217,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "containment",
+    "years": 50
+  },
+  "continuation_1601_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "8fdc81ddfbf2a1880a1eabaae3435268fef7bcf508b9736f1f6efb04632128f8",
+      "report": "84f1d848281a4294f87e587b756cea9e25f4412b2b5eede6e2b575777c34bf32",
+      "report.save.json": "b5244e8c9512272ad1b80cc3e8756ee31523f90a9251f5d3b12f7d0690aac188"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10832311479.397999,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "continuation",
+    "years": 50
+  },
+  "continuation_1601_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "9c245d5ca61d62eec5a4733335811e004cd1c314d8066c8809077a42db36fad1",
+      "report": "c483e4e5b9126796448bee588d1f9b44ea79a8beed2a4ae049f450be92208de2",
+      "report.save.json": "182b2105ad6a1530343c03723a682b38954937076fe0ed41889b5e0c8dda3c69"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10773610401.248232,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "continuation",
+    "years": 50
+  },
+  "continuation_1602_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "0dd9903d15741f64cc293381a6f247217fbaf9d4728a1275a56009d5a352f84a",
+      "report": "be409ea5de40a03d072a4cb8f9927dd82b3d6f37cb30a309e78181e4bb00a389",
+      "report.save.json": "87b6737820b36ec34f3fbea0361dace30497529294cefddccc24ed16cc479d32"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10840210504.626312,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "continuation",
+    "years": 50
+  },
+  "continuation_1602_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "58ac93664efd51ff58f5bb4a1a04d22a9967e3e39924aff513c132c0721feee7",
+      "report": "57cbe226885299d26576c4c0f2f6abace47192ee1f6b7921afd082a3d3191fa0",
+      "report.save.json": "7463b12b01bb1f04485d7f93683ae88bb5b665810ed56968147f3f471da82793"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10780990165.434795,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "continuation",
+    "years": 50
+  },
+  "continuation_1603_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "79d6ba96ce1867109ee1ff133abee6edec2d216472a982bad96516e67531e156",
+      "report": "1efc22868c2147b3657e2fa09ee80eaa0388f6fb09daffe9acb663ef1c4f2e9a",
+      "report.save.json": "72ddb5c840f80c869b0b586cd4c9e7b30bf47227103fb17171ea0325cc29bd52"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10836240800.822693,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "continuation",
+    "years": 50
+  },
+  "continuation_1603_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "2074fd86c612a0338ceca99b163ec3835f35396ec05f041f3ad802a4cfa0b975",
+      "report": "67bf184a96615be45017996a0b2ae81fc19f04e7fd17a5841204b522a877c1cc",
+      "report.save.json": "7d52b2ff400e06f389a983388be8c8edcae7738dcede752125fe10f2dc00bc25"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10777198262.519217,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "continuation",
+    "years": 50
+  },
+  "depression_1601_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "ddc2db8670e227d59f9d1101a81c3c5dfda83c43287f22f25d25dc5a0472595b",
+      "report": "7f17a1ead2c4a79ea29d70b823abe689e4f40e61060d3c5ff8a78f0cd7d38f26",
+      "report.save.json": "9b90d732fbd21bc48d24d652f9bdde2fd97b91494d24dc487f22785c06edd47d"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10832268928.765738,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "depression",
+    "years": 50
+  },
+  "depression_1601_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "bd540f2c2c102db40c1e2eea54752463aae7d5759123193261fa8ff819c4dd07",
+      "report": "7d1251f016fdf100d9600279bb81e499eda7accaf24095e28e649dcf03a6ce7d",
+      "report.save.json": "413537360b6bbf47079ab51da5eb6fd1de5e789afed1486b4f434c876d960540"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10773538229.982319,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "depression",
+    "years": 50
+  },
+  "depression_1602_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "a4e573ece81f84b23cc780476af3a1fd9143cee57257ec853ee22c12a807d671",
+      "report": "e0ae75f9cefc2fa3f9f98cf9c9cfcbab5991f37a73871523f1a79804fe48b041",
+      "report.save.json": "17fc140aedf38e43c38075527a4eadde221862dcf56cf5ed61934b2c626d0515"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10840170724.675894,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "depression",
+    "years": 50
+  },
+  "depression_1602_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "cb3dc34b5ff303e1d90bfe2ba9f2e6de8b7bb791c6f48efccb7e755367d96c8d",
+      "report": "4a9e60c84689d01e7bd123c0bbb36b7c5d57f4d44a674e26c12a2b4808efbdda",
+      "report.save.json": "cac81f1a020212f621155f2f18573b894f56cce64140e370e475a99e9ac6d290"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10780981250.179186,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "depression",
+    "years": 50
+  },
+  "depression_1603_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "fdcc88b3f281fb7795b6b18de268ae2f83c498e0bbacc2c563a21aa50ba19f3e",
+      "report": "dcb5e5557c207a6775babcd9f0fc94e6f89f2e31a5cfbb21072ee4aa15548284",
+      "report.save.json": "77a9c907fcda21369b68ded7887166c89a0bb60141f07f08f835b9221b32490c"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10836196922.08452,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "depression",
+    "years": 50
+  },
+  "depression_1603_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "9fdb41f3d61a4edc87ff2960520c6a99b1b69dd761580fb41825437e7a172c02",
+      "report": "f1c2237dda1f0b61e7d915632e2e40754a1c8f1d8c456d25b8f358f37a9d842f",
+      "report.save.json": "080ddd636cb5848a2ac45411a80a4d8d9a7fe726fe347d3dc3f1348b1aa44c19"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10777164331.63132,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "depression",
+    "years": 50
+  },
+  "eternal": {
+    "end": 4100580,
+    "hashes": {
+      "engine.log": "d1e0174e6d0b91b6b5a29ee54786110cf76ea45499b1e9938973cfecb207c7f1",
+      "report": "58a0ee2192636f648ddbde53f79ad08584fc510ce9f13323ee59b8ab1099a0cb",
+      "report.save.json": "52156b2397da91161acc1a41c9fd03e6217118df04018135fd633fda9b422258"
+    },
+    "missed": 920660,
+    "policy": "Balanced",
+    "population": 8079999999.999999,
+    "reasons": [
+      287,
+      90,
+      8,
+      10,
+      146349,
+      916937
+    ],
+    "result": "OBJECTIVE MISSED",
+    "seed": null,
+    "start": 450580,
+    "trial": "combined",
+    "years": 10000
+  },
+  "food_ban_1601_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "48cd888bf17f914808806ae114b8648cd89b4c9f8bd299b2d0ac7cf655a75e29",
+      "report": "d7b18fa9b588e53155bb1ab76b6f1d91cc42a72131a735bd7698caa1ba56d63f",
+      "report.save.json": "6363b643b4df1127463d695ed6704748b22d913e2278e34b1f2f504980a355e2"
+    },
+    "missed": 3041,
+    "policy": "Balanced",
+    "population": 8483156249.964582,
+    "reasons": [
+      1467,
+      3041,
+      0,
+      0,
+      1451,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "food_ban",
+    "years": 50
+  },
+  "food_ban_1601_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "0f60fb7aa68ce59d3fcb901689be99651a888ee757beefbf7d71afde807ed22e",
+      "report": "dc70b691a307c0f4db09c10cd6b08045b5a828355e38f4fd3d04672bd82a1656",
+      "report.save.json": "ba2ef16c9b10546b838079aad1a9866c0429694e5b57695ffe77d7192a35f418"
+    },
+    "missed": 2988,
+    "policy": "Resilience",
+    "population": 8446590520.932859,
+    "reasons": [
+      1475,
+      2988,
+      0,
+      0,
+      1457,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "food_ban",
+    "years": 50
+  },
+  "food_ban_1602_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "03b4de3076895f39c310b6c08def4075a87cae0e80c9df00d23e0a175ecaab97",
+      "report": "0c312ba58bae89858556714dc877bba12e2dbe195ef9f2104ff839272d03b912",
+      "report.save.json": "a1699da4475208e22d6d31ea1cf321460311ff05f57f940c38165474862b0826"
+    },
+    "missed": 3401,
+    "policy": "Balanced",
+    "population": 8460505919.941025,
+    "reasons": [
+      1475,
+      3401,
+      0,
+      0,
+      1467,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "food_ban",
+    "years": 50
+  },
+  "food_ban_1602_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "0df0fec30b3abdaa99093deba303bdd4f725b60c19a495728f79dc1e9205b022",
+      "report": "abe2beef052226408c0be193a8835f75211af5aa0e5dc287f7a6acae54c96ea4",
+      "report.save.json": "4050bf7053e626f29d84900baefe248775e0f4ff77c5d330272b86a0daf53ef8"
+    },
+    "missed": 3288,
+    "policy": "Resilience",
+    "population": 8432627117.717101,
+    "reasons": [
+      1487,
+      3288,
+      0,
+      0,
+      1467,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "food_ban",
+    "years": 50
+  },
+  "food_ban_1603_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "93e7cdaa75e4ac15089c823b5021dfb101320f421ce72f14dc7f0c855d8f77d2",
+      "report": "d841a054fb09a738d86ce44a643d5ddd8c894c7752a71d86635019619b5db1dc",
+      "report.save.json": "a5045116e7283c9472293730a551975bae9304a6c05b2a80c9bd71a60754bcef"
+    },
+    "missed": 3031,
+    "policy": "Balanced",
+    "population": 8484871012.472172,
+    "reasons": [
+      1480,
+      3031,
+      0,
+      0,
+      1441,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "food_ban",
+    "years": 50
+  },
+  "food_ban_1603_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "a5a0a50c9ec24149afe5aa534c9328639769d2beaa5cd7e46f48525a0422e2d2",
+      "report": "6e098cf9696cb0c3eb88248004e7ce14f9e7bf35a3283c7c12f4ccc0b0409800",
+      "report.save.json": "6e2c179fec4fe4ebea64cf88986e74c2ee45bd5dfb7f98cfa118a4a502f9c966"
+    },
+    "missed": 2997,
+    "policy": "Resilience",
+    "population": 8446771933.012191,
+    "reasons": [
+      1485,
+      2997,
+      0,
+      0,
+      1441,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "food_ban",
+    "years": 50
+  },
+  "growth12_1601_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "2c8f2ccf7be04f85c55ea876fd5b74c75e3be4871081fdb8cb49c054dae430ca",
+      "report": "29cd95080569cff720c428bfbf89e59498f388cf51dba856647b78c4433f5e51",
+      "report.save.json": "f4a9cab746646fdb86d7e84d6b9af1e2d04def90d47236318d5f1f7f7a6d1375"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 12054708359.453121,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "growth12",
+    "years": 50
+  },
+  "growth12_1601_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "6650edc650aaa18205ce853502eeb8c8a3e718ac4517c54b12f11dc604dee194",
+      "report": "939808376d17d0f2f320d4e76ae35f4e526d2b04fdcc34c7e8ffcaa81fcd9d6d",
+      "report.save.json": "0fe4fbeda8d4314b6366c7664ee64f3f2669606f99f928d3612383175722d67e"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 12000000000.000002,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "growth12",
+    "years": 50
+  },
+  "growth12_1602_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "3299913b4791c3a8f5c8f59244592785728aa5a273f65a67efad930bbb79719f",
+      "report": "6b84970a1e47a1df0a854a002503f8a634c5f9c2d7c63f7749328eaf19f59fa5",
+      "report.save.json": "c2b5d9b2c0151aa0255a9097fb4d142ef3cca7edccf2660edfa4a624e59b3f3d"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 12036008455.41322,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "growth12",
+    "years": 50
+  },
+  "growth12_1602_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "a7f08432a7278fc27623751b563c62fb04ea1a86872054464944d73a88cd55ee",
+      "report": "928c1deaa4aa6c9707ce5977daa340d57f38e87d4aed3e975edf5663feda75d5",
+      "report.save.json": "87bf1baa3d6d2683a65d78118e326b672cae28e87ca4b15e40884ac69e9a40b4"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 12000000000.0,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "growth12",
+    "years": 50
+  },
+  "growth12_1603_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "344fd86b593c734fa9c31de36616519925b8e674d1fc02b14e65ea6c12a65dee",
+      "report": "31439ddaa844b82a27fbd3c907ef8d7dab5256193d098a12b7f5e71743652738",
+      "report.save.json": "84372ef3a7cb4863e55d12502121901a782f3746501b516390612f7e384e47ab"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 12036518957.672043,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "growth12",
+    "years": 50
+  },
+  "growth12_1603_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "c618a136c3fdbd6825fa60ef45bae218ccfedf943f0514da256eb338075fd887",
+      "report": "0c4443e2c47aa5ba3dc534f7d97c1d0f3d888b92b38825931a3eb324dd824b4c",
+      "report.save.json": "681072363edb522612cc19a9097d0496b07238f6f2f4b6863b934f9988e5a1fb"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 12000000000.0,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "growth12",
+    "years": 50
+  },
+  "growth15_1601_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "40169728026147bbc85ef10352329290265b3e80f295e0b16b426001b327fdef",
+      "report": "132d813aae1b821740ebef1d119b0e552ed205c2a0ecdfb5a6ba43c6ec41c9f2",
+      "report.save.json": "f5e2b8d93400511c59c825335f8bf3c97bd52ffdad7d18d102de29434258d782"
+    },
+    "missed": 1062,
+    "policy": "Balanced",
+    "population": 14633218380.333435,
+    "reasons": [
+      0,
+      0,
+      0,
+      1062,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "growth15",
+    "years": 50
+  },
+  "growth15_1601_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "1131a4d73e8e6c8cf2a44581c8d22b106aca866255fd833088d103b94fee887f",
+      "report": "242c18f35ea478a0b56b4f331f2d373cbe95814fe490790026d9f8cd8c49e86c",
+      "report.save.json": "2dfab343bdebb0b029bc0ec756ed0530b9bc1a64a3b71e980f50dd9bdc183541"
+    },
+    "missed": 650,
+    "policy": "Resilience",
+    "population": 14892779782.121567,
+    "reasons": [
+      0,
+      0,
+      0,
+      650,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "growth15",
+    "years": 50
+  },
+  "growth15_1602_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "e6de4d0b25df433541d8350e5c94fadb5e0921dd56e140360ff1c3b005fa2f2a",
+      "report": "2a960903886a8e6fd7f3924343e90edcce1df374956337695d8dbc93b4eaa953",
+      "report.save.json": "65dfbf921d7ab0c9f4a9e47f6445e99faed852b125719a2c13b7053af644ef24"
+    },
+    "missed": 674,
+    "policy": "Balanced",
+    "population": 14613762061.713886,
+    "reasons": [
+      0,
+      0,
+      0,
+      674,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "growth15",
+    "years": 50
+  },
+  "growth15_1602_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "1a00875532bf9b8201180260c71534052368779978f4550a6952e9b3018de4fe",
+      "report": "c4555366e8c41888d59fb59056a97512c512003d0ee041afbbab1c75d8c70e9a",
+      "report.save.json": "e2729ed625ecdd0a31624a54aef9c3b594b5f286843206719429678e5e0efe07"
+    },
+    "missed": 418,
+    "policy": "Resilience",
+    "population": 14974766371.93504,
+    "reasons": [
+      0,
+      0,
+      0,
+      418,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "growth15",
+    "years": 50
+  },
+  "growth15_1603_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "b3448bc665643c8a54adf92f2664600ef3222e0cd7daaab1f60001a6d81f091d",
+      "report": "1e4217355a976a9fa45254d5fafa41f3835b1c3c39b8192ac0f9079e01ee0d97",
+      "report.save.json": "fae35aa426e81d4752b4113353694791eb4b6eb09fb7bf04a6bd822462d4d7ce"
+    },
+    "missed": 584,
+    "policy": "Balanced",
+    "population": 14480404328.197475,
+    "reasons": [
+      0,
+      0,
+      0,
+      584,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "growth15",
+    "years": 50
+  },
+  "growth15_1603_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "7d2c82ada628444431b4519d77c7aa26c2a547cdb11e66d3c5af77900f9b5dd8",
+      "report": "17246994ddb96a9395b71b1835033da3bb9eec1bbc4e1198db32632932048ba2",
+      "report.save.json": "2136e9d1b62df365677486cdb9efd50b962748f108c9c5d5cb8159de29c76245"
+    },
+    "missed": 523,
+    "policy": "Resilience",
+    "population": 15000003327.828064,
+    "reasons": [
+      0,
+      0,
+      0,
+      523,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "growth15",
+    "years": 50
+  },
+  "lineage": {
+    "end": 3370580,
+    "hashes": {
+      "engine.log": "3ff779524f5165e73c204317cd8c3e7439104bf024f01ba7cbd42040f1a605ce",
+      "report": "b38759a4d3d59ca051a28e2c47867795535ef5fb550bb41ffdc729901dd00a46",
+      "report.save.json": "4f94bed4e8fce75e8c8cb615036f554bdf14c699656edc0e363887a5104022b8"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 8080000000.0,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": null,
+    "start": 3005580,
+    "trial": "continuation",
+    "years": 1000
+  },
+  "logistics_1601_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "59f31c50f7f7b5d887c36628b3d18ba12bb2ea24ede7eea768ad4960568a0fd2",
+      "report": "7c2ce7cdc8e87ac46cb378c64111934a6730b2c515c94683e2cb17888eabd7b6",
+      "report.save.json": "b64d8ac277340915560330dcf31cd05a37778c549d07ac20c736b2b01f40aafc"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10831124595.13266,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "logistics",
+    "years": 50
+  },
+  "logistics_1601_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "1c020b6776dff4fbbf7509fe7b56102eb42f65a8a5eeb658612e9ef3536456bd",
+      "report": "90526eeb4dad9481bdf3e2e4a7e16f6b67a5c4118ecb51cd7115c6dd6b35b67b",
+      "report.save.json": "ba210bda8af7d1ef78458eb36bb21473a3cff0931163db475c01ba75b5ed5293"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10770860062.77655,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "logistics",
+    "years": 50
+  },
+  "logistics_1602_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "0d73093e827e254aecc11c468ac8c32f76bdc75a15ba2966b091edce378fa193",
+      "report": "f6c644731eb12b77122912fccf050f54e40cb32bfefbd66effc4e1470f6b1732",
+      "report.save.json": "c488d1b7da99d59f507998e58ed9df8e436bbc0fddd5dab22e47cb8e22c2236c"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10838953201.622719,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "logistics",
+    "years": 50
+  },
+  "logistics_1602_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "8ab4c1f9a4ca94fb1aba88ea1ce9b1c8cc14043e6d57f2cb397347e3ca7c6195",
+      "report": "30a708ceb996d983c0c3867cc2d4f6bc354cc729b872e9da3de7f5144ac336ac",
+      "report.save.json": "8d61684ac89f087028ccccff634ae326bd9091090ed4782cdb1dbc652cd588ed"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10778178870.606867,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "logistics",
+    "years": 50
+  },
+  "logistics_1603_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "817ede8425927f2593af4eac92062daa15ce7ea00a4a190935a7779c0dfcd198",
+      "report": "e1d2d119365a079a00a5973444dacb6ab1fbf3f30f6fcabe14e230b3640de0c3",
+      "report.save.json": "dee3ff3d8a662f329289f7a4e250f44205d30860981ec159e23f98fbb4a7cb23"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 10834997286.820518,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "logistics",
+    "years": 50
+  },
+  "logistics_1603_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "3e938deac7dce68ee85d6b949f097ff7bf38b17d23ff49b4a739bd8d1f971d9b",
+      "report": "b5c90f882fbb26cc9d2280b1d62bcb13aabc174ba2815f09539311bf5fb60fbc",
+      "report.save.json": "a9fd87c14bf1a814f4697fb4fa6e5e83aa42bd8d2e1276908ed06c0a195e6b45"
+    },
+    "missed": 0,
+    "policy": "Resilience",
+    "population": 10774486958.003092,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "logistics",
+    "years": 50
+  },
+  "repeat_aging": {
+    "end": 2823080,
+    "hashes": {
+      "engine.log": "0d782846351b79bb36c749f2bc281e8f4f12325700bb2edf45c4b6d621511696",
+      "report": "e5dc7f5071cca1cd6a77d5c561eda28ce002cfae6b49b2cabbf024313fd1c45a",
+      "report.save.json": "7b230b7f79ff5aca22d464879db42a91db03fcd874e794f6e9516884a2c47f20"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 8079999999.999999,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "aging",
+    "years": 500
+  },
+  "repeat_climate": {
+    "end": 2823080,
+    "hashes": {
+      "engine.log": "0bc5910c63d8da667bc4437e0c9012efe2634ed9baf381cdd5783412e21a71f9",
+      "report": "0f5c25baafd53fa3929a3a7a298fb8df659348411b70b5e887824ec584ba60eb",
+      "report.save.json": "8ccca451532ce07bf6b3d9ff5ae511c4780cd82a53cecf319cf2ca56f8a1d50f"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 8079999999.999999,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "climate",
+    "years": 500
+  },
+  "repeat_closed": {
+    "end": 2823080,
+    "hashes": {
+      "engine.log": "f63f8414969170db46f902c6ab09ac24c56394fff0de3950ce741840eedcd6e9",
+      "report": "60201c15853333c54cf248517f15c0fec63abdc17cde7de6ce38e2304fcf3319",
+      "report.save.json": "0a52a151ac55dfbf0553f14a4dbc781747e486ccb184fe2e45614c9d47407dad"
+    },
+    "missed": 35047,
+    "policy": "Balanced",
+    "population": 7005015883.535959,
+    "reasons": [
+      35047,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "closed",
+    "years": 500
+  },
+  "repeat_combined": {
+    "end": 2823080,
+    "hashes": {
+      "engine.log": "ff15af588a22361c0f55238262a5ec7b2fa780a0698c26beac0e1fa8f747771c",
+      "report": "ca8d09a8ac0567e3fb140ca99a0e74bed2554cdac31ae05d720113b45ee638ce",
+      "report.save.json": "79b737c8ebfa5f0398835a6e9ad48d7f2f034f278a5e6e35695a927bac064012"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 8080000000.000001,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "combined",
+    "years": 500
+  },
+  "repeat_containment": {
+    "end": 2823080,
+    "hashes": {
+      "engine.log": "dd42b63462e0d36ee861e270bce7ece16514d37eb9f17805c46d31b5c22c2f93",
+      "report": "92960d156829cc4a8e668c365814a0962b1251452e8cbf7ce12985cb8c305fca",
+      "report.save.json": "c777134ab5a962c4ec130be4f032b9774da01d18a1e55c1153678231c20414c2"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 8080000000.0,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "containment",
+    "years": 500
+  },
+  "repeat_continuation": {
+    "end": 3005580,
+    "hashes": {
+      "engine.log": "2870038f61ebf3a2254ea177305bb53d8f3bbd4fcd39fca1bec663be2f7b04fd",
+      "report": "4d09aef5a7d44d758a675b7fa7ad5e21d23b8b0e505de5e3a9b9298e7dd62971",
+      "report.save.json": "38b016637c791efb65ade87dc91ec1d09c819bcfda600e10c664dfc900af5a00"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 8079999999.999999,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "continuation",
+    "years": 1000
+  },
+  "repeat_debt": {
+    "end": 2823080,
+    "hashes": {
+      "engine.log": "95626318e6fca31c3c02b0212599361f09a2fc74e99ba2922ac1f4d7b5e4f844",
+      "report": "aaf2988497eefbdf2b43e6c2cc5681d6359f8d71c3d5fa46048316c19e718629",
+      "report.save.json": "1f4fed118a4f87353107154cca7540580b8abc9ca68a28ae9ace7648ca71153f"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 8079999999.999999,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "debt",
+    "years": 500
+  },
+  "repeat_depression": {
+    "end": 2823080,
+    "hashes": {
+      "engine.log": "642477d296195da36ae2714e724400d87173ca603dfb1819ecf9ce990d9e3ec7",
+      "report": "2fc29d3650cb28006d9ecb4ab84d5cb0c070655eb6ea66b5d8bd87b5cc787a74",
+      "report.save.json": "8b39c8ad8da8c3a24917e18514fccaa3efebc44da915e9bb2f2d4dfbb508916c"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 8080000000.0,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "depression",
+    "years": 500
+  },
+  "repeat_food_ban": {
+    "end": 2823080,
+    "hashes": {
+      "engine.log": "e0e40fcc1cc63325945c8f7a5d6273212b4c57c33947dbaa41653bb3089f511c",
+      "report": "2ecec268c7c6706e513606d020183aacc1ce62ea986d0208686d1fe80185815d",
+      "report.save.json": "1da6245e5716f20abbc18d822b7159278afadedffdd5b895f422f52796bda8eb"
+    },
+    "missed": 3699,
+    "policy": "Balanced",
+    "population": 8080000000.0,
+    "reasons": [
+      1482,
+      3699,
+      0,
+      0,
+      1424,
+      0
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "food_ban",
+    "years": 500
+  },
+  "repeat_fresh": {
+    "end": 365000,
+    "hashes": {
+      "engine.log": "fb43a3dfdb5eca0084bd414cb4df8f2ca17da870631ca25b410bab3ccae36e06",
+      "report": "cbfc414757ec62ed7248b38f687a5e9f8e7418ec076a4dae1c18c13891844e31",
+      "report.save.json": "58b8bce142c2ddb26bc0e2a09017606ebff2d02ff2e996947dc5a9add04c21d1"
+    },
+    "missed": 37336,
+    "policy": "Balanced",
+    "population": 8080000000.000001,
+    "reasons": [
+      19363,
+      0,
+      5,
+      28003,
+      135,
+      1261
+    ],
+    "result": "",
+    "seed": null,
+    "start": 0,
+    "trial": "fresh",
+    "years": 1000
+  },
+  "repeat_growth12": {
+    "end": 2823080,
+    "hashes": {
+      "engine.log": "87562685d32d3d2760cf31689d72c335b3e97d2775cdc0fd8cdeab981d4ec35d",
+      "report": "d5228a1243aefa67385dd735697e91f1d0e49043d172d4edda13157d05006b45",
+      "report.save.json": "ddf0f16c0b8d366935500ae6dcf844baaa7fd25322dff407da14a385657eef09"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 12000000000.0,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "growth12",
+    "years": 500
+  },
+  "repeat_growth15": {
+    "end": 2823080,
+    "hashes": {
+      "engine.log": "3b5b5d443f36799bac1294516864acb1ec744c7530786c6d05a985d662ee0132",
+      "report": "6d7f5c72fee700be0aee56a975b4979a76935ad9bc92e855d2e0c72154173e21",
+      "report.save.json": "1befab677af3de43107688fd173add997b9beb11de247c789171e95de07c94b5"
+    },
+    "missed": 121571,
+    "policy": "Balanced",
+    "population": 14999999999.999998,
+    "reasons": [
+      0,
+      0,
+      0,
+      6922,
+      0,
+      118541
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "growth15",
+    "years": 500
+  },
+  "repeat_hazards": {
+    "end": 2823080,
+    "hashes": {
+      "engine.log": "ac2d8d1ce4007c74a99feb94932aa80d517f97838b75c8e67a5238277bcc3f71",
+      "report": "aa644a3fddb9e07f19c27fc31bcd3b3ccd25242da24a5fb83cad91222804342f",
+      "report.save.json": "b8d2f880672740aa18d3666826e58b86b1d574ddcecd46d01968eb807076d74e"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 8080000000.0,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "hazards",
+    "years": 500
+  },
+  "repeat_independence": {
+    "end": 2823080,
+    "hashes": {
+      "engine.log": "c2827428895b88ec889824301a15c9a65b0a10e1d01d74f61178b37e345d313f",
+      "report": "582e9d5b4baae0c9e5b35e11a6febf35a1044a0bbb5e45023dac1888f2ee6ec2",
+      "report.save.json": "39652463352546c52c16565f09015dbf6417001b15adbd4a7cea5cf1fbc9638e"
+    },
+    "missed": 1833,
+    "policy": "Balanced",
+    "population": 8079999999.999999,
+    "reasons": [
+      1206,
+      1829,
+      0,
+      0,
+      1335,
+      0
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "independence",
+    "years": 500
+  },
+  "repeat_logistics": {
+    "end": 2823080,
+    "hashes": {
+      "engine.log": "3843edcb224ceacb01192b5bcb5456b82aed60172a95b6eafa2dbf4105948511",
+      "report": "92704d7febc76d3da9397f1489083df25faae8b19a0380659d05558468d04136",
+      "report.save.json": "c47ec00ec7b626a47f17b01da918fa340820ababcecb85b9918bf9202800444d"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 8079999999.999999,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "logistics",
+    "years": 500
+  },
+  "repeat_renewable": {
+    "end": 2823080,
+    "hashes": {
+      "engine.log": "eda38340e5944cf62aca4e67838d5c9491eb5f19ffeebd2c673484f033fc3c8b",
+      "report": "64787f946b170b542775a59bb946372a166c6eb584aa8c90a3d8cb84b99da48c",
+      "report.save.json": "66c2532ca5dbdaf4e7e0c5b1bdd60040271e6eeb4229f800840bbc19ae66021b"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 8080000000.0,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "renewable",
+    "years": 500
+  },
+  "repeat_trade_ban": {
+    "end": 2823080,
+    "hashes": {
+      "engine.log": "4448a62ef10e9c5806d5202109333a34da8a4aa27ac3033c4cfc60bdaedb00b1",
+      "report": "ab2748d77a6d089e75301d35300c90255da20d9c255f6f4c900c4ee7334feaa1",
+      "report.save.json": "1e7fcf68f257f4ecacc6ac83d2bd097ef399128a6b6ce65dfc5aa693eb7ac394"
+    },
+    "missed": 171833,
+    "policy": "Balanced",
+    "population": 8080000000.0,
+    "reasons": [
+      1500,
+      3706,
+      0,
+      0,
+      1421,
+      169100
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "trade_ban",
+    "years": 500
+  },
+  "repeat_water": {
+    "end": 2823080,
+    "hashes": {
+      "engine.log": "dc42734a15eaada05d0eb1e01c27c0a38233b2af743b504a458a4f825f904e1b",
+      "report": "8239a0c5a8759288ac45d38fd028cd093cd2dab8c211835a7734e1dc646e5943",
+      "report.save.json": "9f427c873d4ec6d04768bed0a5a42894c66480f9033b2de7f2c647081904551f"
+    },
+    "missed": 0,
+    "policy": "Balanced",
+    "population": 8080000000.0,
+    "reasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "result": "",
+    "seed": null,
+    "start": 2640580,
+    "trial": "water",
+    "years": 500
+  },
+  "trade_ban_1601_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "029a06d48f5bc81d1e7ad884e9d04a72cebdab365704dca16324d444c38518d4",
+      "report": "c10c3ea20d06a43f3a3edecafe449f82df787a6d11498653757c04160330536b",
+      "report.save.json": "c9f0a6cbc5c9243ee0a0caf20e1faaa32db30a77e29b5922697df2825076c485"
+    },
+    "missed": 7948,
+    "policy": "Balanced",
+    "population": 8080000000.0,
+    "reasons": [
+      1497,
+      3046,
+      0,
+      0,
+      1461,
+      4921
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "trade_ban",
+    "years": 50
+  },
+  "trade_ban_1601_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "f5f99ae0a295c816810ce0993814581ef40c1cdf8b8786e77590d70277bd97c3",
+      "report": "0ea530a33327d70556a29b186e6f359cc550a5872b2ad7504b0aee4356a3983b",
+      "report.save.json": "5b3096c02afa59081a6544f8a4598c82ab5452bec78e1c26e25114a2aeead3de"
+    },
+    "missed": 7823,
+    "policy": "Resilience",
+    "population": 8080000000.000001,
+    "reasons": [
+      1497,
+      3039,
+      0,
+      0,
+      1461,
+      4804
+    ],
+    "result": "",
+    "seed": 1601,
+    "start": 2640580,
+    "trial": "trade_ban",
+    "years": 50
+  },
+  "trade_ban_1602_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "3598a405002b15cac58643f7da3275b2f5ed29e197115cabc98761278c07bbf7",
+      "report": "27b2c7066b79797229953054cbd783ee4234a4a170c9c8b6e0877db6d21bc5bf",
+      "report.save.json": "4d0b2a42743c008e1063321a5a076dc0d13f2d3239c5adf2ea10960039733a0c"
+    },
+    "missed": 8036,
+    "policy": "Balanced",
+    "population": 8080000000.0,
+    "reasons": [
+      1502,
+      3246,
+      0,
+      0,
+      1467,
+      4858
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "trade_ban",
+    "years": 50
+  },
+  "trade_ban_1602_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "246c1170365d9b409ba910300cec062ef5873ba93664f1b42939de0cbeab2363",
+      "report": "9ff56ee1581079940150f0ee804f3961ce54c4103cf71ccfbe0588e00cade93b",
+      "report.save.json": "4471cbdaf9a118debef18f60efc0cb568ae792ba6f1619b0bd03fc975ab203cb"
+    },
+    "missed": 7914,
+    "policy": "Resilience",
+    "population": 8080000000.000001,
+    "reasons": [
+      1503,
+      3228,
+      0,
+      0,
+      1467,
+      4740
+    ],
+    "result": "",
+    "seed": 1602,
+    "start": 2640580,
+    "trial": "trade_ban",
+    "years": 50
+  },
+  "trade_ban_1603_Balanced": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "ffb55ed017da2871c349d7aeb57558f1937e1aa80dac6bc3eb22b91dfefb7964",
+      "report": "23e1822cd2176276667e08358fe84fecd2549584f51e63b2fb91260d5ea8500d",
+      "report.save.json": "44478136a96026eb65cd5f106e60dfc2358983df57c2ed53ba341a313edb44d4"
+    },
+    "missed": 7796,
+    "policy": "Balanced",
+    "population": 8080000000.0,
+    "reasons": [
+      1500,
+      2978,
+      0,
+      0,
+      1441,
+      4894
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "trade_ban",
+    "years": 50
+  },
+  "trade_ban_1603_Resilience": {
+    "end": 2658830,
+    "hashes": {
+      "engine.log": "902f600d4434b6702110bd7674a924733ca9946fc4ed58b0cbe7779f85878009",
+      "report": "4022394762aaf1853167a1bce5d3f7a5746b219d505f11fca92882c10649bc39",
+      "report.save.json": "09b583706e851cfbf1fec904377ab99e2538ef3665e6cf43d4b37d52b82dd4cb"
+    },
+    "missed": 7676,
+    "policy": "Resilience",
+    "population": 8080000000.0,
+    "reasons": [
+      1500,
+      2977,
+      0,
+      0,
+      1441,
+      4775
+    ],
+    "result": "",
+    "seed": 1603,
+    "start": 2640580,
+    "trial": "trade_ban",
+    "years": 50
+  }
+}
